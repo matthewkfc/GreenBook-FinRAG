@@ -22,7 +22,7 @@ from src.evaluate import evaluate_predictions
 def main() -> None:
     print("=== [STEP 1] Loading Processed Dataset ===")
     if not os.path.exists(OUTPUT_CSV_PATH):
-        df = run_ingestion(try_live_scrape=False)
+        df = run_ingestion(try_live_scrape=True)
     else:
         df = pd.read_csv(OUTPUT_CSV_PATH)
         print(f"Loaded {len(df)} records from {OUTPUT_CSV_PATH}")
@@ -31,7 +31,8 @@ def main() -> None:
     rag_engine = TimeGatedGreenBookRAG(df)
     beige_books = df[df["source"] == "BeigeBook"].copy().reset_index(drop=True)
 
-    sample_bb = beige_books.iloc[2]  # 2024-01-17 Beige Book
+    target_bb = beige_books[beige_books["public_release_date"] == "2024-01-17"]
+    sample_bb = target_bb.iloc[0] if not target_bb.empty else beige_books.iloc[0]
     q_date = str(sample_bb["public_release_date"])
     q_text = str(sample_bb["text"])
 

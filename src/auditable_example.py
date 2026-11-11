@@ -19,7 +19,7 @@ def run_auditable_example() -> None:
     try:
         df = pd.read_csv(OUTPUT_CSV_PATH)
     except FileNotFoundError:
-        df = run_ingestion(try_live_scrape=False)
+        df = run_ingestion(try_live_scrape=True)
 
     # Locate the 2024-01-17 Beige Book query text
     bb_row = df[(df["source"] == "BeigeBook") & (df["public_release_date"] == AUDIT_QUERY_DATE)]
