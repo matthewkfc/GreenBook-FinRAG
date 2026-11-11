@@ -1,0 +1,82 @@
+"""
+main.py
+End-to-End Integration Wiring for GreenBook-FinRAG.
+
+Pipeline Flow:
+1. Load (or ingest) data/processed_dataset.csv
+2. Build FAISS index and run time-gated retrieval for each Beige Book
+3. Call Cyril's LLM prediction stub (src/llm_prompting.py)
+4. Call Charles's Baseline stubs (src/baselines.py)
+5. Call Charles's Evaluation stub (src/evaluate.py)
+"""
+
+import os
+import pandas as pd
+from src.data_ingestion import OUTPUT_CSV_PATH, run_ingestion
+from src.rag_pipeline import TimeGatedGreenBookRAG, format_prompt_for_llm
+from src.baselines import run_majority, run_historical, run_finbert
+from src.llm_prompting import generate_prediction
+from src.evaluate import evaluate_predictions
+
+
+def main() -> None:
+    print("=== [STEP 1] Loading Processed Dataset ===")
+    if not os.path.exists(OUTPUT_CSV_PATH):
+        df = run_ingestion(try_live_scrape=False)
+    else:
+        df = pd.read_csv(OUTPUT_CSV_PATH)
+        print(f"Loaded {len(df)} records from {OUTPUT_CSV_PATH}")
+
+    print("\n=== [STEP 2] Initializing Time-Gated GreenBook RAG Engine ===")
+    rag_engine = TimeGatedGreenBookRAG(df)
+    beige_books = df[df["source"] == "BeigeBook"].copy().reset_index(drop=True)
+
+    sample_bb = beige_books.iloc[2]  # 2024-01-17 Beige Book
+    q_date = str(sample_bb["public_release_date"])
+    q_text = str(sample_bb["text"])
+
+    retrieved_docs = rag_engine.retrieve_context(query_date=q_date, query_text=q_text, k=3)
+    print(
+        f"Retrieved {len(retrieved_docs)} time-gated Greenbooks for Beige Book {sample_bb['doc_id']} ({q_date}): "
+        f"{retrieved_docs['doc_id'].tolist()}"
+    )
+
+    formatted_prompt = format_prompt_for_llm(
+        query_date=q_date, beige_book_text=q_text, retrieved_docs=retrieved_docs
+    )
+    print(f"Formatted LLM Prompt successfully ({len(formatted_prompt)} chars).")
+
+    print("\n=== [STEP 3] Calling Cyril's LLM Prediction Stub (src/llm_prompting.py) ===")
+    y_pred = []
+    try:
+        llm_out = generate_prediction(beige_book_text=q_text, retrieved_docs=retrieved_docs)
+        print(f"LLM Output: {llm_out}")
+        y_pred = [llm_out.get("prediction", "Flat")] * len(beige_books)
+    except NotImplementedError as exc:
+        print(f"[STUB VERIFIED] Caught expected NotImplementedError -> {exc}")
+        y_pred = ["Flat"] * len(beige_books)
+
+    print("\n=== [STEP 4] Calling Charles's Baseline Stubs (src/baselines.py) ===")
+    run_majority(df)
+    run_historical(df)
+    run_finbert(df)
+    print("[STUB VERIFIED] Baseline stubs (run_majority, run_historical, run_finbert) executed cleanly.")
+
+    print("\n=== [STEP 5] Calling Charles's Evaluation Stub (src/evaluate.py) ===")
+    y_true = beige_books["target_label"].tolist()
+    returns = (
+        beige_books["forward_5d_return"].tolist()
+        if "forward_5d_return" in beige_books.columns
+        else [0.0] * len(beige_books)
+    )
+    try:
+        metrics = evaluate_predictions(y_true=y_true, y_pred=y_pred, returns=returns)
+        print(f"Evaluation Metrics: {metrics}")
+    except NotImplementedError as exc:
+        print(f"[STUB VERIFIED] Caught expected NotImplementedError -> {exc}")
+
+    print("\n[SUCCESS] End-to-end GreenBook-FinRAG architecture is wired and verified.")
+
+
+if __name__ == "__main__":
+    main()
