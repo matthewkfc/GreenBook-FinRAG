@@ -8,11 +8,12 @@ Enforces TA Rules:
 3. Standardized prompt template instructing Llama 3 to output strict JSON citing retrieved Greenbooks.
 """
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 import faiss
 import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
@@ -156,3 +157,58 @@ def format_prompt_for_llm(
         retrieved_context_block=context_block,
         beige_book_text=beige_book_text,
     )
+
+
+def extract_corpus_glossary(df: pd.DataFrame, top_n: int = 25) -> Dict[str, Any]:
+    """
+    Extracts clean unigram/bigram macroeconomic dictionaries, TF-IDF domain terms,
+    and shared vocabulary overlap across Federal Reserve Greenbooks and Beige Books
+    for downstream lexical, dictionary, and glossary analysis.
+    """
+    gb_texts = df[df["source"] == "Greenbook"]["text"].astype(str).tolist()
+    bb_texts = df[df["source"] == "BeigeBook"]["text"].astype(str).tolist()
+
+    token_pattern = r"(?u)\b[a-zA-Z][a-zA-Z\-]{2,}\b"
+
+    uni_gb = CountVectorizer(stop_words="english", token_pattern=token_pattern)
+    uni_bb = CountVectorizer(stop_words="english", token_pattern=token_pattern)
+    uni_gb.fit(gb_texts)
+    uni_bb.fit(bb_texts)
+
+    gb_vocab = set(uni_gb.vocabulary_.keys())
+    bb_vocab = set(uni_bb.vocabulary_.keys())
+    shared_vocab = sorted(gb_vocab & bb_vocab)
+
+    bigram_vec = TfidfVectorizer(
+        stop_words="english",
+        ngram_range=(2, 2),
+        token_pattern=token_pattern,
+        min_df=2,
+    )
+    gb_tfidf = bigram_vec.fit_transform(gb_texts)
+    gb_terms = np.array(bigram_vec.get_feature_names_out())
+    gb_scores = np.asarray(gb_tfidf.mean(axis=0)).ravel()
+    top_gb_bigrams = gb_terms[np.argsort(gb_scores)[::-1][:top_n]].tolist()
+
+    bb_bigram_vec = TfidfVectorizer(
+        stop_words="english",
+        ngram_range=(2, 2),
+        token_pattern=token_pattern,
+        min_df=2,
+    )
+    bb_tfidf = bb_bigram_vec.fit_transform(bb_texts)
+    bb_terms = np.array(bb_bigram_vec.get_feature_names_out())
+    bb_scores = np.asarray(bb_tfidf.mean(axis=0)).ravel()
+    top_bb_bigrams = bb_terms[np.argsort(bb_scores)[::-1][:top_n]].tolist()
+
+    return {
+        "greenbook_unique_terms": len(gb_vocab),
+        "beigebook_unique_terms": len(bb_vocab),
+        "shared_macro_terms_count": len(shared_vocab),
+        "beigebook_coverage_in_greenbook_pct": round(
+            len(shared_vocab) / max(len(bb_vocab), 1) * 100.0, 2
+        ),
+        "top_greenbook_bigrams": top_gb_bigrams,
+        "top_beigebook_bigrams": top_bb_bigrams,
+        "sample_shared_terms": shared_vocab[:top_n],
+    }

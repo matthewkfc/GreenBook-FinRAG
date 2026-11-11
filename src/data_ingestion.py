@@ -172,14 +172,62 @@ FALLBACK_BEIGE_BOOKS: List[Dict[str, str]] = [
 ]
 
 
+def normalize_fed_text(raw_text: str) -> str:
+    """
+    Normalizes PDF/HTML typography for clean NLP tokenization, RAG embedding,
+    and downstream dictionary/glossary analysis:
+    - Rejoins PDF line-wrap syllable hyphenations (e.g., `manufac-\\nturing` -> `manufacturing`)
+      while preserving true hyphenated macroeconomic compounds (`near-term`, `supply-chain`).
+    - Normalizes smart quotes, dashes, and PDF Wingdings bullets (`\\uf0b7`, `■`).
+    """
+    text = raw_text
+    # Rejoin line-broken words at newline boundaries only
+    text = re.sub(r"([a-z])-\s*\n\s*([a-z])", r"\1\2", text)
+    # Normalize unicode bullets, quotes, and dashes
+    replacements = {
+        "\uf0b7": " ",
+        "■": " ",
+        "•": " ",
+        "\u2018": "'",
+        "\u2019": "'",
+        "\u201c": '"',
+        "\u201d": '"',
+        "\u2010": "-",
+        "\u2011": "-",
+        "\u2013": " - ",
+        "\u2014": " - ",
+        "\u00a0": " ",
+    }
+    for src_ch, dst_ch in replacements.items():
+        text = text.replace(src_ch, dst_ch)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def truncate_clean_boundary(text: str, max_chars: int = 4000) -> str:
+    """
+    Truncates text up to `max_chars` strictly on a complete sentence (or word) boundary
+    so zero half-cut words pollute dictionary/glossary tokenization.
+    """
+    if len(text) <= max_chars:
+        return text
+    window = text[:max_chars]
+    last_period = window.rfind(". ")
+    if last_period >= int(max_chars * 0.75):
+        return window[: last_period + 1].strip()
+    last_space = window.rfind(" ")
+    return window[:last_space].strip() if last_space > 0 else window.strip()
+
+
 def is_clean_extracted_text(text: Optional[str], min_chars: int = MIN_VALID_TEXT_CHARS) -> bool:
     """
     Verifies that extracted PDF/HTML text is non-empty, free of unmapped PDF font CIDs
-    like `(cid:131)`, free of `.gov` banner boilerplate, and predominantly readable text.
+    like `(cid:131)`, free of UTF-8 mojibake (`â€`), free of `.gov` banner boilerplate,
+    and predominantly readable text.
     """
     if not text or len(text.strip()) < min_chars:
         return False
-    if "(cid:" in text:
+    if "(cid:" in text or "â\x80" in text:
         return False
     if "Official websites use .gov" in text:
         return False
@@ -211,14 +259,13 @@ def scrape_greenbook_pdf_sample(pdf_url: str, timeout: int = 35) -> Optional[str
                 if "intentionally blank" in raw_text.lower():
                     continue
                 if "Domestic Economic Developments" in raw_text or len(extracted_chunks) > 0:
-                    cleaned = re.sub(r"-\s+", "", raw_text)
-                    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+                    cleaned = normalize_fed_text(raw_text)
                     if len(cleaned) > 120:
                         extracted_chunks.append(cleaned)
-                if sum(len(c) for c in extracted_chunks) >= 4200:
+                if sum(len(c) for c in extracted_chunks) >= 4400:
                     break
 
-        full_text = " ".join(extracted_chunks)[:4000].strip()
+        full_text = truncate_clean_boundary(" ".join(extracted_chunks), max_chars=4000)
         return full_text if is_clean_extracted_text(full_text) else None
     except Exception as exc:
         print(f"[INFO] Live Greenbook PDF scrape skipped/blocked for {pdf_url}: {exc}")
@@ -230,17 +277,17 @@ def scrape_beige_book_sample(
 ) -> Optional[str]:
     """
     Extracts the National Summary narrative from a Federal Reserve Beige Book release.
-    1. First attempts clean HTML extraction scoped strictly to `<div id="article">`
-       (avoiding `.gov` header banners).
+    1. First attempts clean UTF-8 HTML extraction scoped strictly to `<div id="article">`
+       (avoiding `.gov` header banners and Latin-1 mojibake).
     2. If HTML is unavailable or short, falls back to parsing the official Beige Book PDF
        via `pdfplumber` and verifying zero `(cid:...)` font-encoding artifacts.
     """
-    # 1. Scoped HTML National Summary extraction
+    # 1. Scoped UTF-8 HTML National Summary extraction
     if html_url:
         try:
             response = requests.get(html_url, headers=HTTP_HEADERS, timeout=timeout)
             response.raise_for_status()
-            soup = BeautifulSoup(response.text, "html.parser")
+            soup = BeautifulSoup(response.content, "html.parser", from_encoding="utf-8")
             article = soup.find("div", id="article") or soup.find("main")
             if article is not None:
                 paragraphs = [
@@ -248,7 +295,9 @@ def scrape_beige_book_sample(
                     for p in article.find_all("p")
                     if len(p.get_text(strip=True)) > 80
                 ]
-                html_text = re.sub(r"\s+", " ", " ".join(paragraphs))[:4000].strip()
+                html_text = truncate_clean_boundary(
+                    normalize_fed_text(" ".join(paragraphs)), max_chars=4000
+                )
                 if is_clean_extracted_text(html_text):
                     return html_text
         except Exception as exc:
@@ -268,13 +317,12 @@ def scrape_beige_book_sample(
                     if "Overall Economic Activity" in raw_text:
                         started = True
                     if started:
-                        cleaned = re.sub(r"-\s+", "", raw_text)
-                        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+                        cleaned = normalize_fed_text(raw_text)
                         if len(cleaned) > 100:
                             chunks.append(cleaned)
-                        if sum(len(c) for c in chunks) >= 4200:
+                        if sum(len(c) for c in chunks) >= 4400:
                             break
-            pdf_text = " ".join(chunks)[:4000].strip()
+            pdf_text = truncate_clean_boundary(" ".join(chunks), max_chars=4000)
             if is_clean_extracted_text(pdf_text):
                 return pdf_text
         except Exception as exc:
