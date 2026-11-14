@@ -32,6 +32,24 @@ FORWARD_HORIZON_DAYS = 5
 MIN_VALID_TEXT_CHARS = 180
 
 FED_BASE_URL = "https://www.federalreserve.gov"
+
+
+class LiveDataUnavailableError(RuntimeError):
+    """Raised when the live Federal Reserve scrape or SPY download cannot be completed.
+
+    The 12-document offline corpus and the synthetic SPY calendar are not substitutes
+    for the experiment. They are available only when the caller passes
+    allow_offline_fallback=True. A dropped VPN connection must not print SUCCESS
+    over a toy dataset.
+    """
+
+
+_USED_OFFLINE_FALLBACK = False
+
+
+def _mark_offline_fallback() -> None:
+    global _USED_OFFLINE_FALLBACK
+    _USED_OFFLINE_FALLBACK = True
 HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (Academic-NLP-Research-GreenBook-FinRAG)"}
 
 
@@ -399,71 +417,9 @@ def discover_live_fed_catalog(
     return gb_catalog, bb_catalog
 
 
-def generate_fed_documents(try_live_scrape: bool = True, max_workers: int = 6) -> pd.DataFrame:
-    """
-    Builds the corpus of Federal Reserve Greenbooks/Tealbooks (2012-2020 meetings,
-    giving public_release_date values spanning 2017-2025 under the 5-year lag rule)
-    and Beige Books (2022-2025).
-
-    When `try_live_scrape=True` (default), downloads and parses all authentic PDFs/HTMLs
-    directly from federalreserve.gov in parallel. Automatically falls back to the curated
-    offline corpus if network access is unavailable.
-    """
+def _offline_fed_documents() -> pd.DataFrame:
+    """Curated 12-document corpus. Not valid experiment data."""
     records: List[Dict[str, Any]] = []
-
-    if try_live_scrape:
-        try:
-            gb_catalog, bb_catalog = discover_live_fed_catalog()
-            print(
-                f"[LIVE SCRAPE] Discovered {len(gb_catalog)} official Tealbook A PDFs (2012-2020) "
-                f"and {len(bb_catalog)} Beige Books (2022-2025) on federalreserve.gov."
-            )
-
-            def _fetch_gb_record(item: Dict[str, str]) -> Optional[Dict[str, Any]]:
-                text = scrape_greenbook_pdf_sample(item["pdf_url"])
-                if not text:
-                    return None
-                m_date = pd.to_datetime(item["meeting_date"])
-                pub_date = m_date + pd.DateOffset(years=5)
-                return {
-                    "doc_id": item["doc_id"],
-                    "text": text,
-                    "meeting_date": m_date.strftime("%Y-%m-%d"),
-                    "public_release_date": pub_date.strftime("%Y-%m-%d"),
-                    "source": "Greenbook",
-                }
-
-            def _fetch_bb_record(item: Dict[str, str]) -> Optional[Dict[str, Any]]:
-                text = scrape_beige_book_sample(item["html_url"], item.get("pdf_url"))
-                if not text:
-                    return None
-                m_date = pd.to_datetime(item["meeting_date"])
-                return {
-                    "doc_id": item["doc_id"],
-                    "text": text,
-                    "meeting_date": m_date.strftime("%Y-%m-%d"),
-                    "public_release_date": m_date.strftime("%Y-%m-%d"),
-                    "source": "BeigeBook",
-                }
-
-            with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
-                gb_results = [r for r in executor.map(_fetch_gb_record, gb_catalog) if r is not None]
-                bb_results = [r for r in executor.map(_fetch_bb_record, bb_catalog) if r is not None]
-
-            if len(gb_results) >= 8 and len(bb_results) >= 4:
-                records = sorted(gb_results, key=lambda x: x["meeting_date"]) + sorted(
-                    bb_results, key=lambda x: x["meeting_date"]
-                )
-                print(
-                    f"[LIVE SCRAPE] Verified non-empty extraction for {len(gb_results)}/{len(gb_catalog)} "
-                    f"Greenbook PDFs and {len(bb_results)}/{len(bb_catalog)} Beige Books."
-                )
-                return pd.DataFrame(records)
-            print("[WARN] Partial live scrape; falling back to deterministic offline corpus.")
-        except Exception as exc:
-            print(f"[WARN] Live Federal Reserve discovery/scrape unavailable ({exc}). Using offline corpus.")
-
-    # Offline fallback corpus
     for item in FALLBACK_GREENBOOKS:
         m_date = pd.to_datetime(item["meeting_date"])
         pub_date = m_date + pd.DateOffset(years=5)
@@ -489,13 +445,138 @@ def generate_fed_documents(try_live_scrape: bool = True, max_workers: int = 6) -
             }
         )
 
+    print(
+        "[OFFLINE FALLBACK] Using the 12-document curated corpus. "
+        "These rows are not the live Federal Reserve scrape."
+    )
+    _mark_offline_fallback()
     return pd.DataFrame(records)
 
 
-def download_spy_data(start_date: str = "2014-01-01", end_date: str = "2026-11-01") -> pd.DataFrame:
+def generate_fed_documents(
+    try_live_scrape: bool = True,
+    max_workers: int = 6,
+    allow_offline_fallback: bool = False,
+) -> pd.DataFrame:
+    """
+    Builds the corpus of Federal Reserve Greenbooks/Tealbooks (2012-2020 meetings,
+    giving public_release_date values spanning 2017-2025 under the 5-year lag rule)
+    and Beige Books (2022-2025).
+
+    Live mode requires every discovered PDF/HTML to extract. A partial scrape or a
+    dropped connection raises LiveDataUnavailableError. The 12-document offline corpus
+    is used only when try_live_scrape is False or allow_offline_fallback is True.
+    """
+    if not try_live_scrape:
+        return _offline_fed_documents()
+
+    try:
+        gb_catalog, bb_catalog = discover_live_fed_catalog()
+    except Exception as exc:
+        if allow_offline_fallback:
+            print(f"[WARN] Live Federal Reserve discovery failed ({exc}).")
+            return _offline_fed_documents()
+        raise LiveDataUnavailableError(
+            f"Federal Reserve catalog request failed ({exc}). "
+            "Refusing to substitute the 12-document offline corpus. "
+            "Retry off VPN, or pass allow_offline_fallback=True if you explicitly want the toy corpus."
+        ) from exc
+
+    if not gb_catalog or not bb_catalog:
+        message = (
+            f"Federal Reserve catalog was empty (Greenbooks={len(gb_catalog)}, "
+            f"Beige Books={len(bb_catalog)})."
+        )
+        if allow_offline_fallback:
+            print(f"[WARN] {message}")
+            return _offline_fed_documents()
+        raise LiveDataUnavailableError(message)
+
+    print(
+        f"[LIVE SCRAPE] Discovered {len(gb_catalog)} official Tealbook A PDFs (2012-2020) "
+        f"and {len(bb_catalog)} Beige Books (2022-2025) on federalreserve.gov."
+    )
+
+    def _fetch_gb_record(item: Dict[str, str]) -> Optional[Dict[str, Any]]:
+        text = scrape_greenbook_pdf_sample(item["pdf_url"])
+        if not text:
+            return None
+        m_date = pd.to_datetime(item["meeting_date"])
+        pub_date = m_date + pd.DateOffset(years=5)
+        return {
+            "doc_id": item["doc_id"],
+            "text": text,
+            "meeting_date": m_date.strftime("%Y-%m-%d"),
+            "public_release_date": pub_date.strftime("%Y-%m-%d"),
+            "source": "Greenbook",
+        }
+
+    def _fetch_bb_record(item: Dict[str, str]) -> Optional[Dict[str, Any]]:
+        text = scrape_beige_book_sample(item["html_url"], item.get("pdf_url"))
+        if not text:
+            return None
+        m_date = pd.to_datetime(item["meeting_date"])
+        return {
+            "doc_id": item["doc_id"],
+            "text": text,
+            "meeting_date": m_date.strftime("%Y-%m-%d"),
+            "public_release_date": m_date.strftime("%Y-%m-%d"),
+            "source": "BeigeBook",
+        }
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+        gb_results = list(executor.map(_fetch_gb_record, gb_catalog))
+        bb_results = list(executor.map(_fetch_bb_record, bb_catalog))
+
+    missing_gb = [item["doc_id"] for item, row in zip(gb_catalog, gb_results) if row is None]
+    missing_bb = [item["doc_id"] for item, row in zip(bb_catalog, bb_results) if row is None]
+    gb_ok = [row for row in gb_results if row is not None]
+    bb_ok = [row for row in bb_results if row is not None]
+
+    if missing_gb or missing_bb:
+        message = (
+            f"Live scrape incomplete: {len(gb_ok)}/{len(gb_catalog)} Greenbooks and "
+            f"{len(bb_ok)}/{len(bb_catalog)} Beige Books. "
+            f"Missing Greenbooks: {missing_gb or 'none'}. Missing Beige Books: {missing_bb or 'none'}."
+        )
+        if allow_offline_fallback:
+            print(f"[WARN] {message}")
+            return _offline_fed_documents()
+        raise LiveDataUnavailableError(
+            message + " Refusing to write a partial or offline dataset."
+        )
+
+    records = sorted(gb_ok, key=lambda x: x["meeting_date"]) + sorted(
+        bb_ok, key=lambda x: x["meeting_date"]
+    )
+    print(
+        f"[LIVE SCRAPE] Verified non-empty extraction for {len(gb_ok)}/{len(gb_catalog)} "
+        f"Greenbook PDFs and {len(bb_ok)}/{len(bb_catalog)} Beige Books."
+    )
+    return pd.DataFrame(records)
+
+
+def _synthetic_spy(start_date: str, end_date: str) -> pd.DataFrame:
+    rng = np.random.default_rng(seed=42)
+    b_days = pd.bdate_range(start=start_date, end=end_date)
+    daily_rets = rng.normal(loc=0.0004, scale=0.009, size=len(b_days))
+    close_prices = 200.0 * np.cumprod(1.0 + daily_rets)
+    open_prices = close_prices * (1.0 + rng.normal(0.0, 0.002, size=len(b_days)))
+    print("[OFFLINE FALLBACK] Using synthetic SPY prices. These returns are not market data.")
+    _mark_offline_fallback()
+    return pd.DataFrame({"Open": open_prices, "Close": close_prices}, index=b_days)
+
+
+def download_spy_data(
+    start_date: str = "2014-01-01",
+    end_date: str = "2026-11-01",
+    allow_synthetic: bool = False,
+) -> pd.DataFrame:
     """
     Downloads daily SPY OHLCV data via yfinance.
-    Provides a deterministic business-day fallback if yfinance network access is restricted.
+
+    A failed download raises LiveDataUnavailableError unless allow_synthetic is True.
+    Synthetic prices must never be saved under a SUCCESS banner.
     """
     try:
         df = yf.download("SPY", start=start_date, end=end_date, progress=False, auto_adjust=True)
@@ -505,26 +586,47 @@ def download_spy_data(start_date: str = "2014-01-01", end_date: str = "2026-11-0
             df = df[["Open", "Close"]].dropna()
             df.index = pd.to_datetime(df.index).tz_localize(None)
             df = df.sort_index()
+            if df.empty:
+                raise LiveDataUnavailableError("yfinance returned no SPY Open/Close rows.")
             return df
+        raise LiveDataUnavailableError("yfinance returned an empty SPY frame.")
+    except LiveDataUnavailableError:
+        if allow_synthetic:
+            print("[WARN] yfinance returned no SPY rows.")
+            return _synthetic_spy(start_date, end_date)
+        raise
     except Exception as exc:
-        print(f"[WARN] yfinance live fetch failed ({exc}). Using deterministic synthetic SPY trading calendar.")
-
-    rng = np.random.default_rng(seed=42)
-    b_days = pd.bdate_range(start=start_date, end=end_date)
-    daily_rets = rng.normal(loc=0.0004, scale=0.009, size=len(b_days))
-    close_prices = 200.0 * np.cumprod(1.0 + daily_rets)
-    open_prices = close_prices * (1.0 + rng.normal(0.0, 0.002, size=len(b_days)))
-    return pd.DataFrame({"Open": open_prices, "Close": close_prices}, index=b_days)
+        if allow_synthetic:
+            print(f"[WARN] yfinance live fetch failed ({exc}).")
+            return _synthetic_spy(start_date, end_date)
+        raise LiveDataUnavailableError(
+            f"yfinance SPY download failed ({exc}). "
+            "Refusing to label documents with synthetic prices. "
+            "Retry the download, or pass allow_synthetic=True for a non-experiment run."
+        ) from exc
 
 
 def align_market_data_and_labels(docs_df: pd.DataFrame, spy_df: pd.DataFrame) -> pd.DataFrame:
     """
-    Aligns each document's public_release_date to SPY trading dates:
-    - TA Rule 7: Enter at NEXT-DAY OPEN (first trading day strictly > public_release_date).
-    - TA Rule 4: 5-day forward return = (Open_{T+6} / Open_{T+1}) - 1.
-      Label: 'Up' if > +1%, 'Down' if < -1%, else 'Flat'.
-    - Baseline feature (hist_return): Past 5-trading-day Close-to-Close return strictly <= public_release_date.
-    - TA Rule 2: Tracks exact outcome_end_date (the trading date of Open_{T+6} when the 5-day return closes).
+    Aligns each document to SPY using public_release_date as the information timestamp.
+
+    This is intentional, including for Greenbooks. meeting_date is when the staff wrote
+    the document; public_release_date (meeting_date + 5 years) is when that text could
+    have been known. The 5-day label is the SPY move once the text is public:
+
+        entry = first trading day strictly after public_release_date (T+1 Open)
+        exit  = five trading days later (T+6 Open)
+        target_label / 5d_SPY_Outcome = that window
+
+    It is not the return in the week of the FOMC meeting. Gating retrieval on
+    meeting_date would leak a still-secret Greenbook. Measuring the return from
+    meeting_date would also make outcome_end_date ~5 years before public release,
+    so the second gate (outcome_end_date < query_date) would never bind. Both gates
+    are required because a Greenbook can be public while its post-release 5-day
+    window is still open.
+
+    - hist_return: past 5-trading-day Close-to-Close return ending on or before public_release_date.
+    - outcome_end_date: the trading date of Open_{T+6}.
     """
     trading_dates = spy_df.index
 
@@ -647,14 +749,28 @@ def print_data_quality_summary(df: pd.DataFrame) -> None:
     print("-" * 88)
 
 
-def run_ingestion(try_live_scrape: bool = True) -> pd.DataFrame:
-    """Executes the full data ingestion pipeline, validates data quality, and saves data/processed_dataset.csv."""
+def run_ingestion(
+    try_live_scrape: bool = True,
+    allow_offline_fallback: bool = False,
+) -> pd.DataFrame:
+    """
+    Executes the full data ingestion pipeline and saves data/processed_dataset.csv.
+
+    Default mode fails with LiveDataUnavailableError if federalreserve.gov or yfinance
+    cannot supply the full live corpus. Pass allow_offline_fallback=True only for a
+    deliberate offline dry run; that path is labeled OFFLINE and is not experiment data.
+    """
     os.makedirs(DATA_DIR, exist_ok=True)
+    global _USED_OFFLINE_FALLBACK
+    _USED_OFFLINE_FALLBACK = False
     print("[1/4] Downloading & parsing Federal Reserve Greenbook PDFs & Beige Book releases...")
-    docs_df = generate_fed_documents(try_live_scrape=try_live_scrape)
+    docs_df = generate_fed_documents(
+        try_live_scrape=try_live_scrape,
+        allow_offline_fallback=allow_offline_fallback,
+    )
 
     print("[2/4] Downloading SPY daily OHLCV market data via yfinance...")
-    spy_df = download_spy_data()
+    spy_df = download_spy_data(allow_synthetic=allow_offline_fallback or not try_live_scrape)
 
     print("[3/4] Aligning public_release_date, computing 5-day next-open returns & outcome_end_date...")
     processed_df = align_market_data_and_labels(docs_df, spy_df)
@@ -664,7 +780,11 @@ def run_ingestion(try_live_scrape: bool = True) -> pd.DataFrame:
     print_data_quality_summary(processed_df)
 
     processed_df.to_csv(OUTPUT_CSV_PATH, index=False)
-    print(f"[SUCCESS] Saved {len(processed_df)} verified records to {OUTPUT_CSV_PATH}")
+    if _USED_OFFLINE_FALLBACK:
+        print(f"[OFFLINE] Saved {len(processed_df)} records to {OUTPUT_CSV_PATH}")
+        print("[OFFLINE] This file is not the live 104-document experiment corpus.")
+    else:
+        print(f"[SUCCESS] Saved {len(processed_df)} live records to {OUTPUT_CSV_PATH}")
     return processed_df
 
 

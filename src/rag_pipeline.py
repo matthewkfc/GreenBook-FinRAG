@@ -147,7 +147,8 @@ def format_prompt_for_llm(
                 f"meeting_date: {row['meeting_date']} | "
                 f"public_release_date: {row['public_release_date']} | "
                 f"outcome_end_date: {row['outcome_end_date']} | "
-                f"5d_SPY_Outcome: {row['target_label']}\n"
+                f"5d_SPY_Outcome: {row['target_label']} "
+                f"(SPY T+1 Open to T+6 Open after public_release_date, not after meeting_date)\n"
                 f"Excerpt: {row['text']}"
             )
         context_block = "\n\n".join(chunks)
