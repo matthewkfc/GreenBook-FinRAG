@@ -196,8 +196,9 @@ def run_no_rag_llm(
     retrieved_docs table, so the only difference from FinRAG is retrieval.
 
     predict_fn defaults to Cyril's src.llm_prompting.generate_prediction and is called as
-    predict_fn(beige_book_text=..., retrieved_docs=<empty DataFrame>). Replies whose
-    "prediction" is not Up/Down/Flat are counted, reported, and mapped to Flat (no trade).
+    predict_fn(beige_book_text=..., retrieved_docs=<empty DataFrame>, query_date=<Beige Book
+    public_release_date>). Replies whose "prediction" is not Up/Down/Flat are counted,
+    reported, and mapped to Flat (no trade).
     """
     if predict_fn is None:
         from src.llm_prompting import generate_prediction as predict_fn
@@ -206,8 +207,12 @@ def run_no_rag_llm(
     empty_docs = pd.DataFrame(columns=RETRIEVED_DOC_COLUMNS)
 
     predictions, invalid = [], 0
-    for text in bb["text"]:
-        out = predict_fn(beige_book_text=str(text), retrieved_docs=empty_docs)
+    for _, row in bb.iterrows():
+        out = predict_fn(
+            beige_book_text=str(row["text"]),
+            retrieved_docs=empty_docs,
+            query_date=str(row["public_release_date"]),
+        )
         pred = str(out.get("prediction", "")).strip().capitalize()
         if pred not in LABELS:
             invalid += 1
