@@ -16,7 +16,14 @@ per-trade Sharpe * sqrt(8), not sqrt(252/5). The risk-free rate is taken as 0.
 Beige Book windows are about six weeks apart and do not overlap, which is why an i.i.d.
 bootstrap over events is reasonable here.
 
-Run `python -m src.evaluate` to score all baselines on data/processed_dataset.csv.
+Usage:
+  python -m src.evaluate                      # all baselines on data/processed_dataset.csv
+  python -m src.evaluate --with-llm           # also run FinRAG + No-RAG via Ollama, saved to
+                                              # data/llm_predictions.csv (resumable)
+  python -m src.evaluate --predictions data/llm_predictions.csv
+                                              # score a saved LLM run (no Ollama needed): paired
+                                              # bootstrap vs FinRAG and rationale checks
+Add 0-2 ratings in the human_score column of the predictions CSV and they are summarized too.
 """
 
 import argparse
@@ -291,7 +298,56 @@ def evaluate_rationales(
 
 
 # ---------------------------------------------------------------------------
-# CLI: score every baseline on the processed dataset
+# Loading saved LLM runs
+# ---------------------------------------------------------------------------
+
+def load_llm_predictions(path: str, doc_ids: Sequence[str]) -> Dict[str, pd.DataFrame]:
+    """
+    Reads a CSV written by baselines.run_llm_system and returns {system: rows}, with each
+    system's rows aligned to doc_ids. A system that does not cover every Beige Book
+    raises, so a half-finished run is never scored as if it were complete.
+    """
+    preds = pd.read_csv(path, dtype=str, keep_default_na=False)
+    missing_cols = {"doc_id", "system", "prediction", "query_date"} - set(preds.columns)
+    if missing_cols:
+        raise ValueError(f"{path} is missing columns {sorted(missing_cols)}")
+    out = {}
+    for system, rows in preds.groupby("system", sort=False):
+        rows = rows.drop_duplicates("doc_id", keep="last").set_index("doc_id")
+        missing = [d for d in doc_ids if d not in rows.index]
+        if missing:
+            raise ValueError(
+                f"{system} in {path} covers {len(doc_ids) - len(missing)}/{len(doc_ids)} Beige Books "
+                f"(first missing: {missing[0]}); finish the run before scoring it."
+            )
+        out[system] = rows.loc[list(doc_ids)].reset_index()
+    return out
+
+
+def rationale_report(rows: pd.DataFrame, df: pd.DataFrame) -> Dict[str, Any]:
+    """evaluate_rationales() for one saved LLM system, looking up each retrieved doc's dates in df."""
+    meta = df.drop_duplicates("doc_id").set_index("doc_id")
+    docs_list = []
+    for ids in rows.get("retrieved_ids", pd.Series([""] * len(rows))):
+        id_list = [d for d in str(ids).split(";") if d]
+        docs_list.append(meta.reindex(id_list).rename_axis("doc_id").reset_index())
+    report = evaluate_rationales(rows["rationale"].tolist(), docs_list, rows["query_date"].tolist())
+
+    scores = pd.to_numeric(rows.get("human_score", pd.Series(dtype=str)), errors="coerce").dropna()
+    report["human_scores"] = (
+        {
+            "n_rated": int(len(scores)),
+            "mean": float(scores.mean()),
+            "distribution": {str(int(s)): int((scores == s).sum()) for s in sorted(scores.unique())},
+        }
+        if len(scores)
+        else None
+    )
+    return report
+
+
+# ---------------------------------------------------------------------------
+# CLI: score baselines and, optionally, the LLM systems on the processed dataset
 # ---------------------------------------------------------------------------
 
 def _fmt(x: float, digits: int = 3) -> str:
@@ -302,16 +358,42 @@ def _fmt_ci(point: float, ci: list) -> str:
     return f"{_fmt(point)} [{_fmt(ci[0])}, {_fmt(ci[1])}]"
 
 
+def _fmt_rate(x: Optional[float]) -> str:
+    return "n/a" if x is None else f"{x * 100:.0f}%"
+
+
 def main(argv: Optional[Sequence[str]] = None) -> None:
+    import os
+
     from tabulate import tabulate
 
-    from src.baselines import run_constant, run_finbert, run_historical, run_majority, run_no_rag_llm
-    from src.data_ingestion import OUTPUT_CSV_PATH
+    from src.baselines import (
+        FINRAG,
+        run_constant,
+        run_finbert,
+        run_historical,
+        run_llm_system,
+        run_majority,
+        run_retrieval_vote,
+    )
+    from src.data_ingestion import DATA_DIR, OUTPUT_CSV_PATH
+    from src.rag_pipeline import TimeGatedGreenBookRAG
 
-    parser = argparse.ArgumentParser(description="Score GreenBook-FinRAG baselines.")
+    parser = argparse.ArgumentParser(description="Score GreenBook-FinRAG baselines and LLM systems.")
     parser.add_argument("--data", default=OUTPUT_CSV_PATH, help="processed_dataset.csv path")
     parser.add_argument("--skip-finbert", action="store_true", help="skip the FinBERT baseline")
-    parser.add_argument("--with-llm", action="store_true", help="also run the No-RAG LLM baseline (needs Ollama)")
+    parser.add_argument(
+        "--with-llm",
+        action="store_true",
+        help="run FinRAG and No-RAG through Ollama now (resumable) and save them to --llm-out",
+    )
+    parser.add_argument(
+        "--llm-out",
+        default=os.path.join(DATA_DIR, "llm_predictions.csv"),
+        help="CSV that --with-llm writes predictions and rationales to",
+    )
+    parser.add_argument("--predictions", help="score LLM predictions saved earlier by --with-llm")
+    parser.add_argument("--k", type=int, default=3, help="Greenbooks retrieved per Beige Book")
     parser.add_argument("--n-boot", type=int, default=N_BOOT)
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--out", help="optional path to write all metrics as JSON")
@@ -319,6 +401,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     df = pd.read_csv(args.data)
     bb = df[df["source"] == "BeigeBook"].reset_index(drop=True)
+    doc_ids = bb["doc_id"].tolist()
     y_true = bb["target_label"].tolist()
     returns = bb["forward_5d_return"].astype(float).tolist()
     print(
@@ -326,26 +409,37 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         f"gold labels: {bb['target_label'].value_counts().to_dict()}"
     )
 
+    rag = TimeGatedGreenBookRAG(df)
     systems = {
         "Majority (expanding)": run_majority(df),
         "Always Up (long only)": run_constant(df, "Up"),
         "Historical (momentum)": run_historical(df, mode="momentum"),
         "Historical (reversal)": run_historical(df, mode="reversal"),
+        f"Retrieval vote (k={args.k})": run_retrieval_vote(df, rag_engine=rag, k=args.k),
     }
     if not args.skip_finbert:
         systems["FinBERT (zero-shot)"] = run_finbert(df)
+
     if args.with_llm:
         try:
-            systems["No-RAG LLM"] = run_no_rag_llm(df)
+            for use_retrieval in (True, False):
+                run_llm_system(df, use_retrieval=use_retrieval, rag_engine=rag, k=args.k, out_path=args.llm_out)
+            print(f"Saved LLM predictions and rationales to {args.llm_out}")
+            args.predictions = args.llm_out
         except NotImplementedError as exc:
-            print(f"[SKIP] No-RAG LLM: {exc}")
+            print(f"[SKIP] LLM systems: {exc}")
 
-    rows, all_metrics = [], {}
-    for name, preds in systems.items():
-        m = evaluate_predictions(
-            y_true, preds.loc[bb["doc_id"]].tolist(), returns, n_boot=args.n_boot, seed=args.seed
-        )
-        all_metrics[name] = m
+    llm_rows: Dict[str, pd.DataFrame] = {}
+    if args.predictions:
+        llm_rows = load_llm_predictions(args.predictions, doc_ids)
+        for system, rows in llm_rows.items():
+            systems[system] = pd.Series(rows["prediction"].tolist(), index=rows["doc_id"])
+
+    preds = {name: s.loc[doc_ids].tolist() for name, s in systems.items()}
+    rows, all_metrics = [], {"systems": {}}
+    for name, y_pred in preds.items():
+        m = evaluate_predictions(y_true, y_pred, returns, n_boot=args.n_boot, seed=args.seed)
+        all_metrics["systems"][name] = m
         rows.append(
             [
                 name,
@@ -357,7 +451,6 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                 f"{m['cum_net_return'] * 100:.2f}%",
             ]
         )
-
     print(
         tabulate(
             rows,
@@ -370,6 +463,54 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         f"\nSharpe annualized with sqrt({EVENTS_PER_YEAR}) (one 5-day trade per Beige Book), "
         f"{TRANSACTION_COST * 1e4:.0f} bps per active position; {args.n_boot} bootstrap resamples."
     )
+
+    if FINRAG in preds:
+        pair_rows, all_metrics["paired_vs_finrag"] = [], {}
+        for name, y_pred in preds.items():
+            if name == FINRAG:
+                continue
+            pb = paired_bootstrap(y_true, preds[FINRAG], y_pred, returns, n_boot=args.n_boot, seed=args.seed)
+            all_metrics["paired_vs_finrag"][name] = pb
+            pair_rows.append(
+                [f"FinRAG - {name}"]
+                + [f"{_fmt_ci(pb[m]['diff'], pb[m]['diff_ci95'])}  p={_fmt(pb[m]['p_value'])}" for m in METRICS]
+            )
+        print("\nPaired bootstrap, FinRAG minus each system (p = share of resamples where FinRAG is not better):")
+        print(tabulate(pair_rows, headers=["Comparison", "Accuracy diff", "Macro-F1 diff", "Sharpe net diff"],
+                       tablefmt="github"))
+
+        vote_name = f"Retrieval vote (k={args.k})"
+        agree = float(np.mean([a == b for a, b in zip(preds[FINRAG], preds[vote_name])]))
+        all_metrics["finrag_agrees_with_retrieval_vote"] = agree
+        print(f"\nFinRAG agrees with the retrieved Greenbooks' majority label in {agree * 100:.0f}% of Beige Books.")
+
+    if llm_rows:
+        rat_rows, all_metrics["rationales"] = [], {}
+        for system, rows_df in llm_rows.items():
+            rep = rationale_report(rows_df, df)
+            all_metrics["rationales"][system] = rep
+            invalid = int((rows_df.get("valid", pd.Series(["True"] * len(rows_df))).astype(str).str.lower() != "true").sum())
+            hs = rep["human_scores"]
+            rat_rows.append(
+                [
+                    system,
+                    f"{invalid}/{len(rows_df)}",
+                    _fmt_rate(rep["cites_retrieved_doc_rate"]),
+                    _fmt_rate(rep["hallucinated_doc_id_rate"]),
+                    _fmt_rate(rep["unsupported_date_rate"]),
+                    _fmt_rate(rep["future_date_rate"]),
+                    "not rated" if hs is None else f"{hs['mean']:.2f} (n={hs['n_rated']})",
+                ]
+            )
+        print("\nRationale checks (TA Rule 6, separate from direction accuracy):")
+        print(
+            tabulate(
+                rat_rows,
+                headers=["System", "Invalid replies", "Cites retrieved doc", "Hallucinated doc_id",
+                         "Unsupported date", "Future date", "Human score (0-2)"],
+                tablefmt="github",
+            )
+        )
 
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:

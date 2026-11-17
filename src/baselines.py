@@ -15,9 +15,10 @@ TA rules enforced:
   the release-day close, before the T+1 Open entry.
 """
 
+import os
 import re
 import sys
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -187,37 +188,167 @@ def run_finbert(
     return out
 
 
+def _vote(labels: List[str], default: str) -> str:
+    """Most common label; ties go to the label seen first (labels arrive nearest-first)."""
+    if not labels:
+        return default
+    return max(labels, key=lambda lbl: (labels.count(lbl), -labels.index(lbl)))
+
+
+def _build_rag(df: pd.DataFrame):
+    from src.rag_pipeline import TimeGatedGreenBookRAG
+
+    return TimeGatedGreenBookRAG(df)
+
+
+def run_retrieval_vote(
+    df: pd.DataFrame, rag_engine=None, k: int = 3, default: str = "Flat"
+) -> pd.Series:
+    """
+    Retrieval-only baseline (no LLM): predicts the majority target_label of the k
+    time-gated Greenbooks that FinRAG retrieves for each Beige Book, with ties going to
+    the nearest one. It measures how much signal the retrieved outcomes carry by
+    themselves, which tells us whether the LLM should follow them.
+    """
+    rag_engine = rag_engine or _build_rag(df)
+    bb = _beige_books(df)
+    predictions = []
+    for _, row in bb.iterrows():
+        docs = rag_engine.retrieve_context(
+            query_date=str(row["public_release_date"]), query_text=str(row["text"]), k=k
+        )
+        predictions.append(_vote(docs["target_label"].astype(str).tolist(), default))
+    return _as_series(bb, predictions, "retrieval_vote")
+
+
+# ---------------------------------------------------------------------------
+# LLM systems: FinRAG and the No-RAG ablation share one code path
+# ---------------------------------------------------------------------------
+
+FINRAG = "FinRAG"
+NO_RAG = "No-RAG LLM"
+LLM_OUTPUT_COLUMNS = [
+    "doc_id",
+    "query_date",
+    "system",
+    "prediction",
+    "valid",
+    "rationale",
+    "error",
+    "retrieved_ids",
+    "retrieved_labels",
+    "human_score",
+]
+
+
+def _call_llm(predict_fn, text: str, docs: pd.DataFrame, query_date: str) -> Tuple[str, bool, str, str]:
+    """
+    One LLM call -> (prediction, valid, rationale, error). A ValueError from predict_fn
+    (unparseable JSON, label outside Up/Down/Flat) is recorded as an invalid reply and
+    mapped to Flat (no trade). Any other exception, such as Ollama not running or the
+    model not pulled, propagates, so a broken setup cannot become 32 silent Flats.
+    """
+    try:
+        out = predict_fn(beige_book_text=text, retrieved_docs=docs, query_date=query_date)
+    except ValueError as exc:
+        return "Flat", False, "", f"ValueError: {exc}"
+    pred = str(out.get("prediction", "")).strip().capitalize()
+    rationale = str(out.get("rationale", "") or "").strip()
+    if pred not in LABELS:
+        return "Flat", False, rationale, f"invalid prediction {out.get('prediction')!r}"
+    return pred, True, rationale, ""
+
+
+def run_llm_system(
+    df: pd.DataFrame,
+    use_retrieval: bool = True,
+    predict_fn: Optional[Callable[..., Dict[str, str]]] = None,
+    rag_engine=None,
+    k: int = 3,
+    out_path: Optional[str] = None,
+) -> pd.DataFrame:
+    """
+    Runs the LLM over every Beige Book and returns one row per Beige Book with the
+    columns in LLM_OUTPUT_COLUMNS.
+
+    use_retrieval=True is FinRAG: the top-k time-gated Greenbooks go into the prompt.
+    use_retrieval=False is the No-RAG ablation: the same call with an empty
+    retrieved_docs, so retrieval is the only difference between the two.
+
+    predict_fn defaults to src.llm_prompting.generate_prediction and is called as
+    predict_fn(beige_book_text=..., retrieved_docs=..., query_date=<public_release_date>).
+
+    out_path: each row is appended to this CSV as soon as it finishes, and rows already
+    in the file for this system are reused, so an interrupted Ollama run resumes where
+    it stopped. The empty human_score column is for the 0-2 rationale ratings.
+    """
+    if predict_fn is None:
+        from src.llm_prompting import generate_prediction as predict_fn
+    system = FINRAG if use_retrieval else NO_RAG
+    if use_retrieval and rag_engine is None:
+        rag_engine = _build_rag(df)
+
+    done: Dict[str, dict] = {}
+    if out_path and os.path.exists(out_path):
+        previous = pd.read_csv(out_path, dtype=str, keep_default_na=False)
+        done = {r["doc_id"]: r for r in previous[previous["system"] == system].to_dict("records")}
+        if done:
+            print(
+                f"[RESUME] Reusing {len(done)} {system} rows from {out_path}. "
+                "Delete that file first if the prompt, model or k changed."
+            )
+
+    bb = _beige_books(df)
+    empty_docs = pd.DataFrame(columns=RETRIEVED_DOC_COLUMNS)
+    rows = []
+    for i, row in bb.iterrows():
+        doc_id = str(row["doc_id"])
+        if doc_id in done:
+            rows.append(done[doc_id])
+            continue
+        query_date = str(row["public_release_date"])
+        docs = (
+            rag_engine.retrieve_context(query_date=query_date, query_text=str(row["text"]), k=k)
+            if use_retrieval
+            else empty_docs
+        )
+        pred, valid, rationale, error = _call_llm(predict_fn, str(row["text"]), docs, query_date)
+        record = {
+            "doc_id": doc_id,
+            "query_date": query_date,
+            "system": system,
+            "prediction": pred,
+            "valid": valid,
+            "rationale": rationale,
+            "error": error,
+            "retrieved_ids": ";".join(docs["doc_id"].astype(str)),
+            "retrieved_labels": ";".join(docs["target_label"].astype(str)),
+            "human_score": "",
+        }
+        rows.append(record)
+        if out_path:
+            pd.DataFrame([record], columns=LLM_OUTPUT_COLUMNS).to_csv(
+                out_path, mode="a", header=not os.path.exists(out_path), index=False
+            )
+        print(f"[{system} {i + 1}/{len(bb)}] {doc_id} -> {pred}{'' if valid else ' (invalid reply)'}")
+
+    out = pd.DataFrame(rows, columns=LLM_OUTPUT_COLUMNS)
+    out["valid"] = out["valid"].astype(str).str.lower().eq("true")
+    n_invalid = int((~out["valid"]).sum())
+    if n_invalid:
+        print(f"[WARN] {system}: {n_invalid}/{len(out)} invalid replies were mapped to Flat.")
+    return out
+
+
 def run_no_rag_llm(
     df: pd.DataFrame,
     predict_fn: Optional[Callable[..., Dict[str, str]]] = None,
 ) -> pd.Series:
     """
-    No-RAG LLM ablation: the same LLM call as the full system, but with an empty
-    retrieved_docs table, so the only difference from FinRAG is retrieval.
-
-    predict_fn defaults to Cyril's src.llm_prompting.generate_prediction and is called as
-    predict_fn(beige_book_text=..., retrieved_docs=<empty DataFrame>, query_date=<Beige Book
-    public_release_date>). Replies whose "prediction" is not Up/Down/Flat are counted,
-    reported, and mapped to Flat (no trade).
+    No-RAG LLM ablation as a Series of labels (same interface as the other baselines).
+    See run_llm_system(use_retrieval=False) for the full output with rationales.
     """
-    if predict_fn is None:
-        from src.llm_prompting import generate_prediction as predict_fn
-
-    bb = _beige_books(df)
-    empty_docs = pd.DataFrame(columns=RETRIEVED_DOC_COLUMNS)
-
-    predictions, invalid = [], 0
-    for _, row in bb.iterrows():
-        out = predict_fn(
-            beige_book_text=str(row["text"]),
-            retrieved_docs=empty_docs,
-            query_date=str(row["public_release_date"]),
-        )
-        pred = str(out.get("prediction", "")).strip().capitalize()
-        if pred not in LABELS:
-            invalid += 1
-            pred = "Flat"
-        predictions.append(pred)
-    if invalid:
-        print(f"[WARN] No-RAG LLM returned {invalid}/{len(bb)} invalid predictions; mapped to Flat.")
-    return _as_series(bb, predictions, "no_rag_llm")
+    out = run_llm_system(df, use_retrieval=False, predict_fn=predict_fn)
+    return pd.Series(
+        out["prediction"].tolist(), index=pd.Index(out["doc_id"], name="doc_id"), name="no_rag_llm"
+    )
