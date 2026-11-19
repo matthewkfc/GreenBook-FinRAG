@@ -301,16 +301,36 @@ def evaluate_rationales(
 # Loading saved LLM runs
 # ---------------------------------------------------------------------------
 
-def load_llm_predictions(path: str, doc_ids: Sequence[str]) -> Dict[str, pd.DataFrame]:
+def load_llm_predictions(
+    path: str,
+    doc_ids: Sequence[str],
+    release_dates: Optional[Dict[str, str]] = None,
+) -> Dict[str, pd.DataFrame]:
     """
     Reads a CSV written by baselines.run_llm_system and returns {system: rows}, with each
     system's rows aligned to doc_ids. A system that does not cover every Beige Book
     raises, so a half-finished run is never scored as if it were complete.
+
+    release_dates ({doc_id: public_release_date}) replaces the CSV's query_date column.
+    Opening and re-saving the CSV in Excel rewrites ISO dates in the locale format
+    (2022-01-12 -> 12/1/2022), which breaks the date checks in evaluate_rationales, so
+    the dataset's dates are the ones to trust.
     """
     preds = pd.read_csv(path, dtype=str, keep_default_na=False)
     missing_cols = {"doc_id", "system", "prediction", "query_date"} - set(preds.columns)
     if missing_cols:
         raise ValueError(f"{path} is missing columns {sorted(missing_cols)}")
+    if release_dates is not None:
+        canonical = preds["doc_id"].map(release_dates)
+        changed = canonical.notna() & (canonical != preds["query_date"])
+        if changed.any():
+            example = preds.loc[changed, "query_date"].iloc[0]
+            print(
+                f"[NOTE] {int(changed.sum())} query_date values in {path} are not the dataset's ISO "
+                f"release dates (e.g. {example!r}, typical after an Excel re-save); "
+                "using public_release_date from the dataset instead."
+            )
+        preds["query_date"] = canonical.fillna(preds["query_date"])
     out = {}
     for system, rows in preds.groupby("system", sort=False):
         rows = rows.drop_duplicates("doc_id", keep="last").set_index("doc_id")
@@ -431,7 +451,9 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     llm_rows: Dict[str, pd.DataFrame] = {}
     if args.predictions:
-        llm_rows = load_llm_predictions(args.predictions, doc_ids)
+        llm_rows = load_llm_predictions(
+            args.predictions, doc_ids, dict(zip(bb["doc_id"], bb["public_release_date"].astype(str)))
+        )
         for system, rows in llm_rows.items():
             systems[system] = pd.Series(rows["prediction"].tolist(), index=rows["doc_id"])
 
