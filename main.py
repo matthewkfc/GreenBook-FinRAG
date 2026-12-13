@@ -47,21 +47,34 @@ def main() -> None:
     )
     print(f"Formatted LLM Prompt successfully ({len(formatted_prompt)} chars).")
 
-    print("\n=== [STEP 3] Calling Cyril's LLM Prediction Stub (src/llm_prompting.py) ===")
+    print("\n=== [STEP 3] Calling generate_prediction (src/llm_prompting.py) ===")
     y_pred = []
     try:
-        llm_out = generate_prediction(beige_book_text=q_text, retrieved_docs=retrieved_docs)
+        llm_out = generate_prediction(
+            beige_book_text=q_text,
+            retrieved_docs=retrieved_docs,
+            query_date=q_date,
+        )
         print(f"LLM Output: {llm_out}")
         y_pred = [llm_out.get("prediction", "Flat")] * len(beige_books)
     except NotImplementedError as exc:
         print(f"[STUB VERIFIED] Caught expected NotImplementedError -> {exc}")
         y_pred = ["Flat"] * len(beige_books)
+    except Exception as exc:
+        print(
+            "[LLM SKIPPED] Could not get a prediction from Ollama "
+            f"({type(exc).__name__}: {exc}). "
+            "Start the local model with `ollama serve` and `ollama pull llama3`. "
+            "A saved 32-book run can still be scored with "
+            "`python -m src.evaluate --predictions data/llm_predictions.csv`."
+        )
+        y_pred = ["Flat"] * len(beige_books)
 
-    print("\n=== [STEP 4] Calling Charles's Baseline Stubs (src/baselines.py) ===")
+    print("\n=== [STEP 4] Running baseline models (src/baselines.py) ===")
     run_majority(df)
     run_historical(df)
     run_finbert(df)
-    print("[STUB VERIFIED] Baseline stubs (run_majority, run_historical, run_finbert) executed cleanly.")
+    print("[OK] Majority, historical, and FinBERT baselines finished.")
 
     print("\n=== [STEP 5] Calling Charles's Evaluation Stub (src/evaluate.py) ===")
     y_true = beige_books["target_label"].tolist()
@@ -72,7 +85,11 @@ def main() -> None:
     )
     try:
         metrics = evaluate_predictions(y_true=y_true, y_pred=y_pred, returns=returns)
-        print(f"Evaluation Metrics: {metrics}")
+        print(
+            "Smoke-test metrics for this one fallback vector "
+            "(not the saved 32-book FinRAG run): "
+            f"{metrics}"
+        )
     except NotImplementedError as exc:
         print(f"[STUB VERIFIED] Caught expected NotImplementedError -> {exc}")
 

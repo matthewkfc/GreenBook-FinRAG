@@ -58,3 +58,20 @@ python main.py
 | `src/data_ingestion.py`, `src/rag_pipeline.py`, `src/leakage_test.py`, `src/auditable_example.py`, `main.py` | **Architecture / RAG Lead** | Live Fed PDF/HTML ingestion, `all-MiniLM-L6-v2` + `FAISS` time-gated RAG, TA Rule 3 & Rule 5 proofs |
 | `src/baselines.py`, `src/evaluate.py` | **Charles** (`feat/baselines-eval`) | Majority, Always-Up, Historical momentum/reversal, zero-shot FinBERT, and the No-RAG LLM wrapper (same `generate_prediction` call with empty `retrieved_docs`). Accuracy, Macro-F1, Sharpe net of 10 bps, bootstrap CIs, paired bootstrap, rationale checks |
 | `src/llm_prompting.py`, `app.py` | **Cyril** (`feat/llm-gradio`) | Local Ollama (`llama3`) JSON inference (`generate_prediction`) and the Gradio UI. The No-RAG wrapper stays in Charles's file and calls this function |
+
+---
+
+## Final results (32 Beige Books, 2022–2025)
+
+Scored from Cyril's 64-row run (`results/llm_predictions.csv`: 32 FinRAG + 32 No-RAG, all valid, all human-scored). The copy attached to PR #1 was re-saved in Excel, which rewrote `2022-01-12` as `12/1/2022`. `load_llm_predictions` now replaces those dates with `public_release_date` from the dataset. With that correction the future-date rate is 0% for both systems. The log's 9% and 22% figures are the Excel artifact.
+
+Retrieval was rechecked locally: FinRAG's three Greenbooks match time-gated retrieval for 32/32 Beige Books, and none has `public_release_date` or `outcome_end_date` on or after the query date.
+
+| System | Accuracy | Macro-F1 | Sharpe net of 10 bps [95% CI] | Human rationale score |
+| :--- | ---: | ---: | :--- | ---: |
+| FinRAG | 0.250 | 0.216 | -1.41 [-2.52, -0.46] | 1.84 |
+| No-RAG LLM | 0.219 | 0.208 | -1.05 [-1.89, -0.14] | 1.19 |
+| Always Up | 0.375 | 0.182 | -0.06 [-1.07, 1.02] | — |
+| Historical reversal | 0.312 | 0.311 | 0.44 [-0.56, 1.35] | — |
+
+FinRAG minus No-RAG accuracy is +0.031 (paired bootstrap p=0.43). Retrieval did not improve direction. It did improve rationales: 91% of FinRAG rationales cite a document that was actually retrieved, and the hallucinated-doc rate is 0%. FinRAG human scores are 1.88 on correct calls and 1.83 on wrong calls, which is the Rule 6 split between rationale quality and directional accuracy. These 32 events are the full test set. The directional result is not a failure of the date gate, and it is not something to repair by flipping the labels after seeing the outcomes.
