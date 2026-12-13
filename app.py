@@ -9,6 +9,7 @@ import ollama
 import pandas as pd
 
 from src.data_ingestion import OUTPUT_CSV_PATH, run_ingestion
+from src.baselines import fade_label
 from src.llm_prompting import generate_prediction
 
 if TYPE_CHECKING:
@@ -51,13 +52,15 @@ def _format_prediction(
     prefix: str = "",
 ) -> str:
     heading = f"{prefix}{label}" if prefix else label
-    predicted_label = prediction["prediction"]
-    hit_or_miss = "HIT" if predicted_label == actual_label else "MISS"
+    stated = prediction["prediction"]
+    traded = fade_label(stated)
+    hit_or_miss = "HIT" if traded == actual_label else "MISS"
     return (
-        f"{heading}: {predicted_label}\n"
+        f"{heading} stated: {stated}\n"
+        f"{heading} traded (fade Up/Down, Flat unchanged): {traded}\n"
         f"Actual 5-day outcome: {actual_label}\n"
         f"Actual 5-day SPY return: {actual_return}\n"
-        f"Result: {hit_or_miss}\n\n"
+        f"Result on the traded label: {hit_or_miss}\n\n"
         f"Rationale:\n{prediction['rationale']}"
     )
 

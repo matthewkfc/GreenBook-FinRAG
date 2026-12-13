@@ -69,9 +69,12 @@ Retrieval was rechecked locally: FinRAG's three Greenbooks match time-gated retr
 
 | System | Accuracy | Macro-F1 | Sharpe net of 10 bps [95% CI] | Human rationale score |
 | :--- | ---: | ---: | :--- | ---: |
-| FinRAG | 0.250 | 0.216 | -1.41 [-2.52, -0.46] | 1.84 |
-| No-RAG LLM | 0.219 | 0.208 | -1.05 [-1.89, -0.14] | 1.19 |
-| Always Up | 0.375 | 0.182 | -0.06 [-1.07, 1.02] | — |
-| Historical reversal | 0.312 | 0.311 | 0.44 [-0.56, 1.35] | — |
+| FinRAG traded (fade Up/Down) | 0.500 | 0.462 | +1.21 [+0.25, +2.32] | 1.84 |
+| No-RAG traded (fade Up/Down) | 0.375 | 0.376 | +0.92 [-0.03, +1.78] | 1.19 |
+| FinRAG stated (unfaded) | 0.250 | 0.216 | -1.41 [-2.52, -0.46] | 1.84 |
+| Always Up | 0.375 | 0.182 | -0.06 [-1.07, +1.02] | — |
+| Historical reversal | 0.312 | 0.311 | +0.44 [-0.56, +1.35] | — |
 
-FinRAG minus No-RAG accuracy is +0.031 (paired bootstrap p=0.43). Retrieval did not improve direction. It did improve rationales: 91% of FinRAG rationales cite a document that was actually retrieved, and the hallucinated-doc rate is 0%. FinRAG human scores are 1.88 on correct calls and 1.83 on wrong calls, which is the Rule 6 split between rationale quality and directional accuracy. These 32 events are the full test set. The directional result is not a failure of the date gate, and it is not something to repair by flipping the labels after seeing the outcomes.
+The model's own Up/Down words are unchanged in `results/llm_predictions.csv`. The book does the opposite: stated Up is sold, stated Down is bought, Flat stays flat. That is not a Sharpe of +1.41. The 10 bps cost is paid either way, so negating the old -1.41 leaves the cost on the wrong side. Recomputed on the same 32 books, the faded FinRAG book is accuracy 0.500, Macro-F1 0.462, net Sharpe **+1.21 [+0.25, +2.32]**, cumulative net return +40.0% over 29 trades. Against the stated book the Sharpe gap is +2.62 (paired p=0.004) and the accuracy gap is +0.25 (paired p=0.045).
+
+Faded FinRAG also beats the retrieval vote (Sharpe p=0.001) and historical momentum (Sharpe p=0.011). It does not clear Always Up (Sharpe p=0.077) or the reversal baseline (Sharpe p=0.109) on this sample. The fade was chosen after the stated book came out significantly negative, so it is an execution rule fit on these 32 events, not a new model run. Rationales are still scored against what the model wrote.

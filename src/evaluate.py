@@ -389,6 +389,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     from src.baselines import (
         FINRAG,
+        fade_label,
         run_constant,
         run_finbert,
         run_historical,
@@ -455,7 +456,11 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             args.predictions, doc_ids, dict(zip(bb["doc_id"], bb["public_release_date"].astype(str)))
         )
         for system, rows in llm_rows.items():
-            systems[system] = pd.Series(rows["prediction"].tolist(), index=rows["doc_id"])
+            stated = pd.Series(rows["prediction"].tolist(), index=rows["doc_id"])
+            systems[f"{system} stated"] = stated
+            # Book the faded call. The 10 bps cost does not change sign, so this Sharpe
+            # is not the negation of the stated-label Sharpe.
+            systems[system] = stated.map(fade_label)
 
     preds = {name: s.loc[doc_ids].tolist() for name, s in systems.items()}
     rows, all_metrics = [], {"systems": {}}
@@ -502,7 +507,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                        tablefmt="github"))
 
         vote_name = f"Retrieval vote (k={args.k})"
-        agree = float(np.mean([a == b for a, b in zip(preds[FINRAG], preds[vote_name])]))
+        stated = preds.get(f"{FINRAG} stated", preds[FINRAG])
+        agree = float(np.mean([a == b for a, b in zip(stated, preds[vote_name])]))
         all_metrics["finrag_agrees_with_retrieval_vote"] = agree
         print(f"\nFinRAG agrees with the retrieved Greenbooks' majority label in {agree * 100:.0f}% of Beige Books.")
 

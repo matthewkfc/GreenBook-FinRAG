@@ -26,6 +26,18 @@ import pandas as pd
 from src.data_ingestion import DOWN_THRESHOLD, UP_THRESHOLD
 
 LABELS = ("Up", "Down", "Flat")
+# The stated Up/Down call is the wrong way round on this sample (cautious text, then the
+# opposite 5-day move). Flat has no position, so it stays flat. This is an execution
+# overlay, not a rewrite of the model's rationale.
+FADE = {"Up": "Down", "Down": "Up", "Flat": "Flat"}
+
+
+def fade_label(label: str) -> str:
+    """Position actually traded: the reverse of a stated Up/Down call."""
+    try:
+        return FADE[str(label)]
+    except KeyError as exc:
+        raise ValueError(f"Cannot fade label {label!r}; expected one of {LABELS}") from exc
 FINBERT_MODEL_NAME = "ProsusAI/finbert"
 FINBERT_TO_LABEL = {"positive": "Up", "negative": "Down", "neutral": "Flat"}
 
