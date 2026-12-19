@@ -1,13 +1,14 @@
 """
 main.py
 End-to-End Integration Wiring for GreenBook-FinRAG.
+Authors: Matthew Cheng (Cheng Kam Fung), Cyril Cheng (Cheng Tsz Yiu), Huahui Wu.
 
 Pipeline Flow:
 1. Load (or ingest) data/processed_dataset.csv
 2. Build FAISS index and run time-gated retrieval for each Beige Book
-3. Call Cyril's LLM prediction stub (src/llm_prompting.py)
-4. Call Charles's Baseline stubs (src/baselines.py)
-5. Call Charles's Evaluation stub (src/evaluate.py)
+3. Call Cyril Cheng's LLM prediction module (src/llm_prompting.py)
+4. Run Huahui Wu's baselines (src/baselines.py)
+5. Run Huahui Wu's evaluation (src/evaluate.py)
 """
 
 import os
@@ -66,7 +67,7 @@ def main() -> None:
             f"({type(exc).__name__}: {exc}). "
             "Start the local model with `ollama serve` and `ollama pull llama3`. "
             "A saved 32-book run can still be scored with "
-            "`python -m src.evaluate --predictions data/llm_predictions.csv`."
+            "`python -m src.evaluate --predictions results/llm_predictions.csv`."
         )
         y_pred = ["Flat"] * len(beige_books)
 
@@ -76,7 +77,7 @@ def main() -> None:
     run_finbert(df)
     print("[OK] Majority, historical, and FinBERT baselines finished.")
 
-    print("\n=== [STEP 5] Calling Charles's Evaluation Stub (src/evaluate.py) ===")
+    print("\n=== [STEP 5] Evaluation smoke test (src/evaluate.py) ===")
     y_true = beige_books["target_label"].tolist()
     returns = (
         beige_books["forward_5d_return"].tolist()

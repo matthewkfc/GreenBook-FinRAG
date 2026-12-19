@@ -1,0 +1,38 @@
+# Deterministic Google Cloud Storage (GCS) artifact layout for GreenBook-FinRAG
+# Override bucket/region via environment variables: GCP_PROJECT_ID, GCP_REGION, GCS_BUCKET
+schema_version: "1.0.0"
+dataset_version: "v1"
+coverage_era: "electronic_spy_28y_1998_2025"
+
+gcp:
+  project_id: "${GCP_PROJECT_ID}"
+  region: "${GCP_REGION:-us-central1}"
+  artifact_registry_repo: "greenbook-finrag"
+  image_name: "greenbook-finrag-cloud"
+  primary_machine_type: "g2-standard-8"
+  primary_accelerator: "NVIDIA_L4"
+  primary_accelerator_count: 1
+  fallback_machine_type: "n1-standard-8"
+  fallback_accelerator: "NVIDIA_TESLA_T4"
+  fallback_accelerator_count: 1
+  spot_provisioning: true
+
+gcs:
+  bucket: "gs://${GCS_BUCKET}"
+  prefix: "greenbook-finrag/v1"
+  paths:
+    raw_archive: "gs://${GCS_BUCKET}/greenbook-finrag/v1/raw/"
+    raw_manifest: "gs://${GCS_BUCKET}/greenbook-finrag/v1/raw/raw_ingest_manifest.json"
+    interim_dir: "gs://${GCS_BUCKET}/greenbook-finrag/v1/interim/"
+    processed_dataset: "gs://${GCS_BUCKET}/greenbook-finrag/v1/processed/v1/processed_dataset.csv"
+    event_study_panel: "gs://${GCS_BUCKET}/greenbook-finrag/v1/processed/v1/event_study_panel.csv"
+    dataset_manifest: "gs://${GCS_BUCKET}/greenbook-finrag/v1/processed/v1/manifest.json"
+    finbert_scores: "gs://${GCS_BUCKET}/greenbook-finrag/v1/interim/finbert_scores.csv"
+    retriever_checkpoint: "gs://${GCS_BUCKET}/greenbook-finrag/v1/checkpoints/greenbook_minilm_ft/"
+    results_dir: "gs://${GCS_BUCKET}/greenbook-finrag/v1/results/"
+    figures_dir: "gs://${GCS_BUCKET}/greenbook-finrag/v1/figures/"
+    cloud_manifest: "gs://${GCS_BUCKET}/greenbook-finrag/v1/reproducibility_manifest_cloud.json"
+
+secrets:
+  hf_token_secret_name: "greenbook-finrag-hf-token"
+  llm_api_key_secret_name: "greenbook-finrag-llm-api-key"

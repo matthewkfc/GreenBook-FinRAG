@@ -1,5 +1,6 @@
 """
 src/leakage_test.py
+Owner: Matthew Cheng (Cheng Kam Fung).
 LEAKAGE DIAGNOSTIC (Un-Gated Retrieval Ablation vs. Production Time-Gated RAG).
 
 TA Rule 3 Clarification:
@@ -14,7 +15,7 @@ TA Rule 3 Clarification:
 import pandas as pd
 from tabulate import tabulate
 from src.rag_pipeline import TimeGatedGreenBookRAG
-from src.data_ingestion import OUTPUT_CSV_PATH, run_ingestion
+from src.data_cleaning import PROCESSED_V1_CSV, load_v1_compat
 
 
 def check_leakage_flags(results_df: pd.DataFrame, query_date: str) -> pd.DataFrame:
@@ -46,33 +47,19 @@ def retrieve_context_ungated_leakage_diagnostic(
     return check_leakage_flags(results, query_date=query_date)
 
 
-def run_leakage_diagnostic(dataset_path: str = OUTPUT_CSV_PATH, k: int = 3) -> None:
+def leakage_slot_counts(df: pd.DataFrame, rag_engine: TimeGatedGreenBookRAG, k: int = 3) -> dict:
     """
-    Compares Production Time-Gated Retrieval (0% leakage verified) against the
-    Un-Gated Leakage Diagnostic Ablation across all Beige Book queries.
+    Count leaked retrieval slots. A slot leaks if public_release_date or outcome_end_date
+    is on or after the query date. The ungated search is a diagnostic, not a baseline.
     """
-    try:
-        df = pd.read_csv(dataset_path)
-    except FileNotFoundError:
-        df = run_ingestion(try_live_scrape=True)
-
-    rag_engine = TimeGatedGreenBookRAG(df)
     beige_books = df[df["source"] == "BeigeBook"].copy().reset_index(drop=True)
-
-    print("=" * 108)
-    print("LEAKAGE DIAGNOSTIC REPORT: PRODUCTION TIME-GATED RAG (0% LEAKAGE) vs. UN-GATED ABLATION (TA RULE 3)")
-    print("=" * 108)
-
     summary_rows = []
-    total_gated_slots = 0
-    total_gated_leaked = 0
-    total_ungated_slots = 0
-    total_ungated_leaked = 0
+    total_gated_slots = total_gated_leaked = 0
+    total_ungated_slots = total_ungated_leaked = 0
 
     for _, bb in beige_books.iterrows():
         q_date = str(bb["public_release_date"])
         q_text = str(bb["text"])
-
         gated_res = check_leakage_flags(
             rag_engine.retrieve_context(query_date=q_date, query_text=q_text, k=k),
             query_date=q_date,
@@ -80,31 +67,58 @@ def run_leakage_diagnostic(dataset_path: str = OUTPUT_CSV_PATH, k: int = 3) -> N
         ungated_res = retrieve_context_ungated_leakage_diagnostic(
             rag_engine=rag_engine, query_date=q_date, query_text=q_text, k=k
         )
-
         gated_leaked_count = int(gated_res["is_leaked"].sum())
         ungated_leaked_count = int(ungated_res["is_leaked"].sum())
-
         total_gated_slots += len(gated_res)
         total_gated_leaked += gated_leaked_count
         total_ungated_slots += len(ungated_res)
         total_ungated_leaked += ungated_leaked_count
-
         leaked_ids = ungated_res.loc[ungated_res["is_leaked"], "doc_id"].tolist()
-        gated_ids = gated_res["doc_id"].tolist()
-
         summary_rows.append(
             {
                 "Beige Book ID": bb["doc_id"],
                 "Query Date": q_date,
-                "Time-Gated Top-k": ", ".join(gated_ids),
+                "Time-Gated Top-k": ", ".join(gated_res["doc_id"].tolist()),
                 "Time-Gated Leaks": f"{gated_leaked_count}/{len(gated_res)}",
                 "Un-Gated Ablation Leaks": f"{ungated_leaked_count}/{len(ungated_res)}",
                 "Blocked Future Docs (Ablation)": ", ".join(leaked_ids) if leaked_ids else "None",
             }
         )
 
-    assert total_gated_leaked == 0, "FATAL: Production Time-Gated RAG leaked future information!"
+    if total_gated_leaked != 0:
+        raise AssertionError("FATAL: Production Time-Gated RAG leaked future information!")
+    return {
+        "rows": summary_rows,
+        "gated_leaked": total_gated_leaked,
+        "gated_slots": total_gated_slots,
+        "ungated_leaked": total_ungated_leaked,
+        "ungated_slots": total_ungated_slots,
+    }
 
+
+def run_leakage_diagnostic(dataset_path: str = PROCESSED_V1_CSV, k: int = 3) -> dict:
+    """
+    Compares Production Time-Gated Retrieval (0% leakage verified) against the
+    Un-Gated Leakage Diagnostic Ablation across all Beige Book queries.
+    """
+    if dataset_path == PROCESSED_V1_CSV or dataset_path.endswith("v1/processed_dataset.csv"):
+        df = load_v1_compat(dataset_path)
+    else:
+        df = pd.read_csv(dataset_path)
+
+    rag_engine = TimeGatedGreenBookRAG(df)
+    audit = leakage_slot_counts(df, rag_engine, k=k)
+    summary_rows = audit["rows"]
+    total_gated_leaked = audit["gated_leaked"]
+    total_gated_slots = audit["gated_slots"]
+    total_ungated_leaked = audit["ungated_leaked"]
+    total_ungated_slots = audit["ungated_slots"]
+
+    print("=" * 108)
+    return audit
+    print("LEAKAGE DIAGNOSTIC REPORT: PRODUCTION TIME-GATED RAG (0% LEAKAGE) vs. UN-GATED ABLATION (TA RULE 3)")
+    print("=" * 108)
+    return audit
     print(tabulate(summary_rows, headers="keys", tablefmt="github"))
     ungated_rate = (total_ungated_leaked / total_ungated_slots * 100.0) if total_ungated_slots else 0.0
     gated_rate = (total_gated_leaked / total_gated_slots * 100.0) if total_gated_slots else 0.0
@@ -118,6 +132,7 @@ def run_leakage_diagnostic(dataset_path: str = OUTPUT_CSV_PATH, k: int = 3) -> N
         f"{total_gated_leaked}/{total_gated_slots} leaked slots ({gated_rate:.1f}% leakage — ZERO LOOK-AHEAD BIAS)."
     )
     print("=" * 108)
+    return audit
 
 
 if __name__ == "__main__":

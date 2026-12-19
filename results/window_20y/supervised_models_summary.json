@@ -1,0 +1,1095 @@
+{
+  "n_test": 40,
+  "selected_configs": {
+    "Supervised Text-Only (No-RAG)": {
+      "C": 1.0,
+      "class_weight": null,
+      "dev_macro_f1": 0.5045502645502645,
+      "dev_acc": 0.5833333333333334
+    },
+    "Supervised + GreenBook-RAG": {
+      "C": 0.25,
+      "class_weight": null,
+      "dev_macro_f1": 0.45502645502645506,
+      "dev_acc": 0.4583333333333333
+    },
+    "Supervised + BeigeBook-RAG": {
+      "C": 0.5,
+      "class_weight": "balanced",
+      "dev_macro_f1": 0.4586894586894587,
+      "dev_acc": 0.5416666666666666
+    },
+    "Supervised Dual-Track InfoGap-RAG": {
+      "C": 0.1,
+      "class_weight": null,
+      "dev_macro_f1": 0.4902534113060429,
+      "dev_acc": 0.5
+    }
+  },
+  "test_systems": {
+    "Majority (expanding)": {
+      "n": 40,
+      "accuracy": 0.4,
+      "accuracy_ci95": [
+        0.25,
+        0.55
+      ],
+      "macro_f1": 0.19047619047619047,
+      "macro_f1_ci95": [
+        0.13333333333333333,
+        0.23655913978494625
+      ],
+      "sharpe_net": NaN,
+      "sharpe_net_ci95": [
+        NaN,
+        NaN
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "per_class": {
+        "Up": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285714,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            15
+          ],
+          [
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            0,
+            16
+          ]
+        ]
+      },
+      "sharpe_gross": NaN,
+      "n_trades": 0,
+      "cum_net_return": 0.0,
+      "pred_distribution": {
+        "Up": 0,
+        "Down": 0,
+        "Flat": 40
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Always Up (buy & hold)": {
+      "n": 40,
+      "accuracy": 0.375,
+      "accuracy_ci95": [
+        0.225,
+        0.525
+      ],
+      "macro_f1": 0.1818181818181818,
+      "macro_f1_ci95": [
+        0.12244897959183675,
+        0.22950819672131148
+      ],
+      "sharpe_net": 0.16942610987571205,
+      "sharpe_net_ci95": [
+        -0.7208852073211389,
+        1.1399535880307512
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "per_class": {
+        "Up": {
+          "precision": 0.375,
+          "recall": 1.0,
+          "f1": 0.5454545454545454,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            15,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0
+          ]
+        ]
+      },
+      "sharpe_gross": 0.2764106770942971,
+      "n_trades": 40,
+      "cum_net_return": 0.05084521230793415,
+      "pred_distribution": {
+        "Up": 40,
+        "Down": 0,
+        "Flat": 0
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Historical momentum (o2o)": {
+      "n": 40,
+      "accuracy": 0.3,
+      "accuracy_ci95": [
+        0.175,
+        0.45
+      ],
+      "macro_f1": 0.2891035832212303,
+      "macro_f1_ci95": [
+        0.14415259340451156,
+        0.42932518461930214
+      ],
+      "sharpe_net": 0.3347043228021295,
+      "sharpe_net_ci95": [
+        -0.5256469896354615,
+        1.2992210887668951
+      ],
+      "balanced_accuracy": 0.287962962962963,
+      "per_class": {
+        "Up": {
+          "precision": 0.36363636363636365,
+          "recall": 0.26666666666666666,
+          "f1": 0.3076923076923077,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.25,
+          "recall": 0.2222222222222222,
+          "f1": 0.23529411764705882,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.2857142857142857,
+          "recall": 0.375,
+          "f1": 0.32432432432432434,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            4,
+            3,
+            8
+          ],
+          [
+            0,
+            2,
+            7
+          ],
+          [
+            7,
+            3,
+            6
+          ]
+        ]
+      },
+      "sharpe_gross": 0.4080328713327891,
+      "n_trades": 19,
+      "cum_net_return": 0.08167635669044815,
+      "pred_distribution": {
+        "Up": 11,
+        "Down": 8,
+        "Flat": 21
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Historical reversal (o2o)": {
+      "n": 40,
+      "accuracy": 0.225,
+      "accuracy_ci95": [
+        0.1,
+        0.35
+      ],
+      "macro_f1": 0.19506462984723857,
+      "macro_f1_ci95": [
+        0.08771929824561403,
+        0.30000097924010966
+      ],
+      "sharpe_net": -0.4804186662681996,
+      "sharpe_net_ci95": [
+        -1.442299344583584,
+        0.38794961699156294
+      ],
+      "balanced_accuracy": 0.19166666666666665,
+      "per_class": {
+        "Up": {
+          "precision": 0.375,
+          "recall": 0.2,
+          "f1": 0.2608695652173913,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.2857142857142857,
+          "recall": 0.375,
+          "f1": 0.32432432432432434,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            3,
+            4,
+            8
+          ],
+          [
+            2,
+            0,
+            7
+          ],
+          [
+            3,
+            7,
+            6
+          ]
+        ]
+      },
+      "sharpe_gross": -0.4080328713327891,
+      "n_trades": 19,
+      "cum_net_return": -0.12144320205868764,
+      "pred_distribution": {
+        "Up": 8,
+        "Down": 11,
+        "Flat": 21
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Historical momentum (c2c)": {
+      "n": 40,
+      "accuracy": 0.225,
+      "accuracy_ci95": [
+        0.1,
+        0.35
+      ],
+      "macro_f1": 0.2165266106442577,
+      "macro_f1_ci95": [
+        0.09099779166052387,
+        0.34055093638245804
+      ],
+      "sharpe_net": -0.6685963384598963,
+      "sharpe_net_ci95": [
+        -1.4600133967881745,
+        0.2137930038725201
+      ],
+      "balanced_accuracy": 0.2212962962962963,
+      "per_class": {
+        "Up": {
+          "precision": 0.07692307692307693,
+          "recall": 0.06666666666666667,
+          "f1": 0.07142857142857142,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.25,
+          "recall": 0.2222222222222222,
+          "f1": 0.23529411764705882,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.3157894736842105,
+          "recall": 0.375,
+          "f1": 0.34285714285714286,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            1,
+            3,
+            11
+          ],
+          [
+            5,
+            2,
+            2
+          ],
+          [
+            7,
+            3,
+            6
+          ]
+        ]
+      },
+      "sharpe_gross": -0.5986931769768706,
+      "n_trades": 21,
+      "cum_net_return": -0.18184015196713543,
+      "pred_distribution": {
+        "Up": 13,
+        "Down": 8,
+        "Flat": 19
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Historical reversal (c2c)": {
+      "n": 40,
+      "accuracy": 0.35,
+      "accuracy_ci95": [
+        0.2,
+        0.5
+      ],
+      "macro_f1": 0.35275738753999625,
+      "macro_f1_ci95": [
+        0.1994843938242305,
+        0.49821877972693185
+      ],
+      "sharpe_net": 0.5277116049921362,
+      "sharpe_net_ci95": [
+        -0.3778487052219942,
+        1.3378864489685272
+      ],
+      "balanced_accuracy": 0.3768518518518518,
+      "per_class": {
+        "Up": {
+          "precision": 0.375,
+          "recall": 0.2,
+          "f1": 0.2608695652173913,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.38461538461538464,
+          "recall": 0.5555555555555556,
+          "f1": 0.45454545454545453,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.3157894736842105,
+          "recall": 0.375,
+          "f1": 0.34285714285714286,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            3,
+            1,
+            11
+          ],
+          [
+            2,
+            5,
+            2
+          ],
+          [
+            3,
+            7,
+            6
+          ]
+        ]
+      },
+      "sharpe_gross": 0.5986931769768706,
+      "n_trades": 21,
+      "cum_net_return": 0.15255797508878288,
+      "pred_distribution": {
+        "Up": 8,
+        "Down": 13,
+        "Flat": 19
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "FinBERT (zero-shot)": {
+      "n": 40,
+      "accuracy": 0.275,
+      "accuracy_ci95": [
+        0.15,
+        0.425
+      ],
+      "macro_f1": 0.22922824302134648,
+      "macro_f1_ci95": [
+        0.12120379620379622,
+        0.3336591723688498
+      ],
+      "sharpe_net": -0.3494008251879423,
+      "sharpe_net_ci95": [
+        -1.2760634618455116,
+        0.5339907468641499
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "per_class": {
+        "Up": {
+          "precision": 0.35714285714285715,
+          "recall": 0.3333333333333333,
+          "f1": 0.3448275862068966,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.23076923076923078,
+          "recall": 0.6666666666666666,
+          "f1": 0.34285714285714286,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            5,
+            10,
+            0
+          ],
+          [
+            3,
+            6,
+            0
+          ],
+          [
+            6,
+            10,
+            0
+          ]
+        ]
+      },
+      "sharpe_gross": -0.24253571372369115,
+      "n_trades": 40,
+      "cum_net_return": -0.13476497936190135,
+      "pred_distribution": {
+        "Up": 14,
+        "Down": 26,
+        "Flat": 0
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Retrieval vote (GB Frozen, post-pub)": {
+      "n": 40,
+      "accuracy": 0.35,
+      "accuracy_ci95": [
+        0.2,
+        0.5
+      ],
+      "macro_f1": 0.24953857511997046,
+      "macro_f1_ci95": [
+        0.15038299663299665,
+        0.3504285714285714
+      ],
+      "sharpe_net": 0.24563534232636955,
+      "sharpe_net_ci95": [
+        -0.6451246480051,
+        1.225100240670293
+      ],
+      "balanced_accuracy": 0.34074074074074073,
+      "per_class": {
+        "Up": {
+          "precision": 0.42857142857142855,
+          "recall": 0.8,
+          "f1": 0.5581395348837209,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.16666666666666666,
+          "recall": 0.2222222222222222,
+          "f1": 0.19047619047619047,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            12,
+            3,
+            0
+          ],
+          [
+            7,
+            2,
+            0
+          ],
+          [
+            9,
+            7,
+            0
+          ]
+        ]
+      },
+      "sharpe_gross": 0.35294654474068576,
+      "n_trades": 40,
+      "cum_net_return": 0.0810015010122096,
+      "pred_distribution": {
+        "Up": 28,
+        "Down": 12,
+        "Flat": 0
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Retrieval vote (GB DualTrack-FT, contemp)": {
+      "n": 40,
+      "accuracy": 0.475,
+      "accuracy_ci95": [
+        0.325,
+        0.625
+      ],
+      "macro_f1": 0.4348400412796698,
+      "macro_f1_ci95": [
+        0.2738384422594949,
+        0.5836827400431887
+      ],
+      "sharpe_net": -0.33036562069775444,
+      "sharpe_net_ci95": [
+        -1.123273130502662,
+        0.6187396032991802
+      ],
+      "balanced_accuracy": 0.45,
+      "per_class": {
+        "Up": {
+          "precision": 0.4,
+          "recall": 0.26666666666666666,
+          "f1": 0.32,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.375,
+          "recall": 0.3333333333333333,
+          "f1": 0.35294117647058826,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.5454545454545454,
+          "recall": 0.75,
+          "f1": 0.631578947368421,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            4,
+            4,
+            7
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            12
+          ]
+        ]
+      },
+      "sharpe_gross": -0.2734450726250386,
+      "n_trades": 18,
+      "cum_net_return": -0.1067952342303492,
+      "pred_distribution": {
+        "Up": 10,
+        "Down": 8,
+        "Flat": 22
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Retrieval vote (BB-swap, BM25)": {
+      "n": 40,
+      "accuracy": 0.475,
+      "accuracy_ci95": [
+        0.325,
+        0.625
+      ],
+      "macro_f1": 0.4659388452491901,
+      "macro_f1_ci95": [
+        0.28838016588016585,
+        0.6199707012207011
+      ],
+      "sharpe_net": 0.166252362502123,
+      "sharpe_net_ci95": [
+        -0.6878503605278312,
+        1.1896884687271254
+      ],
+      "balanced_accuracy": 0.45694444444444443,
+      "per_class": {
+        "Up": {
+          "precision": 0.4090909090909091,
+          "recall": 0.6,
+          "f1": 0.4864864864864865,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "f1": 0.42857142857142855,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.5384615384615384,
+          "recall": 0.4375,
+          "f1": 0.4827586206896552,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            9,
+            1,
+            5
+          ],
+          [
+            5,
+            3,
+            1
+          ],
+          [
+            8,
+            1,
+            7
+          ]
+        ]
+      },
+      "sharpe_gross": 0.2509385143609802,
+      "n_trades": 27,
+      "cum_net_return": 0.043804511103791466,
+      "pred_distribution": {
+        "Up": 22,
+        "Down": 5,
+        "Flat": 13
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Supervised Text-Only (No-RAG)": {
+      "n": 40,
+      "accuracy": 0.4,
+      "accuracy_ci95": [
+        0.25,
+        0.55
+      ],
+      "macro_f1": 0.30952380952380953,
+      "macro_f1_ci95": [
+        0.19274247491638796,
+        0.40888888888888886
+      ],
+      "sharpe_net": 0.11448955025928487,
+      "sharpe_net_ci95": [
+        -0.7930127237879202,
+        1.040843061998181
+      ],
+      "balanced_accuracy": 0.34722222222222215,
+      "per_class": {
+        "Up": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1": 0.5,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.5,
+          "recall": 0.375,
+          "f1": 0.42857142857142855,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            10,
+            1,
+            4
+          ],
+          [
+            7,
+            0,
+            2
+          ],
+          [
+            8,
+            2,
+            6
+          ]
+        ]
+      },
+      "sharpe_gross": 0.19911530480144438,
+      "n_trades": 28,
+      "cum_net_return": 0.027517427550877827,
+      "pred_distribution": {
+        "Up": 25,
+        "Down": 3,
+        "Flat": 12
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Supervised + GreenBook-RAG": {
+      "n": 40,
+      "accuracy": 0.5,
+      "accuracy_ci95": [
+        0.35,
+        0.65
+      ],
+      "macro_f1": 0.3815825751309623,
+      "macro_f1_ci95": [
+        0.26666666666666666,
+        0.4776422764227643
+      ],
+      "sharpe_net": 0.10078654287803458,
+      "sharpe_net_ci95": [
+        -0.7861165916164661,
+        1.0496012727311173
+      ],
+      "balanced_accuracy": 0.43194444444444446,
+      "per_class": {
+        "Up": {
+          "precision": 0.4583333333333333,
+          "recall": 0.7333333333333333,
+          "f1": 0.5641025641025641,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.6,
+          "recall": 0.5625,
+          "f1": 0.5806451612903226,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            11,
+            0,
+            4
+          ],
+          [
+            7,
+            0,
+            2
+          ],
+          [
+            6,
+            1,
+            9
+          ]
+        ]
+      },
+      "sharpe_gross": 0.17034755740403618,
+      "n_trades": 25,
+      "cum_net_return": 0.02380732345444958,
+      "pred_distribution": {
+        "Up": 24,
+        "Down": 1,
+        "Flat": 15
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Supervised + BeigeBook-RAG": {
+      "n": 40,
+      "accuracy": 0.4,
+      "accuracy_ci95": [
+        0.25,
+        0.55
+      ],
+      "macro_f1": 0.3708576998050683,
+      "macro_f1_ci95": [
+        0.21705894219680008,
+        0.5163662162476893
+      ],
+      "sharpe_net": 0.04566303914246348,
+      "sharpe_net_ci95": [
+        -0.8692739274438652,
+        0.9478396660078572
+      ],
+      "balanced_accuracy": 0.3782407407407407,
+      "per_class": {
+        "Up": {
+          "precision": 0.391304347826087,
+          "recall": 0.6,
+          "f1": 0.47368421052631576,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.2222222222222222,
+          "recall": 0.2222222222222222,
+          "f1": 0.2222222222222222,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.625,
+          "recall": 0.3125,
+          "f1": 0.4166666666666667,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            9,
+            3,
+            3
+          ],
+          [
+            7,
+            2,
+            0
+          ],
+          [
+            7,
+            4,
+            5
+          ]
+        ]
+      },
+      "sharpe_gross": 0.1319858427286494,
+      "n_trades": 32,
+      "cum_net_return": 0.003550665328671876,
+      "pred_distribution": {
+        "Up": 23,
+        "Down": 9,
+        "Flat": 8
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    },
+    "Supervised Dual-Track InfoGap-RAG": {
+      "n": 40,
+      "accuracy": 0.45,
+      "accuracy_ci95": [
+        0.3,
+        0.6
+      ],
+      "macro_f1": 0.34425287356321843,
+      "macro_f1_ci95": [
+        0.22791666666666668,
+        0.44635119047619043
+      ],
+      "sharpe_net": 0.10270153563037046,
+      "sharpe_net_ci95": [
+        -0.788915362128643,
+        1.056096318362256
+      ],
+      "balanced_accuracy": 0.3902777777777778,
+      "per_class": {
+        "Up": {
+          "precision": 0.44,
+          "recall": 0.7333333333333333,
+          "f1": 0.55,
+          "support": 15
+        },
+        "Down": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "Flat": {
+          "precision": 0.5384615384615384,
+          "recall": 0.4375,
+          "f1": 0.4827586206896552,
+          "support": 16
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        "matrix": [
+          [
+            11,
+            0,
+            4
+          ],
+          [
+            7,
+            0,
+            2
+          ],
+          [
+            7,
+            2,
+            7
+          ]
+        ]
+      },
+      "sharpe_gross": 0.1777882704782871,
+      "n_trades": 27,
+      "cum_net_return": 0.024519523137403798,
+      "pred_distribution": {
+        "Up": 25,
+        "Down": 2,
+        "Flat": 13
+      },
+      "gold_distribution": {
+        "Up": 15,
+        "Down": 9,
+        "Flat": 16
+      }
+    }
+  }
+}

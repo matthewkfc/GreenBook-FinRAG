@@ -1,6 +1,6 @@
 """
 src/rag_pipeline.py
-Core Time-Gated RAG Pipeline for GreenBook-FinRAG.
+Core Time-Gated RAG Pipeline for GreenBook-FinRAG (Matthew Cheng).
 
 Enforces TA Rules:
 1. Gated strictly by public_release_date < query_date (never meeting_date).
@@ -9,13 +9,19 @@ Enforces TA Rules:
 """
 
 from typing import Any, Dict, List, Optional
+import os
+import sys
 import faiss
 import numpy as np
 import pandas as pd
+import torch
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
+from src.runtime import resolve_device
+
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
+EMBEDDING_MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 
 PROMPT_TEMPLATE = """You are a senior quantitative macroeconomic strategist analyzing Federal Reserve communications.
 
@@ -57,7 +63,7 @@ class TimeGatedGreenBookRAG:
         self.gb_df["public_release_date_dt"] = pd.to_datetime(self.gb_df["public_release_date"])
         self.gb_df["outcome_end_date_dt"] = pd.to_datetime(self.gb_df["outcome_end_date"])
 
-        self.embedder = SentenceTransformer(model_name)
+        self.embedder = SentenceTransformer(model_name, device=resolve_device())
         self.embeddings = self._encode_texts(self.gb_df["text"].tolist())
         self.dimension = self.embeddings.shape[1]
 
@@ -66,7 +72,13 @@ class TimeGatedGreenBookRAG:
         self.master_index.add(self.embeddings)
 
     def _encode_texts(self, texts: List[str]) -> np.ndarray:
-        vecs = self.embedder.encode(texts, convert_to_numpy=True, show_progress_bar=False)
+        prev_threads = torch.get_num_threads()
+        if sys.platform == "darwin" and "faiss" in sys.modules:
+            torch.set_num_threads(1)
+        try:
+            vecs = self.embedder.encode(texts, convert_to_numpy=True, show_progress_bar=False)
+        finally:
+            torch.set_num_threads(prev_threads)
         return np.ascontiguousarray(vecs, dtype=np.float32)
 
     def retrieve_context(self, query_date: str, query_text: str, k: int = 3) -> pd.DataFrame:
@@ -118,14 +130,19 @@ def retrieve_context(
     query_date: str,
     query_text: str,
     k: int = 3,
-    dataset_path: str = "data/processed_dataset.csv",
+    dataset_path: str = "data/processed/v1/processed_dataset.csv",
     rag_engine: Optional[TimeGatedGreenBookRAG] = None,
 ) -> pd.DataFrame:
     """
     Standalone functional entry point required by project architecture.
     """
     if rag_engine is None:
-        df = pd.read_csv(dataset_path)
+        from src.data_cleaning import PROCESSED_V1_CSV, load_v1_compat
+
+        if dataset_path == PROCESSED_V1_CSV or dataset_path.endswith("v1/processed_dataset.csv"):
+            df = load_v1_compat(dataset_path)
+        else:
+            df = pd.read_csv(dataset_path)
         rag_engine = TimeGatedGreenBookRAG(df)
     return rag_engine.retrieve_context(query_date=query_date, query_text=query_text, k=k)
 

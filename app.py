@@ -1,16 +1,16 @@
-"""Interactive Gradio demo for the time-gated GreenBook-FinRAG pipeline."""
+"""Interactive Gradio demo for the time-gated GreenBook-FinRAG pipeline (Cyril Cheng)."""
 
 from functools import lru_cache
 import os
 from typing import TYPE_CHECKING, Any, Dict, Tuple
 
 import gradio as gr
-import ollama
 import pandas as pd
 
-from src.data_ingestion import OUTPUT_CSV_PATH, run_ingestion
+from src.data_cleaning import PROCESSED_V1_CSV, load_v1_compat
 from src.baselines import fade_label
 from src.llm_prompting import generate_prediction
+from src.runtime import get_run_env
 
 if TYPE_CHECKING:
     from src.rag_pipeline import TimeGatedGreenBookRAG
@@ -21,10 +21,12 @@ def load_engine() -> Tuple["TimeGatedGreenBookRAG", pd.DataFrame]:
     """Load the verified dataset and construct the retrieval engine once."""
     from src.rag_pipeline import TimeGatedGreenBookRAG
 
-    if os.path.exists(OUTPUT_CSV_PATH):
-        dataset = pd.read_csv(OUTPUT_CSV_PATH)
+    if os.path.exists(PROCESSED_V1_CSV):
+        dataset = load_v1_compat(PROCESSED_V1_CSV)
     else:
-        dataset = run_ingestion(try_live_scrape=True)
+        from src.data_ingestion import OUTPUT_CSV_PATH
+
+        dataset = pd.read_csv(OUTPUT_CSV_PATH)
     return TimeGatedGreenBookRAG(dataset), dataset
 
 
@@ -53,14 +55,13 @@ def _format_prediction(
 ) -> str:
     heading = f"{prefix}{label}" if prefix else label
     stated = prediction["prediction"]
-    traded = fade_label(stated)
-    hit_or_miss = "HIT" if traded == actual_label else "MISS"
+    hit_or_miss = "HIT" if stated == actual_label else "MISS"
     return (
-        f"{heading} stated: {stated}\n"
-        f"{heading} traded (fade Up/Down, Flat unchanged): {traded}\n"
+        f"{heading}: {stated}\n"
         f"Actual 5-day outcome: {actual_label}\n"
         f"Actual 5-day SPY return: {actual_return}\n"
-        f"Result on the traded label: {hit_or_miss}\n\n"
+        f"Result on the stated label: {hit_or_miss}\n"
+        f"Exploratory reversal (not a submitted result): {fade_label(stated)}\n\n"
         f"Rationale:\n{prediction['rationale']}"
     )
 
@@ -107,17 +108,13 @@ def predict(
             if compare_no_rag
             else None
         )
-    except (
-        ConnectionError,
-        ValueError,
-        RuntimeError,
-        ollama.RequestError,
-        ollama.ResponseError,
-    ) as exc:
-        raise gr.Error(
-            f"LLM request failed: {exc}. Start Ollama with `ollama serve` and "
-            f"ensure `ollama pull llama3` has completed."
-        ) from exc
+    except Exception as exc:
+        hint = (
+            "Check LLM_API_BASE / LLM_API_KEY for RUN_ENV=cloud."
+            if get_run_env() == "cloud"
+            else "Start local Ollama with `ollama serve` (RUN_ENV=local) and pull the configured model."
+        )
+        raise gr.Error(f"LLM request failed: {exc}. {hint}") from exc
 
     context_columns = [
         column
@@ -173,7 +170,9 @@ def build_demo() -> gr.Blocks:
     with gr.Blocks(title="GreenBook-FinRAG Demo") as demo:
         gr.Markdown(
             "# GreenBook-FinRAG\n"
-            "Select a full Beige Book release and inspect strictly time-gated Greenbook context."
+            "Hit or miss is scored on the model's **stated** Up/Down/Flat label. "
+            "Any reversed Up/Down label is an **exploratory** view and is not the held-out claim. "
+            "Retrieval is gated on `public_release_date` and `outcome_end_date`."
         )
         selection = gr.Dropdown(
             label="Beige Book release",

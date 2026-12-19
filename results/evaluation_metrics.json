@@ -1,0 +1,5538 @@
+{
+  "config": {
+    "cleaning_version": "v1.0.1",
+    "coverage_window": "electronic_spy_28y_1998_2025",
+    "dataset_sha256": "25c669319c14931b5c71466fa20fa88fe96fa2f46eefea86df7d39c7803d5abe",
+    "run_env": "cloud",
+    "device": "cpu",
+    "asset": "SPY",
+    "horizon_trading_days": 5,
+    "label_band": "Up > +1.0%, Down < -1.0%, Flat in [-1.0%, +1.0%]",
+    "transaction_cost_bps": 10.0,
+    "transaction_cost_basis": "10 bps total round-trip per active 5-day position (5 bps entry + 5 bps exit; 0 bps when Flat)",
+    "sharpe_annualization": "sqrt(8)",
+    "risk_free_rate": 0.0,
+    "n_boot": 10000,
+    "seed": 42,
+    "splits": {
+      "train": {
+        "n": 159,
+        "span": [
+          "1998-01-21",
+          "2017-11-29"
+        ]
+      },
+      "dev": {
+        "n": 24,
+        "span": [
+          "2018-01-17",
+          "2020-12-02"
+        ]
+      },
+      "test": {
+        "n": 40,
+        "span": [
+          "2021-01-13",
+          "2025-11-26"
+        ],
+        "gold_labels": {
+          "Flat": 16,
+          "Up": 15,
+          "Down": 9
+        }
+      },
+      "gap_train_dev_days": 41,
+      "gap_dev_test_days": 34
+    }
+  },
+  "heldout_test_28y": {
+    "n_test": 40,
+    "gold_distribution": {
+      "Flat": 16,
+      "Up": 15,
+      "Down": 9
+    },
+    "systems": {
+      "Majority (expanding)": {
+        "n": 40,
+        "accuracy": 0.4,
+        "accuracy_ci95": [
+          0.25,
+          0.55
+        ],
+        "macro_f1": 0.19047619047619047,
+        "macro_f1_ci95": [
+          0.13333333333333333,
+          0.23655913978494625
+        ],
+        "sharpe_net": null,
+        "sharpe_net_ci95": [
+          null,
+          null
+        ],
+        "balanced_accuracy": 0.3333333333333333,
+        "per_class": {
+          "Up": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285714,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              15
+            ],
+            [
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              16
+            ]
+          ]
+        },
+        "sharpe_gross": null,
+        "n_trades": 0,
+        "cum_net_return": 0.0,
+        "pred_distribution": {
+          "Up": 0,
+          "Down": 0,
+          "Flat": 40
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Always Up (buy & hold)": {
+        "n": 40,
+        "accuracy": 0.375,
+        "accuracy_ci95": [
+          0.225,
+          0.525
+        ],
+        "macro_f1": 0.1818181818181818,
+        "macro_f1_ci95": [
+          0.12244897959183675,
+          0.22950819672131148
+        ],
+        "sharpe_net": 0.16942072385189366,
+        "sharpe_net_ci95": [
+          -0.7208948288570898,
+          1.1399423307955165
+        ],
+        "balanced_accuracy": 0.3333333333333333,
+        "per_class": {
+          "Up": {
+            "precision": 0.375,
+            "recall": 1.0,
+            "f1": 0.5454545454545454,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              15,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0
+            ],
+            [
+              16,
+              0,
+              0
+            ]
+          ]
+        },
+        "sharpe_gross": 0.2764052678351558,
+        "n_trades": 40,
+        "cum_net_return": 0.050843107852469815,
+        "pred_distribution": {
+          "Up": 40,
+          "Down": 0,
+          "Flat": 0
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Historical momentum (o2o)": {
+        "n": 40,
+        "accuracy": 0.3,
+        "accuracy_ci95": [
+          0.175,
+          0.45
+        ],
+        "macro_f1": 0.2891035832212303,
+        "macro_f1_ci95": [
+          0.14415259340451156,
+          0.42932518461930214
+        ],
+        "sharpe_net": 0.3347001914234251,
+        "sharpe_net_ci95": [
+          -0.5256543261211355,
+          1.299216849427924
+        ],
+        "balanced_accuracy": 0.287962962962963,
+        "per_class": {
+          "Up": {
+            "precision": 0.36363636363636365,
+            "recall": 0.26666666666666666,
+            "f1": 0.3076923076923077,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.25,
+            "recall": 0.2222222222222222,
+            "f1": 0.23529411764705882,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.2857142857142857,
+            "recall": 0.375,
+            "f1": 0.32432432432432434,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              4,
+              3,
+              8
+            ],
+            [
+              0,
+              2,
+              7
+            ],
+            [
+              7,
+              3,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": 0.4080287331644931,
+        "n_trades": 19,
+        "cum_net_return": 0.08167526985699824,
+        "pred_distribution": {
+          "Up": 11,
+          "Down": 8,
+          "Flat": 21
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Historical reversal (o2o)": {
+        "n": 40,
+        "accuracy": 0.225,
+        "accuracy_ci95": [
+          0.1,
+          0.35
+        ],
+        "macro_f1": 0.19506462984723857,
+        "macro_f1_ci95": [
+          0.08771929824561403,
+          0.30000097924010966
+        ],
+        "sharpe_net": -0.4804145313779774,
+        "sharpe_net_ci95": [
+          -1.4422863213917556,
+          0.3879528040288424
+        ],
+        "balanced_accuracy": 0.19166666666666665,
+        "per_class": {
+          "Up": {
+            "precision": 0.375,
+            "recall": 0.2,
+            "f1": 0.2608695652173913,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.2857142857142857,
+            "recall": 0.375,
+            "f1": 0.32432432432432434,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              4,
+              8
+            ],
+            [
+              2,
+              0,
+              7
+            ],
+            [
+              3,
+              7,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": -0.4080287331644931,
+        "n_trades": 19,
+        "cum_net_return": -0.12144232616949147,
+        "pred_distribution": {
+          "Up": 8,
+          "Down": 11,
+          "Flat": 21
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Historical momentum (c2c)": {
+        "n": 40,
+        "accuracy": 0.225,
+        "accuracy_ci95": [
+          0.1,
+          0.35
+        ],
+        "macro_f1": 0.2165266106442577,
+        "macro_f1_ci95": [
+          0.09099779166052387,
+          0.34055093638245804
+        ],
+        "sharpe_net": -0.6686040156892259,
+        "sharpe_net_ci95": [
+          -1.4600293231143193,
+          0.21379284707806598
+        ],
+        "balanced_accuracy": 0.2212962962962963,
+        "per_class": {
+          "Up": {
+            "precision": 0.07692307692307693,
+            "recall": 0.06666666666666667,
+            "f1": 0.07142857142857142,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.25,
+            "recall": 0.2222222222222222,
+            "f1": 0.23529411764705882,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.3157894736842105,
+            "recall": 0.375,
+            "f1": 0.34285714285714286,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              1,
+              3,
+              11
+            ],
+            [
+              5,
+              2,
+              2
+            ],
+            [
+              7,
+              3,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": -0.5987008599331423,
+        "n_trades": 21,
+        "cum_net_return": -0.1818417821251176,
+        "pred_distribution": {
+          "Up": 13,
+          "Down": 8,
+          "Flat": 19
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Historical reversal (c2c)": {
+        "n": 40,
+        "accuracy": 0.35,
+        "accuracy_ci95": [
+          0.2,
+          0.5
+        ],
+        "macro_f1": 0.35275738753999625,
+        "macro_f1_ci95": [
+          0.1994843938242305,
+          0.49821877972693185
+        ],
+        "sharpe_net": 0.5277192785818295,
+        "sharpe_net_ci95": [
+          -0.3778364364058259,
+          1.3378865782616858
+        ],
+        "balanced_accuracy": 0.3768518518518518,
+        "per_class": {
+          "Up": {
+            "precision": 0.375,
+            "recall": 0.2,
+            "f1": 0.2608695652173913,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.38461538461538464,
+            "recall": 0.5555555555555556,
+            "f1": 0.45454545454545453,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.3157894736842105,
+            "recall": 0.375,
+            "f1": 0.34285714285714286,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              1,
+              11
+            ],
+            [
+              2,
+              5,
+              2
+            ],
+            [
+              3,
+              7,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": 0.5987008599331423,
+        "n_trades": 21,
+        "cum_net_return": 0.15256029360617052,
+        "pred_distribution": {
+          "Up": 8,
+          "Down": 13,
+          "Flat": 19
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "FinBERT (zero-shot)": {
+        "n": 40,
+        "accuracy": 0.275,
+        "accuracy_ci95": [
+          0.15,
+          0.425
+        ],
+        "macro_f1": 0.22922824302134648,
+        "macro_f1_ci95": [
+          0.12120379620379622,
+          0.3336591723688498
+        ],
+        "sharpe_net": -0.3494008155577232,
+        "sharpe_net_ci95": [
+          -1.27606431624687,
+          0.5339929701595778
+        ],
+        "balanced_accuracy": 0.3333333333333333,
+        "per_class": {
+          "Up": {
+            "precision": 0.35714285714285715,
+            "recall": 0.3333333333333333,
+            "f1": 0.3448275862068966,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.23076923076923078,
+            "recall": 0.6666666666666666,
+            "f1": 0.34285714285714286,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              5,
+              10,
+              0
+            ],
+            [
+              3,
+              6,
+              0
+            ],
+            [
+              6,
+              10,
+              0
+            ]
+          ]
+        },
+        "sharpe_gross": -0.2425357070388985,
+        "n_trades": 40,
+        "cum_net_return": -0.13476498017202754,
+        "pred_distribution": {
+          "Up": 14,
+          "Down": 26,
+          "Flat": 0
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Retrieval vote (GB Frozen, post-pub)": {
+        "n": 40,
+        "accuracy": 0.4,
+        "accuracy_ci95": [
+          0.25,
+          0.55
+        ],
+        "macro_f1": 0.37861237861237856,
+        "macro_f1_ci95": [
+          0.22090435561788999,
+          0.5256481481481481
+        ],
+        "sharpe_net": -0.253587405428827,
+        "sharpe_net_ci95": [
+          -1.1392848359956913,
+          0.655039821469433
+        ],
+        "balanced_accuracy": 0.39444444444444443,
+        "per_class": {
+          "Up": {
+            "precision": 0.4090909090909091,
+            "recall": 0.6,
+            "f1": 0.4864864864864865,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "f1": 0.2857142857142857,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              9,
+              4,
+              2
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              7,
+              5,
+              4
+            ]
+          ]
+        },
+        "sharpe_gross": -0.1547051263846264,
+        "n_trades": 34,
+        "cum_net_return": -0.09414436664154324,
+        "pred_distribution": {
+          "Up": 22,
+          "Down": 12,
+          "Flat": 6
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Retrieval vote (GB DualTrack-FT, contemp)": {
+        "n": 40,
+        "accuracy": 0.35,
+        "accuracy_ci95": [
+          0.2,
+          0.5
+        ],
+        "macro_f1": 0.20370370370370372,
+        "macro_f1_ci95": [
+          0.12244897959183675,
+          0.2976306431663573
+        ],
+        "sharpe_net": 0.29541806057752723,
+        "sharpe_net_ci95": [
+          -0.7512523510848251,
+          0.8147439931964223
+        ],
+        "balanced_accuracy": 0.29305555555555557,
+        "per_class": {
+          "Up": {
+            "precision": 0.3333333333333333,
+            "recall": 0.06666666666666667,
+            "f1": 0.1111111111111111,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.3611111111111111,
+            "recall": 0.8125,
+            "f1": 0.5,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              1,
+              0,
+              14
+            ],
+            [
+              0,
+              0,
+              9
+            ],
+            [
+              2,
+              1,
+              13
+            ]
+          ]
+        },
+        "sharpe_gross": 0.35291511896961436,
+        "n_trades": 4,
+        "cum_net_return": 0.017635427394198988,
+        "pred_distribution": {
+          "Up": 3,
+          "Down": 1,
+          "Flat": 36
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Retrieval vote (BB-swap, BM25)": {
+        "n": 40,
+        "accuracy": 0.45,
+        "accuracy_ci95": [
+          0.3,
+          0.6
+        ],
+        "macro_f1": 0.4383526383526384,
+        "macro_f1_ci95": [
+          0.2655173814165042,
+          0.5913154802150745
+        ],
+        "sharpe_net": 0.163701472945869,
+        "sharpe_net_ci95": [
+          -0.687909989804203,
+          1.1858869973103503
+        ],
+        "balanced_accuracy": 0.4361111111111111,
+        "per_class": {
+          "Up": {
+            "precision": 0.4090909090909091,
+            "recall": 0.6,
+            "f1": 0.4864864864864865,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.5,
+            "recall": 0.375,
+            "f1": 0.42857142857142855,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              9,
+              1,
+              5
+            ],
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              8,
+              2,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": 0.25154982584002794,
+        "n_trades": 28,
+        "cum_net_return": 0.04296215979955309,
+        "pred_distribution": {
+          "Up": 22,
+          "Down": 6,
+          "Flat": 12
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Supervised Text-Only (No-RAG)": {
+        "n": 40,
+        "accuracy": 0.55,
+        "accuracy_ci95": [
+          0.4,
+          0.7
+        ],
+        "macro_f1": 0.41375661375661377,
+        "macro_f1_ci95": [
+          0.30223733410830184,
+          0.5055823195044152
+        ],
+        "sharpe_net": 0.044583821787256395,
+        "sharpe_net_ci95": [
+          -0.8422024754329938,
+          0.9880438674702329
+        ],
+        "balanced_accuracy": 0.47222222222222215,
+        "per_class": {
+          "Up": {
+            "precision": 0.47619047619047616,
+            "recall": 0.6666666666666666,
+            "f1": 0.5555555555555556,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.631578947368421,
+            "recall": 0.75,
+            "f1": 0.6857142857142857,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              10,
+              0,
+              5
+            ],
+            [
+              7,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              12
+            ]
+          ]
+        },
+        "sharpe_gross": 0.10457312439078813,
+        "n_trades": 21,
+        "cum_net_return": 0.003592706971535131,
+        "pred_distribution": {
+          "Up": 21,
+          "Down": 0,
+          "Flat": 19
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Supervised + GreenBook-RAG": {
+        "n": 40,
+        "accuracy": 0.325,
+        "accuracy_ci95": [
+          0.175,
+          0.475
+        ],
+        "macro_f1": 0.3238366571699905,
+        "macro_f1_ci95": [
+          0.1851717171717172,
+          0.456961962457685
+        ],
+        "sharpe_net": -0.8671852782678809,
+        "sharpe_net_ci95": [
+          -1.9083866593333205,
+          0.008271241024104719
+        ],
+        "balanced_accuracy": 0.3236111111111111,
+        "per_class": {
+          "Up": {
+            "precision": 0.25,
+            "recall": 0.2,
+            "f1": 0.2222222222222222,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.17647058823529413,
+            "recall": 0.3333333333333333,
+            "f1": 0.23076923076923078,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.6363636363636364,
+            "recall": 0.4375,
+            "f1": 0.5185185185185185,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              9,
+              3
+            ],
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              4,
+              5,
+              7
+            ]
+          ]
+        },
+        "sharpe_gross": -0.783535406719699,
+        "n_trades": 29,
+        "cum_net_return": -0.26167635191766614,
+        "pred_distribution": {
+          "Up": 12,
+          "Down": 17,
+          "Flat": 11
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Supervised + BeigeBook-RAG": {
+        "n": 40,
+        "accuracy": 0.4,
+        "accuracy_ci95": [
+          0.25,
+          0.55
+        ],
+        "macro_f1": 0.3044708545557442,
+        "macro_f1_ci95": [
+          0.19595934716624372,
+          0.4061310731189028
+        ],
+        "sharpe_net": 0.27267389104875167,
+        "sharpe_net_ci95": [
+          -0.619333910906088,
+          1.2335837708623105
+        ],
+        "balanced_accuracy": 0.34722222222222215,
+        "per_class": {
+          "Up": {
+            "precision": 0.43478260869565216,
+            "recall": 0.6666666666666666,
+            "f1": 0.5263157894736842,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.4,
+            "recall": 0.375,
+            "f1": 0.3870967741935484,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              10,
+              0,
+              5
+            ],
+            [
+              5,
+              0,
+              4
+            ],
+            [
+              8,
+              2,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": 0.3518754710130176,
+        "n_trades": 25,
+        "cum_net_return": 0.0786396323383618,
+        "pred_distribution": {
+          "Up": 23,
+          "Down": 2,
+          "Flat": 15
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "Supervised Dual-Track InfoGap-RAG": {
+        "n": 40,
+        "accuracy": 0.3,
+        "accuracy_ci95": [
+          0.15,
+          0.45
+        ],
+        "macro_f1": 0.3015520282186949,
+        "macro_f1_ci95": [
+          0.15667073524925848,
+          0.4408082117255504
+        ],
+        "sharpe_net": -0.38693687963154577,
+        "sharpe_net_ci95": [
+          -1.340152225354585,
+          0.49236780848626027
+        ],
+        "balanced_accuracy": 0.3055555555555555,
+        "per_class": {
+          "Up": {
+            "precision": 0.4166666666666667,
+            "recall": 0.3333333333333333,
+            "f1": 0.37037037037037035,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.15789473684210525,
+            "recall": 0.3333333333333333,
+            "f1": 0.21428571428571427,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.4444444444444444,
+            "recall": 0.25,
+            "f1": 0.32,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              5,
+              8,
+              2
+            ],
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              4,
+              8,
+              4
+            ]
+          ]
+        },
+        "sharpe_gross": -0.290783118858793,
+        "n_trades": 31,
+        "cum_net_return": -0.12592715413741207,
+        "pred_distribution": {
+          "Up": 12,
+          "Down": 19,
+          "Flat": 9
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "No-RAG LLM (Qwen2.5-7B)": {
+        "n": 40,
+        "accuracy": 0.275,
+        "accuracy_ci95": [
+          0.15,
+          0.425
+        ],
+        "macro_f1": 0.2631658196875588,
+        "macro_f1_ci95": [
+          0.12885231235877787,
+          0.39660440627259846
+        ],
+        "sharpe_net": -0.5200456061233407,
+        "sharpe_net_ci95": [
+          -1.2861358894622963,
+          0.3972277521947022
+        ],
+        "balanced_accuracy": 0.2657407407407408,
+        "per_class": {
+          "Up": {
+            "precision": 0.42857142857142855,
+            "recall": 0.2,
+            "f1": 0.2727272727272727,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.14285714285714285,
+            "recall": 0.2222222222222222,
+            "f1": 0.17391304347826086,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.3157894736842105,
+            "recall": 0.375,
+            "f1": 0.34285714285714286,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              5,
+              7
+            ],
+            [
+              1,
+              2,
+              6
+            ],
+            [
+              3,
+              7,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": -0.444855958035535,
+        "n_trades": 21,
+        "cum_net_return": -0.1386681461493796,
+        "pred_distribution": {
+          "Up": 7,
+          "Down": 14,
+          "Flat": 19
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "GreenBook-RAG (BM25)": {
+        "n": 40,
+        "accuracy": 0.3,
+        "accuracy_ci95": [
+          0.175,
+          0.45
+        ],
+        "macro_f1": 0.297008547008547,
+        "macro_f1_ci95": [
+          0.15231040564373896,
+          0.4373015873015873
+        ],
+        "sharpe_net": -0.5155962563093195,
+        "sharpe_net_ci95": [
+          -1.4624886764485063,
+          0.3521123422707025
+        ],
+        "balanced_accuracy": 0.3351851851851852,
+        "per_class": {
+          "Up": {
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "f1": 0.25,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.23809523809523808,
+            "recall": 0.5555555555555556,
+            "f1": 0.3333333333333333,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.4,
+            "recall": 0.25,
+            "f1": 0.3076923076923077,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              7,
+              5
+            ],
+            [
+              3,
+              5,
+              1
+            ],
+            [
+              3,
+              9,
+              4
+            ]
+          ]
+        },
+        "sharpe_gross": -0.42503068739815786,
+        "n_trades": 30,
+        "cum_net_return": -0.16499624563415416,
+        "pred_distribution": {
+          "Up": 9,
+          "Down": 21,
+          "Flat": 10
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "GreenBook-RAG (DualTrack-FT)": {
+        "n": 40,
+        "accuracy": 0.25,
+        "accuracy_ci95": [
+          0.125,
+          0.4
+        ],
+        "macro_f1": 0.22629651050703684,
+        "macro_f1_ci95": [
+          0.10644894321364909,
+          0.3511922799422799
+        ],
+        "sharpe_net": -0.5458027572386711,
+        "sharpe_net_ci95": [
+          -1.3619126287814536,
+          0.36533740714502266
+        ],
+        "balanced_accuracy": 0.2583333333333333,
+        "per_class": {
+          "Up": {
+            "precision": 0.25,
+            "recall": 0.06666666666666667,
+            "f1": 0.10526315789473684,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.17647058823529413,
+            "recall": 0.3333333333333333,
+            "f1": 0.23076923076923078,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.3157894736842105,
+            "recall": 0.375,
+            "f1": 0.34285714285714286,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              1,
+              7,
+              7
+            ],
+            [
+              0,
+              3,
+              6
+            ],
+            [
+              3,
+              7,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": -0.46518816030549487,
+        "n_trades": 21,
+        "cum_net_return": -0.13489715376649714,
+        "pred_distribution": {
+          "Up": 4,
+          "Down": 17,
+          "Flat": 19
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "BeigeBook-RAG (Source Swap)": {
+        "n": 40,
+        "accuracy": 0.425,
+        "accuracy_ci95": [
+          0.275,
+          0.575
+        ],
+        "macro_f1": 0.42496807151979565,
+        "macro_f1_ci95": [
+          0.2634716325341326,
+          0.5748696524064171
+        ],
+        "sharpe_net": -0.0017543607361812277,
+        "sharpe_net_ci95": [
+          -0.8587899814731537,
+          0.972105536204064
+        ],
+        "balanced_accuracy": 0.4583333333333333,
+        "per_class": {
+          "Up": {
+            "precision": 0.5555555555555556,
+            "recall": 0.3333333333333333,
+            "f1": 0.4166666666666667,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6666666666666666,
+            "f1": 0.4444444444444444,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.46153846153846156,
+            "recall": 0.375,
+            "f1": 0.41379310344827586,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              5,
+              5,
+              5
+            ],
+            [
+              1,
+              6,
+              2
+            ],
+            [
+              3,
+              7,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": 0.07961793432037327,
+        "n_trades": 27,
+        "cum_net_return": -0.01132958429859443,
+        "pred_distribution": {
+          "Up": 9,
+          "Down": 18,
+          "Flat": 13
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "DualTrack InfoGap-RAG": {
+        "n": 40,
+        "accuracy": 0.375,
+        "accuracy_ci95": [
+          0.225,
+          0.525
+        ],
+        "macro_f1": 0.3648573648573649,
+        "macro_f1_ci95": [
+          0.2098765432098765,
+          0.5146018164841695
+        ],
+        "sharpe_net": -0.07287142136516707,
+        "sharpe_net_ci95": [
+          -0.9550789717894334,
+          0.8801642906952916
+        ],
+        "balanced_accuracy": 0.3976851851851852,
+        "per_class": {
+          "Up": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.29411764705882354,
+            "recall": 0.5555555555555556,
+            "f1": 0.38461538461538464,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.4117647058823529,
+            "recall": 0.4375,
+            "f1": 0.42424242424242425,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              6,
+              6
+            ],
+            [
+              0,
+              5,
+              4
+            ],
+            [
+              3,
+              6,
+              7
+            ]
+          ]
+        },
+        "sharpe_gross": 0.006903869600499265,
+        "n_trades": 23,
+        "cum_net_return": -0.028739370544626608,
+        "pred_distribution": {
+          "Up": 6,
+          "Down": 17,
+          "Flat": 17
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      }
+    },
+    "paired_llm_family": {
+      "GreenBook-RAG (BM25) - No-RAG LLM": {
+        "accuracy": {
+          "diff": 0.024999999999999967,
+          "diff_ci95": [
+            -0.125,
+            0.175
+          ],
+          "diff_ci90": [
+            -0.09999999999999998,
+            0.15
+          ],
+          "p_value": 0.4369,
+          "n_discordant": 16,
+          "p_holm": 1.0,
+          "p_bh": 0.9625
+        },
+        "macro_f1": {
+          "diff": 0.0338427273209882,
+          "diff_ci95": [
+            -0.11213026585489125,
+            0.18257774898966464
+          ],
+          "diff_ci90": [
+            -0.08790024855338975,
+            0.15597624862330728
+          ],
+          "p_value": 0.3332,
+          "n_discordant": 16,
+          "p_holm": 1.0,
+          "p_bh": 0.38079999999999997
+        },
+        "sharpe_net": {
+          "diff": 0.004449349814021231,
+          "diff_ci95": [
+            -0.9037003229524484,
+            0.8129884753772607
+          ],
+          "diff_ci90": [
+            -0.7631221302871505,
+            0.6871861676909355
+          ],
+          "p_value": 0.5178,
+          "n_discordant": 16,
+          "p_holm": 1.0,
+          "p_bh": 0.74232
+        }
+      },
+      "GreenBook-RAG (DualTrack-FT) - No-RAG LLM": {
+        "accuracy": {
+          "diff": -0.025000000000000022,
+          "diff_ci95": [
+            -0.12500000000000003,
+            0.07500000000000001
+          ],
+          "diff_ci90": [
+            -0.125,
+            0.07499999999999998
+          ],
+          "p_value": 0.7513,
+          "n_discordant": 8,
+          "p_holm": 1.0,
+          "p_bh": 0.9625
+        },
+        "macro_f1": {
+          "diff": -0.036869309180521975,
+          "diff_ci95": [
+            -0.14373707183737972,
+            0.07069885230838574
+          ],
+          "diff_ci90": [
+            -0.12592809766722812,
+            0.05229798700163142
+          ],
+          "p_value": 0.7354,
+          "n_discordant": 8,
+          "p_holm": 1.0,
+          "p_bh": 0.7354
+        },
+        "sharpe_net": {
+          "diff": -0.02575715111533039,
+          "diff_ci95": [
+            -0.6439441947623393,
+            0.5857331524108812
+          ],
+          "diff_ci90": [
+            -0.5466085738252585,
+            0.474191295483107
+          ],
+          "p_value": 0.5531,
+          "n_discordant": 8,
+          "p_holm": 1.0,
+          "p_bh": 0.74232
+        }
+      },
+      "BeigeBook-RAG (Source Swap) - No-RAG LLM": {
+        "accuracy": {
+          "diff": 0.14999999999999997,
+          "diff_ci95": [
+            0.024999999999999967,
+            0.275
+          ],
+          "diff_ci90": [
+            0.04999999999999999,
+            0.25000000000000006
+          ],
+          "p_value": 0.0165,
+          "n_discordant": 10,
+          "p_holm": 0.132,
+          "p_bh": 0.132
+        },
+        "macro_f1": {
+          "diff": 0.16180225183223684,
+          "diff_ci95": [
+            0.023024437248575166,
+            0.3028328464440893
+          ],
+          "diff_ci90": [
+            0.043174645426155685,
+            0.27895014930287737
+          ],
+          "p_value": 0.012,
+          "n_discordant": 10,
+          "p_holm": 0.096,
+          "p_bh": 0.048799999999999996
+        },
+        "sharpe_net": {
+          "diff": 0.5182912453871595,
+          "diff_ci95": [
+            -0.4024299579471999,
+            1.5044108349011063
+          ],
+          "diff_ci90": [
+            -0.25766380342652895,
+            1.3399985182305973
+          ],
+          "p_value": 0.1406,
+          "n_discordant": 10,
+          "p_holm": 0.8436,
+          "p_bh": 0.513
+        }
+      },
+      "DualTrack InfoGap-RAG - No-RAG LLM": {
+        "accuracy": {
+          "diff": 0.09999999999999998,
+          "diff_ci95": [
+            0.0,
+            0.225
+          ],
+          "diff_ci90": [
+            0.0,
+            0.2
+          ],
+          "p_value": 0.0626,
+          "n_discordant": 9,
+          "p_holm": 0.43820000000000003,
+          "p_bh": 0.2504
+        },
+        "macro_f1": {
+          "diff": 0.10169154516980611,
+          "diff_ci95": [
+            -0.019353541172089466,
+            0.22991464661491537
+          ],
+          "diff_ci90": [
+            -0.0015261931246358632,
+            0.20756218068555782
+          ],
+          "p_value": 0.0531,
+          "n_discordant": 9,
+          "p_holm": 0.2655,
+          "p_bh": 0.1062
+        },
+        "sharpe_net": {
+          "diff": 0.44717418475817367,
+          "diff_ci95": [
+            -0.3727613709658429,
+            1.378299223769724
+          ],
+          "diff_ci90": [
+            -0.27350396084732237,
+            1.2143042436275426
+          ],
+          "p_value": 0.171,
+          "n_discordant": 9,
+          "p_holm": 0.8550000000000001,
+          "p_bh": 0.513
+        }
+      },
+      "GreenBook-RAG (DualTrack-FT) - Always Up": {
+        "accuracy": {
+          "diff": -0.125,
+          "diff_ci95": [
+            -0.35,
+            0.10000000000000003
+          ],
+          "diff_ci90": [
+            -0.32499999999999996,
+            0.07500000000000001
+          ],
+          "p_value": 0.8713,
+          "n_discordant": 36,
+          "p_holm": 1.0,
+          "p_bh": 0.9625
+        },
+        "macro_f1": {
+          "diff": 0.04447832868885504,
+          "diff_ci95": [
+            -0.09300211080413485,
+            0.1921433397823282
+          ],
+          "diff_ci90": [
+            -0.0743740885982265,
+            0.1658034285782511
+          ],
+          "p_value": 0.3008,
+          "n_discordant": 36,
+          "p_holm": 1.0,
+          "p_bh": 0.38079999999999997
+        },
+        "sharpe_net": {
+          "diff": -0.7152234810905648,
+          "diff_ci95": [
+            -2.281506056910011,
+            0.8645924407009503
+          ],
+          "diff_ci90": [
+            -2.0278874563388345,
+            0.6048924865352352
+          ],
+          "p_value": 0.8136,
+          "n_discordant": 36,
+          "p_holm": 1.0,
+          "p_bh": 0.8136
+        }
+      },
+      "DualTrack InfoGap-RAG - Always Up": {
+        "accuracy": {
+          "diff": 0.0,
+          "diff_ci95": [
+            -0.22500000000000003,
+            0.25
+          ],
+          "diff_ci90": [
+            -0.2,
+            0.2
+          ],
+          "p_value": 0.5418,
+          "n_discordant": 34,
+          "p_holm": 1.0,
+          "p_bh": 0.9625
+        },
+        "macro_f1": {
+          "diff": 0.18303918303918312,
+          "diff_ci95": [
+            0.016006040602814804,
+            0.35220643590107337
+          ],
+          "diff_ci90": [
+            0.037391772473297925,
+            0.3220928965979021
+          ],
+          "p_value": 0.0149,
+          "n_discordant": 34,
+          "p_holm": 0.1043,
+          "p_bh": 0.048799999999999996
+        },
+        "sharpe_net": {
+          "diff": -0.24229214521706072,
+          "diff_ci95": [
+            -1.8912928675820693,
+            1.4319861831512921
+          ],
+          "diff_ci90": [
+            -1.640440473338391,
+            1.1631633409787008
+          ],
+          "p_value": 0.6186,
+          "n_discordant": 34,
+          "p_holm": 1.0,
+          "p_bh": 0.74232
+        }
+      },
+      "GreenBook-RAG (DualTrack-FT) - Majority": {
+        "accuracy": {
+          "diff": -0.15000000000000002,
+          "diff_ci95": [
+            -0.325,
+            0.025000000000000022
+          ],
+          "diff_ci90": [
+            -0.30000000000000004,
+            0.0
+          ],
+          "p_value": 0.9625,
+          "n_discordant": 21,
+          "p_holm": 1.0,
+          "p_bh": 0.9625
+        },
+        "macro_f1": {
+          "diff": 0.03582032003084637,
+          "diff_ci95": [
+            -0.09252235115571829,
+            0.1695844605006335
+          ],
+          "diff_ci90": [
+            -0.07424284924986187,
+            0.14499027072140644
+          ],
+          "p_value": 0.3319,
+          "n_discordant": 21,
+          "p_holm": 1.0,
+          "p_bh": 0.38079999999999997
+        },
+        "sharpe_net": {
+          "diff": null,
+          "diff_ci95": [
+            null,
+            null
+          ],
+          "diff_ci90": [
+            null,
+            null
+          ],
+          "p_value": null,
+          "n_discordant": 21,
+          "p_holm": null,
+          "p_bh": null
+        }
+      },
+      "DualTrack InfoGap-RAG - Majority": {
+        "accuracy": {
+          "diff": -0.025000000000000022,
+          "diff_ci95": [
+            -0.22500000000000003,
+            0.17500000000000002
+          ],
+          "diff_ci90": [
+            -0.2,
+            0.15000000000000002
+          ],
+          "p_value": 0.6389,
+          "n_discordant": 23,
+          "p_holm": 1.0,
+          "p_bh": 0.9625
+        },
+        "macro_f1": {
+          "diff": 0.17438117438117445,
+          "diff_ci95": [
+            0.009159531458260272,
+            0.3303615612447134
+          ],
+          "diff_ci90": [
+            0.033062626161520094,
+            0.30643075213403886
+          ],
+          "p_value": 0.0183,
+          "n_discordant": 23,
+          "p_holm": 0.10980000000000001,
+          "p_bh": 0.048799999999999996
+        },
+        "sharpe_net": {
+          "diff": null,
+          "diff_ci95": [
+            null,
+            null
+          ],
+          "diff_ci90": [
+            null,
+            null
+          ],
+          "p_value": null,
+          "n_discordant": 23,
+          "p_holm": null,
+          "p_bh": null
+        }
+      }
+    },
+    "paired_llm_family_order": [
+      "GreenBook-RAG (BM25) - No-RAG LLM",
+      "GreenBook-RAG (DualTrack-FT) - No-RAG LLM",
+      "BeigeBook-RAG (Source Swap) - No-RAG LLM",
+      "DualTrack InfoGap-RAG - No-RAG LLM",
+      "GreenBook-RAG (DualTrack-FT) - Always Up",
+      "DualTrack InfoGap-RAG - Always Up",
+      "GreenBook-RAG (DualTrack-FT) - Majority",
+      "DualTrack InfoGap-RAG - Majority"
+    ],
+    "paired_supervised_family": {
+      "Supervised + GreenBook-RAG - Text-Only": {
+        "accuracy": {
+          "diff": -0.22500000000000003,
+          "diff_ci95": [
+            -0.4,
+            -0.04999999999999999
+          ],
+          "diff_ci90": [
+            -0.375,
+            -0.07500000000000001
+          ],
+          "p_value": 0.9941,
+          "n_discordant": 20,
+          "p_holm": 1.0,
+          "p_bh": 0.9956
+        },
+        "macro_f1": {
+          "diff": -0.08991995658662327,
+          "diff_ci95": [
+            -0.23165285567878943,
+            0.05393082956264269
+          ],
+          "diff_ci90": [
+            -0.20982364287457247,
+            0.028674679493093685
+          ],
+          "p_value": 0.8955,
+          "n_discordant": 20,
+          "p_holm": 1.0,
+          "p_bh": 0.993
+        },
+        "sharpe_net": {
+          "diff": -0.9117691000551373,
+          "diff_ci95": [
+            -2.244904675513869,
+            0.21606636558958475
+          ],
+          "diff_ci90": [
+            -2.015735341145175,
+            0.004808973165989763
+          ],
+          "p_value": 0.9489,
+          "n_discordant": 20,
+          "p_holm": 1.0,
+          "p_bh": 0.9489
+        }
+      },
+      "Supervised + BeigeBook-RAG - Text-Only": {
+        "accuracy": {
+          "diff": -0.15000000000000002,
+          "diff_ci95": [
+            -0.275,
+            -0.025000000000000022
+          ],
+          "diff_ci90": [
+            -0.25000000000000006,
+            -0.04999999999999999
+          ],
+          "p_value": 0.9956,
+          "n_discordant": 10,
+          "p_holm": 1.0,
+          "p_bh": 0.9956
+        },
+        "macro_f1": {
+          "diff": -0.10928575920086958,
+          "diff_ci95": [
+            -0.2028398394241417,
+            -0.02112589037511635
+          ],
+          "diff_ci90": [
+            -0.188656496759945,
+            -0.03437491430138496
+          ],
+          "p_value": 0.993,
+          "n_discordant": 10,
+          "p_holm": 1.0,
+          "p_bh": 0.993
+        },
+        "sharpe_net": {
+          "diff": 0.22809006926149528,
+          "diff_ci95": [
+            -0.15011465371114127,
+            0.7401443328383096
+          ],
+          "diff_ci90": [
+            -0.1041087696527921,
+            0.6450484381433406
+          ],
+          "p_value": 0.1537,
+          "n_discordant": 10,
+          "p_holm": 0.7685,
+          "p_bh": 0.73675
+        }
+      },
+      "Supervised Dual-Track InfoGap-RAG - Text-Only": {
+        "accuracy": {
+          "diff": -0.25000000000000006,
+          "diff_ci95": [
+            -0.45,
+            -0.04999999999999999
+          ],
+          "diff_ci90": [
+            -0.425,
+            -0.07500000000000001
+          ],
+          "p_value": 0.9921,
+          "n_discordant": 26,
+          "p_holm": 1.0,
+          "p_bh": 0.9956
+        },
+        "macro_f1": {
+          "diff": -0.11220458553791884,
+          "diff_ci95": [
+            -0.2778979452218823,
+            0.05732735086183354
+          ],
+          "diff_ci90": [
+            -0.2520832299105154,
+            0.02732216865612669
+          ],
+          "p_value": 0.9086,
+          "n_discordant": 26,
+          "p_holm": 1.0,
+          "p_bh": 0.993
+        },
+        "sharpe_net": {
+          "diff": -0.43152070141880217,
+          "diff_ci95": [
+            -1.8605000188498466,
+            0.8686241594823103
+          ],
+          "diff_ci90": [
+            -1.623670606179194,
+            0.6393080813364697
+          ],
+          "p_value": 0.7468,
+          "n_discordant": 26,
+          "p_holm": 1.0,
+          "p_bh": 0.9489
+        }
+      },
+      "Supervised Text-Only - Always Up": {
+        "accuracy": {
+          "diff": 0.17500000000000004,
+          "diff_ci95": [
+            -0.025000000000000022,
+            0.375
+          ],
+          "diff_ci90": [
+            0.0,
+            0.35
+          ],
+          "p_value": 0.0507,
+          "n_discordant": 19,
+          "p_holm": 0.2535,
+          "p_bh": 0.1328
+        },
+        "macro_f1": {
+          "diff": 0.23193843193843197,
+          "diff_ci95": [
+            0.11693456317796412,
+            0.33030419401387134
+          ],
+          "diff_ci90": [
+            0.13450292397660818,
+            0.31570199418628037
+          ],
+          "p_value": 0.0,
+          "n_discordant": 19,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        "sharpe_net": {
+          "diff": -0.12483690206463727,
+          "diff_ci95": [
+            -0.4783887774187014,
+            0.2041086194337297
+          ],
+          "diff_ci90": [
+            -0.4115555118456793,
+            0.14601846032120797
+          ],
+          "p_value": 0.7841,
+          "n_discordant": 19,
+          "p_holm": 1.0,
+          "p_bh": 0.9489
+        }
+      },
+      "Supervised Text-Only - Majority": {
+        "accuracy": {
+          "diff": 0.15000000000000002,
+          "diff_ci95": [
+            -0.025000000000000022,
+            0.325
+          ],
+          "diff_ci90": [
+            0.0,
+            0.3
+          ],
+          "p_value": 0.0664,
+          "n_discordant": 21,
+          "p_holm": 0.2656,
+          "p_bh": 0.1328
+        },
+        "macro_f1": {
+          "diff": 0.2232804232804233,
+          "diff_ci95": [
+            0.1097626898057933,
+            0.3221856185293086
+          ],
+          "diff_ci90": [
+            0.1275130619867462,
+            0.30601250601250607
+          ],
+          "p_value": 0.0,
+          "n_discordant": 21,
+          "p_holm": 0.0,
+          "p_bh": 0.0
+        },
+        "sharpe_net": {
+          "diff": null,
+          "diff_ci95": [
+            null,
+            null
+          ],
+          "diff_ci90": [
+            null,
+            null
+          ],
+          "p_value": null,
+          "n_discordant": 21,
+          "p_holm": null,
+          "p_bh": null
+        }
+      },
+      "Supervised Text-Only - FinBERT": {
+        "accuracy": {
+          "diff": 0.275,
+          "diff_ci95": [
+            0.04999999999999999,
+            0.5
+          ],
+          "diff_ci90": [
+            0.07500000000000001,
+            0.475
+          ],
+          "p_value": 0.0135,
+          "n_discordant": 33,
+          "p_holm": 0.081,
+          "p_bh": 0.081
+        },
+        "macro_f1": {
+          "diff": 0.1845283707352673,
+          "diff_ci95": [
+            0.033971581875993584,
+            0.3323783703047752
+          ],
+          "diff_ci90": [
+            0.05711687456065272,
+            0.3093060710507598
+          ],
+          "p_value": 0.0088,
+          "n_discordant": 33,
+          "p_holm": 0.0352,
+          "p_bh": 0.0176
+        },
+        "sharpe_net": {
+          "diff": 0.39398463734497957,
+          "diff_ci95": [
+            -1.068306630732533,
+            1.93614963376002
+          ],
+          "diff_ci90": [
+            -0.8232591395343786,
+            1.685726239208672
+          ],
+          "p_value": 0.2947,
+          "n_discordant": 33,
+          "p_holm": 1.0,
+          "p_bh": 0.73675
+        }
+      }
+    },
+    "paired_supervised_family_order": [
+      "Supervised + GreenBook-RAG - Text-Only",
+      "Supervised + BeigeBook-RAG - Text-Only",
+      "Supervised Dual-Track InfoGap-RAG - Text-Only",
+      "Supervised Text-Only - Always Up",
+      "Supervised Text-Only - Majority",
+      "Supervised Text-Only - FinBERT"
+    ],
+    "power_diagnostic_gb_ft_vs_norag": {
+      "n_events": 40,
+      "n_down": 9,
+      "n_discordant_finrag_vs_norag": 8,
+      "approx_sharpe_se_at_zero": 0.4472135954999579,
+      "approx_80pct_power_mde_sharpe_two_sided": 1.252904664880772
+    },
+    "power_diagnostic_dual_vs_norag": {
+      "n_events": 40,
+      "n_down": 9,
+      "n_discordant_finrag_vs_norag": 9,
+      "approx_sharpe_se_at_zero": 0.4472135954999579,
+      "approx_80pct_power_mde_sharpe_two_sided": 1.252904664880772
+    }
+  },
+  "qwen25_rationales_n40": {
+    "by_system": {
+      "No-RAG LLM (Qwen2.5-7B)": {
+        "n": 40,
+        "has_retrieved_context": 0,
+        "empty_rate": 0.0,
+        "cites_retrieved_doc_rate": 0.0,
+        "hallucinated_doc_id_rate": 0.0,
+        "fabricated_doc_id_tag_rate": 0.0,
+        "mentions_greenbook_without_context_rate": 0.0,
+        "unsupported_date_rate": 0.0,
+        "future_date_rate": 0.0,
+        "semantic_heuristic": {
+          "is_heuristic": 1,
+          "ungrounded_pct_rate": 0.0,
+          "mean_max_cosine_to_retrieved_gb": 0.0,
+          "min_max_cosine_to_retrieved_gb": 0.0,
+          "max_max_cosine_to_retrieved_gb": 0.0,
+          "mean_cosine_to_beigebook": 0.43114028945565225
+        },
+        "invalid_count": 0,
+        "mean_elapsed_sec": 6.715950000000001,
+        "mean_prompt_tokens": 782.975,
+        "mean_eval_tokens": 86.65,
+        "total_elapsed_sec": 268.63800000000003
+      },
+      "GreenBook-RAG (BM25)": {
+        "n": 40,
+        "has_retrieved_context": 1,
+        "empty_rate": 0.0,
+        "cites_retrieved_doc_rate": 0.875,
+        "hallucinated_doc_id_rate": 0.075,
+        "fabricated_doc_id_tag_rate": 0.0,
+        "mentions_greenbook_without_context_rate": 0.0,
+        "unsupported_date_rate": 0.0,
+        "future_date_rate": 0.0,
+        "semantic_heuristic": {
+          "is_heuristic": 1,
+          "ungrounded_pct_rate": 0.025,
+          "mean_max_cosine_to_retrieved_gb": 0.48483840748667717,
+          "min_max_cosine_to_retrieved_gb": 0.3877589702606201,
+          "max_max_cosine_to_retrieved_gb": 0.6029502153396606,
+          "mean_cosine_to_beigebook": 0.38764873184263704
+        },
+        "invalid_count": 0,
+        "mean_elapsed_sec": 10.526100000000001,
+        "mean_prompt_tokens": 1667.175,
+        "mean_eval_tokens": 108.225,
+        "total_elapsed_sec": 421.04400000000004
+      },
+      "GreenBook-RAG (DualTrack-FT)": {
+        "n": 40,
+        "has_retrieved_context": 1,
+        "empty_rate": 0.0,
+        "cites_retrieved_doc_rate": 0.95,
+        "hallucinated_doc_id_rate": 0.05,
+        "fabricated_doc_id_tag_rate": 0.0,
+        "mentions_greenbook_without_context_rate": 0.0,
+        "unsupported_date_rate": 0.0,
+        "future_date_rate": 0.0,
+        "semantic_heuristic": {
+          "is_heuristic": 1,
+          "ungrounded_pct_rate": 0.0,
+          "mean_max_cosine_to_retrieved_gb": 0.48269047960639,
+          "min_max_cosine_to_retrieved_gb": 0.37006697058677673,
+          "max_max_cosine_to_retrieved_gb": 0.5646803379058838,
+          "mean_cosine_to_beigebook": 0.40469654090702534
+        },
+        "invalid_count": 0,
+        "mean_elapsed_sec": 12.02895,
+        "mean_prompt_tokens": 1671.875,
+        "mean_eval_tokens": 102.05,
+        "total_elapsed_sec": 481.158
+      },
+      "BeigeBook-RAG (Source Swap)": {
+        "n": 40,
+        "has_retrieved_context": 1,
+        "empty_rate": 0.0,
+        "cites_retrieved_doc_rate": 0.975,
+        "hallucinated_doc_id_rate": 0.0,
+        "fabricated_doc_id_tag_rate": 0.0,
+        "mentions_greenbook_without_context_rate": 0.0,
+        "unsupported_date_rate": 0.0,
+        "future_date_rate": 0.0,
+        "semantic_heuristic": {
+          "is_heuristic": 1,
+          "ungrounded_pct_rate": 0.0,
+          "mean_max_cosine_to_retrieved_gb": 0.4293225586414337,
+          "min_max_cosine_to_retrieved_gb": 0.25755879282951355,
+          "max_max_cosine_to_retrieved_gb": 0.5826131105422974,
+          "mean_cosine_to_beigebook": 0.41239726096391677
+        },
+        "invalid_count": 0,
+        "mean_elapsed_sec": 10.465875,
+        "mean_prompt_tokens": 1483.275,
+        "mean_eval_tokens": 103.875,
+        "total_elapsed_sec": 418.635
+      },
+      "DualTrack InfoGap-RAG": {
+        "n": 40,
+        "has_retrieved_context": 1,
+        "empty_rate": 0.0,
+        "cites_retrieved_doc_rate": 0.875,
+        "hallucinated_doc_id_rate": 0.1,
+        "fabricated_doc_id_tag_rate": 0.0,
+        "mentions_greenbook_without_context_rate": 0.0,
+        "unsupported_date_rate": 0.0,
+        "future_date_rate": 0.0,
+        "semantic_heuristic": {
+          "is_heuristic": 1,
+          "ungrounded_pct_rate": 0.0,
+          "mean_max_cosine_to_retrieved_gb": 0.4796307384967804,
+          "min_max_cosine_to_retrieved_gb": 0.3747459650039673,
+          "max_max_cosine_to_retrieved_gb": 0.6276533603668213,
+          "mean_cosine_to_beigebook": 0.3928480207920074
+        },
+        "invalid_count": 0,
+        "mean_elapsed_sec": 9.080200000000001,
+        "mean_prompt_tokens": 1837.875,
+        "mean_eval_tokens": 112.2,
+        "total_elapsed_sec": 363.208
+      }
+    },
+    "qualitative_cases": {
+      "audit_2024_01_17__No-RAG LLM (Qwen2.5-7B)": {
+        "doc_id": "BB_2024_01_17",
+        "query_date": "2024-01-17",
+        "system": "No-RAG LLM (Qwen2.5-7B)",
+        "prediction": "Flat",
+        "retrieved_ids": "",
+        "retrieved_pub_dates": "",
+        "retrieved_out_dates": "",
+        "rationale": "The Beige Book indicates a mixed economic activity with modest growth in some districts but a moderate decline in one. Consumer spending showed seasonal relief and exceeded expectations in three districts, which is positive. However, manufacturing activity decreased, and high interest rates continue to limit auto sales and real estate deals. The overall outlook for future growth remains positive or unchanged, with a tight labor market noted in some areas but signs of cooling in others. Given the balanced nature of these factors and the current VIX level indicating low financial stress, the SPY is likely to remain flat over the next five trading days."
+      },
+      "audit_2024_01_17__GreenBook-RAG (BM25)": {
+        "doc_id": "BB_2024_01_17",
+        "query_date": "2024-01-17",
+        "system": "GreenBook-RAG (BM25)",
+        "prediction": "Flat",
+        "retrieved_ids": "GB_1996_09_24;GB_1996_08_20;GB_1993_08_17",
+        "retrieved_pub_dates": "2001-09-24;2001-08-20;1998-08-17",
+        "retrieved_out_dates": "2001-10-02;2001-08-28;1998-08-25",
+        "rationale": "The current Beige Book indicates modest growth across most districts with some optimism due to expectations of falling interest rates. However, concerns about high interest rates limiting auto sales and real estate deals, along with economic uncertainty from the office market and political cycles, suggest a balanced outlook. This mirrors the 'Flat' outcome seen in the GB_1996_08_20 analog, where despite some positive indicators, the overall economy showed no significant directional movement."
+      },
+      "supported__GreenBook-RAG (BM25)": {
+        "doc_id": "BB_2021_01_13",
+        "query_date": "2021-01-13",
+        "prediction": "Flat",
+        "gold_label": "Flat",
+        "retrieved_ids": "GB_2000_02_02;GB_1993_07_07;GB_1997_05_20",
+        "rationale": "The current Beige Book indicates a mixed economic activity with some sectors experiencing declines due to the surge in COVID-19 cases. This aligns with the historical analog GB_2000_02_02, where the economy showed positive momentum but faced uncertainties. Given the balanced nature of the current report and the historical outcome being flat, a similar direction is predicted for SPY over the next five trading days."
+      },
+      "error__GreenBook-RAG (BM25)": {
+        "doc_id": "BB_2021_06_02",
+        "query_date": "2021-06-02",
+        "prediction": "Up",
+        "gold_label": "Up",
+        "retrieved_ids": "GB_2000_02_02;GB_1999_12_21;GB_1996_01_31",
+        "hallucinated_ids": [
+          "BB_2021_06_02"
+        ],
+        "unsupported_dates": [],
+        "mentions_greenbook_without_context": 0,
+        "rationale": "The Beige Book indicates a moderate pace of economic expansion with increased consumer spending and solid factory output. This aligns with the positive outcome from the BB_2021_06_02 analog, where SPY returned +2.44% in the following five trading days. The current environment, characterized by vaccination rates and relaxed social distancing measures, mirrors the conditions described in the 2005-02-02 release, suggesting a favorable market outlook."
+      },
+      "audit_2024_01_17__GreenBook-RAG (DualTrack-FT)": {
+        "doc_id": "BB_2024_01_17",
+        "query_date": "2024-01-17",
+        "system": "GreenBook-RAG (DualTrack-FT)",
+        "prediction": "Flat",
+        "retrieved_ids": "GB_2018_12_19;GB_2013_07_31;GB_2010_08_10",
+        "retrieved_pub_dates": "2023-12-19;2018-07-31;2015-08-10",
+        "retrieved_out_dates": "2023-12-28;2018-08-08;2015-08-18",
+        "rationale": "The current Beige Book indicates modest growth across most districts with some concerns about high interest rates limiting sales and a cooling labor market. This is similar to the GB_2018_12_19 release, where the outcome was flat despite positive economic developments. Given the current context of moderate growth and mixed signals, a flat SPY return over 5 trading days seems likely."
+      },
+      "supported__GreenBook-RAG (DualTrack-FT)": {
+        "doc_id": "BB_2021_01_13",
+        "query_date": "2021-01-13",
+        "prediction": "Down",
+        "gold_label": "Flat",
+        "retrieved_ids": "GB_2013_07_31;GB_2007_06_28;GB_2010_08_10",
+        "rationale": "The Beige Book indicates mixed economic activity with declines in retail sales and leisure services due to recent COVID-19 cases. This aligns with the historical analog GB_2013_07_31, where a slower pace of real GDP growth led to a flat SPY return. Given the current concerns over virus resurgence, this suggests potential downward pressure on equity markets."
+      },
+      "error__GreenBook-RAG (DualTrack-FT)": {
+        "doc_id": "BB_2024_09_04",
+        "query_date": "2024-09-04",
+        "prediction": "Down",
+        "gold_label": "Flat",
+        "retrieved_ids": "GB_2016_09_21;GB_2017_07_26;GB_2018_08_01",
+        "hallucinated_ids": [
+          "BB_2016_09_21"
+        ],
+        "unsupported_dates": [],
+        "mentions_greenbook_without_context": 0,
+        "rationale": "The Beige Book indicates a decline in economic activity across multiple districts, with consumer spending and manufacturing activity showing signs of weakening. This aligns with the historical analog BB_2016_09_21, where incoming information corroborated expectations of slower growth, leading to a flat SPY return. Given the current context of modest wage growth and increased input costs, coupled with reduced employment levels in some districts, the market is likely to experience downward pressure over the next five trading days."
+      },
+      "audit_2024_01_17__BeigeBook-RAG (Source Swap)": {
+        "doc_id": "BB_2024_01_17",
+        "query_date": "2024-01-17",
+        "system": "BeigeBook-RAG (Source Swap)",
+        "prediction": "Flat",
+        "retrieved_ids": "BB_2022_06_01;BB_2023_01_18;BB_2020_12_02",
+        "retrieved_pub_dates": "2022-06-01;2023-01-18;2020-12-02",
+        "retrieved_out_dates": "2022-06-09;2023-01-26;2020-12-10",
+        "rationale": "The current Beige Book indicates little change in economic activity across most Federal Reserve Districts, with modest growth noted in a few districts. This is similar to the situation described in BB_2023_01_18, where the outcome was flat despite some positive retail and tourism reports. Additionally, high interest rates continue to impact auto sales and real estate deals, which aligns with the challenges seen in previous Beige Books."
+      },
+      "supported__BeigeBook-RAG (Source Swap)": {
+        "doc_id": "BB_2021_01_13",
+        "query_date": "2021-01-13",
+        "prediction": "Flat",
+        "gold_label": "Flat",
+        "retrieved_ids": "BB_2020_12_02;BB_2020_05_27;BB_2020_07_15",
+        "rationale": "The current Beige Book indicates a mixed picture of economic activity with modest increases in most districts but also declines in some sectors due to recent surges in COVID-19 cases. This is similar to the situation described in BB_2020_12_02, where activity was characterized as modest or moderate with some sectors slowing down. Given the current monetary policy regime of holding and the pre-release VIX level, which suggests market stability, we can expect a flat SPY return over the next five trading days."
+      },
+      "audit_2024_01_17__DualTrack InfoGap-RAG": {
+        "doc_id": "BB_2024_01_17",
+        "query_date": "2024-01-17",
+        "system": "DualTrack InfoGap-RAG",
+        "prediction": "Flat",
+        "retrieved_ids": "GB_2018_12_19;GB_2013_07_31;BB_2022_06_01;BB_2023_01_18",
+        "retrieved_pub_dates": "2023-12-19;2018-07-31;2022-06-01;2023-01-18",
+        "retrieved_out_dates": "2023-12-28;2018-08-08;2022-06-09;2023-01-26",
+        "rationale": "The current Beige Book indicates little to no change in economic activity across most districts, with modest growth noted in a few. This is similar to the 2013-07-31 historical analog (doc_id: GB_2013_07_31), where the outcome was flat (-0.01%). While there are some positive signs like increased leisure travel and seasonal demand, concerns about high interest rates limiting auto sales and real estate deals suggest a balanced outlook, aligning with a 'Flat' 5-trading-day forward direction for SPY."
+      },
+      "error__DualTrack InfoGap-RAG": {
+        "doc_id": "BB_2021_01_13",
+        "query_date": "2021-01-13",
+        "prediction": "Flat",
+        "gold_label": "Flat",
+        "retrieved_ids": "GB_2013_07_31;GB_2007_06_28;BB_2020_12_02;BB_2020_05_27",
+        "hallucinated_ids": [
+          "GB_2020_12_02"
+        ],
+        "unsupported_dates": [],
+        "mentions_greenbook_without_context": 0,
+        "rationale": "The current Beige Book indicates a mixed economic activity with modest increases in most districts but also reports of declines due to recent surges in COVID-19 cases. This aligns with the historical analog GB_2020_12_02, where the economy showed modest growth despite disruptions from the pandemic. Given the current monetary policy regime is holding and the VIX remains relatively low at 22.2, a flat market direction for SPY over the next five trading days seems likely."
+      },
+      "supported__DualTrack InfoGap-RAG": {
+        "doc_id": "BB_2021_03_03",
+        "query_date": "2021-03-03",
+        "prediction": "Flat",
+        "gold_label": "Up",
+        "retrieved_ids": "GB_2015_10_28;GB_2010_08_10;BB_2021_01_13;BB_2020_05_27",
+        "rationale": "The current Beige Book indicates modest economic growth across most sectors, with some positive signs like increased manufacturing activity and robust demand for homes. However, it also highlights ongoing challenges such as supply chain disruptions and restrained leisure and hospitality spending. This mixed outlook is similar to the historical analog BB_2021_01_13 from January 2021, which showed modest growth but also noted varied conditions across districts. Given the current context of a holding monetary policy regime and the lack of strong directional momentum, a flat market performance over the next five trading days is likely."
+      }
+    }
+  },
+  "retrieval_28y": {
+    "metadata": {
+      "cleaning_version": "v1.0.1",
+      "coverage_window": "electronic_spy_28y_1998_2025",
+      "run_env": "local",
+      "device": "mps",
+      "n_greenbooks": 224,
+      "n_beigebooks": 223
+    },
+    "train_meta": {
+      "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "cleaning_version": "v1.0.1",
+      "coverage_window": "electronic_spy_28y_1998_2025",
+      "run_env": "local",
+      "device": "mps",
+      "train_pairs": 159,
+      "train_before": "2018-01-01",
+      "epochs": 18,
+      "batch_size": 24,
+      "lr": 3e-05,
+      "regime_weight": 0.4,
+      "seed": 42,
+      "train_seconds": 37.06,
+      "initial_loss": 5.4055,
+      "final_loss": 3.8855,
+      "loss_history": [
+        5.4055,
+        4.8126,
+        4.6218,
+        4.5479,
+        4.4621,
+        4.422,
+        4.3453,
+        4.3905,
+        4.2863,
+        4.3596,
+        4.2156,
+        4.1547,
+        4.0953,
+        4.0339,
+        4.099,
+        4.0438,
+        3.9832,
+        3.8855
+      ]
+    },
+    "benchmark_1a_fomc_alignment_dev2018_2020": {
+      "description": "Given unseen 2018-2020 Beige Book (n=24), retrieve its exact contemporaneous FOMC Greenbook among all 224 Greenbooks/Tealbooks.",
+      "pool_size": 224,
+      "systems": {
+        "BM25 (sparse)": {
+          "n_queries": 24,
+          "recall@1": 0.041666666666666664,
+          "recall@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "recall@3": 0.16666666666666666,
+          "recall@3_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "recall@5": 0.16666666666666666,
+          "recall@5_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "recall@10": 0.25,
+          "recall@10_ci95": [
+            0.08333333333333333,
+            0.4166666666666667
+          ],
+          "hit@1": 0.041666666666666664,
+          "hit@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "hit@3": 0.16666666666666666,
+          "hit@3_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "hit@5": 0.16666666666666666,
+          "hit@5_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "hit@10": 0.25,
+          "hit@10_ci95": [
+            0.08333333333333333,
+            0.4166666666666667
+          ],
+          "precision@1": 0.041666666666666664,
+          "precision@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "precision@3": 0.05555555555555555,
+          "precision@3_ci95": [
+            0.013888888888888888,
+            0.1111111111111111
+          ],
+          "precision@5": 0.03333333333333333,
+          "precision@5_ci95": [
+            0.008333333333333333,
+            0.06666666666666667
+          ],
+          "precision@10": 0.025000000000000005,
+          "precision@10_ci95": [
+            0.008333333333333333,
+            0.041666666666666664
+          ],
+          "ndcg@1": 0.041666666666666664,
+          "ndcg@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "ndcg@3": 0.11507747946428813,
+          "ndcg@3_ci95": [
+            0.026288739732144063,
+            0.23561036532738697
+          ],
+          "ndcg@5": 0.11507747946428813,
+          "ndcg@5_ci95": [
+            0.026288739732144063,
+            0.23561036532738697
+          ],
+          "ndcg@10": 0.14150928483917624,
+          "ndcg@10_ci95": [
+            0.047122073065477395,
+            0.2582188679918421
+          ],
+          "mrr": 0.11685919974492698,
+          "mrr_ci95": [
+            0.03770677386833824,
+            0.2218823447527587
+          ]
+        },
+        "Frozen MiniLM (256-tok)": {
+          "n_queries": 24,
+          "recall@1": 0.041666666666666664,
+          "recall@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "recall@3": 0.08333333333333333,
+          "recall@3_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "recall@5": 0.08333333333333333,
+          "recall@5_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "recall@10": 0.125,
+          "recall@10_ci95": [
+            0.0,
+            0.2916666666666667
+          ],
+          "hit@1": 0.041666666666666664,
+          "hit@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "hit@3": 0.08333333333333333,
+          "hit@3_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "hit@5": 0.08333333333333333,
+          "hit@5_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "hit@10": 0.125,
+          "hit@10_ci95": [
+            0.0,
+            0.2916666666666667
+          ],
+          "precision@1": 0.041666666666666664,
+          "precision@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "precision@3": 0.027777777777777776,
+          "precision@3_ci95": [
+            0.0,
+            0.06944444444444443
+          ],
+          "precision@5": 0.016666666666666666,
+          "precision@5_ci95": [
+            0.0,
+            0.041666666666666664
+          ],
+          "precision@10": 0.012500000000000002,
+          "precision@10_ci95": [
+            0.0,
+            0.029166666666666664
+          ],
+          "ndcg@1": 0.041666666666666664,
+          "ndcg@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "ndcg@3": 0.06795540639881073,
+          "ndcg@3_ci95": [
+            0.0,
+            0.17757747946428815
+          ],
+          "ndcg@5": 0.06795540639881073,
+          "ndcg@5_ci95": [
+            0.0,
+            0.17757747946428815
+          ],
+          "ndcg@10": 0.08184429528769961,
+          "ndcg@10_ci95": [
+            0.0,
+            0.191466368353177
+          ],
+          "mrr": 0.08092463681195888,
+          "mrr_ci95": [
+            0.014419039332895931,
+            0.181365048911651
+          ]
+        },
+        "Frozen MiniLM (chunked)": {
+          "n_queries": 24,
+          "recall@1": 0.041666666666666664,
+          "recall@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "recall@3": 0.08333333333333333,
+          "recall@3_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "recall@5": 0.125,
+          "recall@5_ci95": [
+            0.0,
+            0.25
+          ],
+          "recall@10": 0.16666666666666666,
+          "recall@10_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "hit@1": 0.041666666666666664,
+          "hit@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "hit@3": 0.08333333333333333,
+          "hit@3_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "hit@5": 0.125,
+          "hit@5_ci95": [
+            0.0,
+            0.25
+          ],
+          "hit@10": 0.16666666666666666,
+          "hit@10_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "precision@1": 0.041666666666666664,
+          "precision@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "precision@3": 0.027777777777777776,
+          "precision@3_ci95": [
+            0.0,
+            0.06944444444444443
+          ],
+          "precision@5": 0.025000000000000005,
+          "precision@5_ci95": [
+            0.0,
+            0.05000000000000001
+          ],
+          "precision@10": 0.016666666666666666,
+          "precision@10_ci95": [
+            0.004166666666666667,
+            0.03333333333333333
+          ],
+          "ndcg@1": 0.041666666666666664,
+          "ndcg@1_ci95": [
+            0.0,
+            0.125
+          ],
+          "ndcg@3": 0.0625,
+          "ndcg@3_ci95": [
+            0.0,
+            0.16666666666666666
+          ],
+          "ndcg@5": 0.08044485658639138,
+          "ndcg@5_ci95": [
+            0.0,
+            0.18461152325305805
+          ],
+          "ndcg@10": 0.0924892243496367,
+          "ndcg@10_ci95": [
+            0.012044367763245328,
+            0.19702281646251874
+          ],
+          "mrr": 0.0782365020152395,
+          "mrr_ci95": [
+            0.014574618996652376,
+            0.1743793451447194
+          ]
+        },
+        "Hybrid RRF (BM25 + Frozen)": {
+          "n_queries": 24,
+          "recall@1": 0.0,
+          "recall@1_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall@3": 0.08333333333333333,
+          "recall@3_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "recall@5": 0.125,
+          "recall@5_ci95": [
+            0.0,
+            0.25
+          ],
+          "recall@10": 0.20833333333333334,
+          "recall@10_ci95": [
+            0.041666666666666664,
+            0.375
+          ],
+          "hit@1": 0.0,
+          "hit@1_ci95": [
+            0.0,
+            0.0
+          ],
+          "hit@3": 0.08333333333333333,
+          "hit@3_ci95": [
+            0.0,
+            0.20833333333333334
+          ],
+          "hit@5": 0.125,
+          "hit@5_ci95": [
+            0.0,
+            0.25
+          ],
+          "hit@10": 0.20833333333333334,
+          "hit@10_ci95": [
+            0.041666666666666664,
+            0.375
+          ],
+          "precision@1": 0.0,
+          "precision@1_ci95": [
+            0.0,
+            0.0
+          ],
+          "precision@3": 0.027777777777777776,
+          "precision@3_ci95": [
+            0.0,
+            0.06944444444444443
+          ],
+          "precision@5": 0.025000000000000005,
+          "precision@5_ci95": [
+            0.0,
+            0.05000000000000001
+          ],
+          "precision@10": 0.020833333333333332,
+          "precision@10_ci95": [
+            0.004166666666666667,
+            0.037500000000000006
+          ],
+          "ndcg@1": 0.0,
+          "ndcg@1_ci95": [
+            0.0,
+            0.0
+          ],
+          "ndcg@3": 0.041666666666666664,
+          "ndcg@3_ci95": [
+            0.0,
+            0.10416666666666667
+          ],
+          "ndcg@5": 0.059611523253058046,
+          "ndcg@5_ci95": [
+            0.0,
+            0.125
+          ],
+          "ndcg@10": 0.08699640586855818,
+          "ndcg@10_ci95": [
+            0.020833333333333332,
+            0.16142138135163892
+          ],
+          "mrr": 0.06037134605486152,
+          "mrr_ci95": [
+            0.023401353685560355,
+            0.10418297467873606
+          ]
+        },
+        "Trained DualTrack-FT": {
+          "n_queries": 24,
+          "recall@1": 0.125,
+          "recall@1_ci95": [
+            0.0,
+            0.25
+          ],
+          "recall@3": 0.25,
+          "recall@3_ci95": [
+            0.08333333333333333,
+            0.4166666666666667
+          ],
+          "recall@5": 0.375,
+          "recall@5_ci95": [
+            0.20833333333333334,
+            0.5833333333333334
+          ],
+          "recall@10": 0.6666666666666666,
+          "recall@10_ci95": [
+            0.4583333333333333,
+            0.8333333333333334
+          ],
+          "hit@1": 0.125,
+          "hit@1_ci95": [
+            0.0,
+            0.25
+          ],
+          "hit@3": 0.25,
+          "hit@3_ci95": [
+            0.08333333333333333,
+            0.4166666666666667
+          ],
+          "hit@5": 0.375,
+          "hit@5_ci95": [
+            0.20833333333333334,
+            0.5833333333333334
+          ],
+          "hit@10": 0.6666666666666666,
+          "hit@10_ci95": [
+            0.4583333333333333,
+            0.8333333333333334
+          ],
+          "precision@1": 0.125,
+          "precision@1_ci95": [
+            0.0,
+            0.25
+          ],
+          "precision@3": 0.08333333333333333,
+          "precision@3_ci95": [
+            0.027777777777777776,
+            0.13888888888888887
+          ],
+          "precision@5": 0.075,
+          "precision@5_ci95": [
+            0.041666666666666664,
+            0.11666666666666665
+          ],
+          "precision@10": 0.06666666666666667,
+          "precision@10_ci95": [
+            0.04583333333333334,
+            0.08333333333333333
+          ],
+          "ndcg@1": 0.125,
+          "ndcg@1_ci95": [
+            0.0,
+            0.25
+          ],
+          "ndcg@3": 0.19295540639881073,
+          "ndcg@3_ci95": [
+            0.0625,
+            0.34424414613095483
+          ],
+          "ndcg@5": 0.2431379969214139,
+          "ndcg@5_ci95": [
+            0.11268259052260317,
+            0.3913662191964322
+          ],
+          "ndcg@10": 0.3369892478900911,
+          "ndcg@10_ci95": [
+            0.21832984297200814,
+            0.47047872014036524
+          ],
+          "mrr": 0.2555097937971269,
+          "mrr_ci95": [
+            0.14798031918347895,
+            0.3884095160773675
+          ]
+        },
+        "Hybrid RRF (BM25 + DualTrack-FT)": {
+          "n_queries": 24,
+          "recall@1": 0.16666666666666666,
+          "recall@1_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "recall@3": 0.375,
+          "recall@3_ci95": [
+            0.20833333333333334,
+            0.5833333333333334
+          ],
+          "recall@5": 0.375,
+          "recall@5_ci95": [
+            0.20833333333333334,
+            0.5833333333333334
+          ],
+          "recall@10": 0.4583333333333333,
+          "recall@10_ci95": [
+            0.25,
+            0.6666666666666666
+          ],
+          "hit@1": 0.16666666666666666,
+          "hit@1_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "hit@3": 0.375,
+          "hit@3_ci95": [
+            0.20833333333333334,
+            0.5833333333333334
+          ],
+          "hit@5": 0.375,
+          "hit@5_ci95": [
+            0.20833333333333334,
+            0.5833333333333334
+          ],
+          "hit@10": 0.4583333333333333,
+          "hit@10_ci95": [
+            0.25,
+            0.6666666666666666
+          ],
+          "precision@1": 0.16666666666666666,
+          "precision@1_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "precision@3": 0.125,
+          "precision@3_ci95": [
+            0.06944444444444443,
+            0.19444444444444442
+          ],
+          "precision@5": 0.075,
+          "precision@5_ci95": [
+            0.041666666666666664,
+            0.11666666666666668
+          ],
+          "precision@10": 0.04583333333333334,
+          "precision@10_ci95": [
+            0.025000000000000005,
+            0.06666666666666667
+          ],
+          "ndcg@1": 0.16666666666666666,
+          "ndcg@1_ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "ndcg@3": 0.28174414613095483,
+          "ndcg@3_ci95": [
+            0.13045540639881073,
+            0.44841081279762146
+          ],
+          "ndcg@5": 0.28174414613095483,
+          "ndcg@5_ci95": [
+            0.13045540639881073,
+            0.44841081279762146
+          ],
+          "ndcg@10": 0.3087774048859157,
+          "ndcg@10_ci95": [
+            0.16517762862103294,
+            0.471733995083091
+          ],
+          "mrr": 0.2835690260002898,
+          "mrr_ci95": [
+            0.1531586998013951,
+            0.43823122170125506
+          ]
+        }
+      },
+      "paired": {
+        "DualTrack-FT_minus_Frozen256": {
+          "mrr": {
+            "diff": 0.17458515698516805,
+            "diff_ci95": [
+              0.03206521328667486,
+              0.32110445244959707
+            ],
+            "p_value": 0.0085
+          },
+          "recall@1": {
+            "diff": 0.08333333333333333,
+            "diff_ci95": [
+              -0.08333333333333333,
+              0.25
+            ],
+            "p_value": 0.219
+          },
+          "recall@3": {
+            "diff": 0.16666666666666666,
+            "diff_ci95": [
+              0.0,
+              0.375
+            ],
+            "p_value": 0.0591
+          },
+          "recall@5": {
+            "diff": 0.2916666666666667,
+            "diff_ci95": [
+              0.125,
+              0.5
+            ],
+            "p_value": 0.0003
+          }
+        },
+        "DualTrack-FT_minus_BM25": {
+          "mrr": {
+            "diff": 0.13865059405219995,
+            "diff_ci95": [
+              0.036560767164450184,
+              0.25707426019815205
+            ],
+            "p_value": 0.002
+          },
+          "recall@1": {
+            "diff": 0.08333333333333333,
+            "diff_ci95": [
+              0.0,
+              0.20833333333333334
+            ],
+            "p_value": 0.1258
+          },
+          "recall@3": {
+            "diff": 0.08333333333333333,
+            "diff_ci95": [
+              -0.125,
+              0.2916666666666667
+            ],
+            "p_value": 0.2637
+          },
+          "recall@5": {
+            "diff": 0.20833333333333334,
+            "diff_ci95": [
+              0.0,
+              0.4166666666666667
+            ],
+            "p_value": 0.0303
+          }
+        },
+        "HybridFT_minus_Frozen256": {
+          "mrr": {
+            "diff": 0.20264438918833097,
+            "diff_ci95": [
+              0.08637012842620692,
+              0.34373690238208615
+            ],
+            "p_value": 0.0
+          },
+          "recall@1": {
+            "diff": 0.125,
+            "diff_ci95": [
+              0.0,
+              0.2916666666666667
+            ],
+            "p_value": 0.0386
+          },
+          "recall@3": {
+            "diff": 0.2916666666666667,
+            "diff_ci95": [
+              0.125,
+              0.5
+            ],
+            "p_value": 0.0001
+          },
+          "recall@5": {
+            "diff": 0.2916666666666667,
+            "diff_ci95": [
+              0.125,
+              0.5
+            ],
+            "p_value": 0.0001
+          }
+        }
+      }
+    },
+    "benchmark_1b_timegated_macro_regime_test2021_2025": {
+      "description": "Given held-out 2021-2025 Beige Book (n=40) under strict time gate, retrieve historical documents sharing the observable pre-query monetary policy regime (Hiking/Cutting/Holding).",
+      "greenbook_corpus": {
+        "BM25 (sparse, GB)": {
+          "n_queries": 40,
+          "recall@1": 0.425,
+          "recall@1_ci95": [
+            0.275,
+            0.575
+          ],
+          "recall@3": 0.3833333333333333,
+          "recall@3_ci95": [
+            0.3,
+            0.4666666666666666
+          ],
+          "recall@5": 0.4,
+          "recall@5_ci95": [
+            0.32999999999999996,
+            0.47000000000000003
+          ],
+          "hit@1": 0.425,
+          "hit@1_ci95": [
+            0.275,
+            0.575
+          ],
+          "hit@3": 0.775,
+          "hit@3_ci95": [
+            0.65,
+            0.9
+          ],
+          "hit@5": 0.875,
+          "hit@5_ci95": [
+            0.775,
+            0.975
+          ],
+          "precision@1": 0.425,
+          "precision@1_ci95": [
+            0.275,
+            0.575
+          ],
+          "precision@3": 0.3833333333333333,
+          "precision@3_ci95": [
+            0.3,
+            0.4666666666666666
+          ],
+          "precision@5": 0.4,
+          "precision@5_ci95": [
+            0.32999999999999996,
+            0.47000000000000003
+          ],
+          "ndcg@1": 0.425,
+          "ndcg@1_ci95": [
+            0.275,
+            0.575
+          ],
+          "ndcg@3": 0.39106188852699114,
+          "ndcg@3_ci95": [
+            0.30279385667756004,
+            0.48086598407528436
+          ],
+          "ndcg@5": 0.4012151886295882,
+          "ndcg@5_ci95": [
+            0.3284342383539862,
+            0.47609532637482904
+          ],
+          "mrr": 0.6137791375291375,
+          "mrr_ci95": [
+            0.5059853583916084,
+            0.7233333333333334
+          ]
+        },
+        "Frozen MiniLM (256-tok, GB)": {
+          "n_queries": 40,
+          "recall@1": 0.375,
+          "recall@1_ci95": [
+            0.225,
+            0.525
+          ],
+          "recall@3": 0.375,
+          "recall@3_ci95": [
+            0.30833333333333335,
+            0.4333333333333334
+          ],
+          "recall@5": 0.375,
+          "recall@5_ci95": [
+            0.32999999999999996,
+            0.4200000000000001
+          ],
+          "hit@1": 0.375,
+          "hit@1_ci95": [
+            0.225,
+            0.525
+          ],
+          "hit@3": 0.875,
+          "hit@3_ci95": [
+            0.775,
+            0.975
+          ],
+          "hit@5": 1.0,
+          "hit@5_ci95": [
+            1.0,
+            1.0
+          ],
+          "precision@1": 0.375,
+          "precision@1_ci95": [
+            0.225,
+            0.525
+          ],
+          "precision@3": 0.375,
+          "precision@3_ci95": [
+            0.30833333333333335,
+            0.4333333333333334
+          ],
+          "precision@5": 0.375,
+          "precision@5_ci95": [
+            0.32999999999999996,
+            0.4200000000000001
+          ],
+          "ndcg@1": 0.375,
+          "ndcg@1_ci95": [
+            0.225,
+            0.525
+          ],
+          "ndcg@3": 0.3765360636988621,
+          "ndcg@3_ci95": [
+            0.31201023887073315,
+            0.4428762229460176
+          ],
+          "ndcg@5": 0.37611015405244297,
+          "ndcg@5_ci95": [
+            0.33338253500931153,
+            0.4201383398116129
+          ],
+          "mrr": 0.6258333333333332,
+          "mrr_ci95": [
+            0.5341666666666666,
+            0.7208333333333333
+          ]
+        },
+        "Frozen MiniLM (chunked, GB)": {
+          "n_queries": 40,
+          "recall@1": 0.5,
+          "recall@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "recall@3": 0.5083333333333334,
+          "recall@3_ci95": [
+            0.41666666666666663,
+            0.6
+          ],
+          "recall@5": 0.44499999999999995,
+          "recall@5_ci95": [
+            0.3698750000000001,
+            0.5200000000000001
+          ],
+          "hit@1": 0.5,
+          "hit@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "hit@3": 0.875,
+          "hit@3_ci95": [
+            0.775,
+            0.975
+          ],
+          "hit@5": 0.95,
+          "hit@5_ci95": [
+            0.875,
+            1.0
+          ],
+          "precision@1": 0.5,
+          "precision@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "precision@3": 0.5083333333333334,
+          "precision@3_ci95": [
+            0.41666666666666663,
+            0.6
+          ],
+          "precision@5": 0.44499999999999995,
+          "precision@5_ci95": [
+            0.3698750000000001,
+            0.5200000000000001
+          ],
+          "ndcg@1": 0.5,
+          "ndcg@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "ndcg@3": 0.5074020477741465,
+          "ndcg@3_ci95": [
+            0.4092094254251688,
+            0.6046081910965865
+          ],
+          "ndcg@5": 0.4633870607068468,
+          "ndcg@5_ci95": [
+            0.37980275264212027,
+            0.5458077827458387
+          ],
+          "mrr": 0.6875108225108224,
+          "mrr_ci95": [
+            0.5850213744588745,
+            0.7852380952380952
+          ]
+        },
+        "Trained DualTrack-FT (GB)": {
+          "n_queries": 40,
+          "recall@1": 0.55,
+          "recall@1_ci95": [
+            0.4,
+            0.7
+          ],
+          "recall@3": 0.5416666666666666,
+          "recall@3_ci95": [
+            0.425,
+            0.6583333333333332
+          ],
+          "recall@5": 0.5599999999999999,
+          "recall@5_ci95": [
+            0.45500000000000007,
+            0.66
+          ],
+          "hit@1": 0.55,
+          "hit@1_ci95": [
+            0.4,
+            0.7
+          ],
+          "hit@3": 0.8,
+          "hit@3_ci95": [
+            0.675,
+            0.925
+          ],
+          "hit@5": 0.925,
+          "hit@5_ci95": [
+            0.825,
+            1.0
+          ],
+          "precision@1": 0.55,
+          "precision@1_ci95": [
+            0.4,
+            0.7
+          ],
+          "precision@3": 0.5416666666666666,
+          "precision@3_ci95": [
+            0.425,
+            0.6583333333333332
+          ],
+          "precision@5": 0.5599999999999999,
+          "precision@5_ci95": [
+            0.45500000000000007,
+            0.66
+          ],
+          "ndcg@1": 0.55,
+          "ndcg@1_ci95": [
+            0.4,
+            0.7
+          ],
+          "ndcg@3": 0.5441340159247157,
+          "ndcg@3_ci95": [
+            0.4296012343285823,
+            0.6574090045421507
+          ],
+          "ndcg@5": 0.5570872054805418,
+          "ndcg@5_ci95": [
+            0.4522506195495627,
+            0.6618165697416241
+          ],
+          "mrr": 0.7026100288600288,
+          "mrr_ci95": [
+            0.5933547528860028,
+            0.8078319805194806
+          ]
+        },
+        "Hybrid RRF (BM25+FT, GB)": {
+          "n_queries": 40,
+          "recall@1": 0.5,
+          "recall@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "recall@3": 0.4833333333333333,
+          "recall@3_ci95": [
+            0.37499999999999994,
+            0.5916666666666666
+          ],
+          "recall@5": 0.4600000000000001,
+          "recall@5_ci95": [
+            0.3598750000000001,
+            0.56
+          ],
+          "hit@1": 0.5,
+          "hit@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "hit@3": 0.725,
+          "hit@3_ci95": [
+            0.575,
+            0.85
+          ],
+          "hit@5": 0.775,
+          "hit@5_ci95": [
+            0.65,
+            0.9
+          ],
+          "precision@1": 0.5,
+          "precision@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "precision@3": 0.4833333333333333,
+          "precision@3_ci95": [
+            0.37499999999999994,
+            0.5916666666666666
+          ],
+          "precision@5": 0.4600000000000001,
+          "precision@5_ci95": [
+            0.3598750000000001,
+            0.56
+          ],
+          "ndcg@1": 0.5,
+          "ndcg@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "ndcg@3": 0.4898040955482932,
+          "ndcg@3_ci95": [
+            0.3765360636988621,
+            0.6030721273977243
+          ],
+          "ndcg@5": 0.4714640600607149,
+          "ndcg@5_ci95": [
+            0.36587740479739994,
+            0.5782837817572208
+          ],
+          "mrr": 0.6396512515262516,
+          "mrr_ci95": [
+            0.5214971192002441,
+            0.7559722222222222
+          ]
+        }
+      },
+      "beigebook_swap_corpus": {
+        "BM25 (sparse, BB-swap)": {
+          "n_queries": 40,
+          "recall@1": 0.6,
+          "recall@1_ci95": [
+            0.45,
+            0.75
+          ],
+          "recall@3": 0.5166666666666666,
+          "recall@3_ci95": [
+            0.41666666666666663,
+            0.6166666666666667
+          ],
+          "recall@5": 0.49499999999999994,
+          "recall@5_ci95": [
+            0.41,
+            0.5800000000000001
+          ],
+          "hit@1": 0.6,
+          "hit@1_ci95": [
+            0.45,
+            0.75
+          ],
+          "hit@3": 0.825,
+          "hit@3_ci95": [
+            0.7,
+            0.925
+          ],
+          "hit@5": 0.9,
+          "hit@5_ci95": [
+            0.8,
+            0.975
+          ],
+          "precision@1": 0.6,
+          "precision@1_ci95": [
+            0.45,
+            0.75
+          ],
+          "precision@3": 0.5166666666666666,
+          "precision@3_ci95": [
+            0.41666666666666663,
+            0.6166666666666667
+          ],
+          "precision@5": 0.49499999999999994,
+          "precision@5_ci95": [
+            0.41,
+            0.5800000000000001
+          ],
+          "ndcg@1": 0.6,
+          "ndcg@1_ci95": [
+            0.45,
+            0.75
+          ],
+          "ndcg@3": 0.5382680318494311,
+          "ndcg@3_ci95": [
+            0.4324020477741466,
+            0.6441340159247155
+          ],
+          "ndcg@5": 0.5163306154539451,
+          "ndcg@5_ci95": [
+            0.42867017053525097,
+            0.6064873937490625
+          ],
+          "mrr": 0.7345833333333334,
+          "mrr_ci95": [
+            0.6270833333333333,
+            0.8375
+          ]
+        },
+        "Frozen MiniLM (256-tok, BB-swap)": {
+          "n_queries": 40,
+          "recall@1": 0.5,
+          "recall@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "recall@3": 0.39999999999999997,
+          "recall@3_ci95": [
+            0.31666666666666665,
+            0.4833333333333333
+          ],
+          "recall@5": 0.36,
+          "recall@5_ci95": [
+            0.3,
+            0.42000000000000004
+          ],
+          "hit@1": 0.5,
+          "hit@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "hit@3": 0.8,
+          "hit@3_ci95": [
+            0.675,
+            0.925
+          ],
+          "hit@5": 0.9,
+          "hit@5_ci95": [
+            0.8,
+            0.975
+          ],
+          "precision@1": 0.5,
+          "precision@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "precision@3": 0.39999999999999997,
+          "precision@3_ci95": [
+            0.31666666666666665,
+            0.4833333333333333
+          ],
+          "precision@5": 0.36,
+          "precision@5_ci95": [
+            0.3,
+            0.42000000000000004
+          ],
+          "ndcg@1": 0.5,
+          "ndcg@1_ci95": [
+            0.35,
+            0.65
+          ],
+          "ndcg@3": 0.42346393630113777,
+          "ndcg@3_ci95": [
+            0.33826803184943105,
+            0.5089381114730087
+          ],
+          "ndcg@5": 0.3896022493364351,
+          "ndcg@5_ci95": [
+            0.3237889049615009,
+            0.4543268664263633
+          ],
+          "mrr": 0.6724428104575164,
+          "mrr_ci95": [
+            0.5655800653594771,
+            0.7793314950980392
+          ]
+        },
+        "Trained DualTrack-FT (BB-swap)": {
+          "n_queries": 40,
+          "recall@1": 0.525,
+          "recall@1_ci95": [
+            0.375,
+            0.675
+          ],
+          "recall@3": 0.45,
+          "recall@3_ci95": [
+            0.35,
+            0.55
+          ],
+          "recall@5": 0.43499999999999994,
+          "recall@5_ci95": [
+            0.35,
+            0.52
+          ],
+          "hit@1": 0.525,
+          "hit@1_ci95": [
+            0.375,
+            0.675
+          ],
+          "hit@3": 0.75,
+          "hit@3_ci95": [
+            0.6,
+            0.875
+          ],
+          "hit@5": 0.85,
+          "hit@5_ci95": [
+            0.725,
+            0.95
+          ],
+          "precision@1": 0.525,
+          "precision@1_ci95": [
+            0.375,
+            0.675
+          ],
+          "precision@3": 0.45,
+          "precision@3_ci95": [
+            0.35,
+            0.55
+          ],
+          "precision@5": 0.43499999999999994,
+          "precision@5_ci95": [
+            0.35,
+            0.52
+          ],
+          "ndcg@1": 0.525,
+          "ndcg@1_ci95": [
+            0.375,
+            0.675
+          ],
+          "ndcg@3": 0.4675979522258533,
+          "ndcg@3_ci95": [
+            0.3614292093739413,
+            0.575
+          ],
+          "ndcg@5": 0.4536212905008532,
+          "ndcg@5_ci95": [
+            0.3603709337659377,
+            0.5454897296158984
+          ],
+          "mrr": 0.6613278388278389,
+          "mrr_ci95": [
+            0.5445726304945054,
+            0.7727953869047618
+          ]
+        }
+      },
+      "paired": {
+        "GB_DualTrackFT_minus_Frozen256": {
+          "precision@3": {
+            "diff": 0.16666666666666669,
+            "diff_ci95": [
+              0.05000000000000001,
+              0.2833333333333333
+            ],
+            "p_value": 0.0026
+          },
+          "ndcg@3": {
+            "diff": 0.16759795222585339,
+            "diff_ci95": [
+              0.03980409554829328,
+              0.29358443125239103
+            ],
+            "p_value": 0.0049
+          },
+          "mrr": {
+            "diff": 0.07677669552669554,
+            "diff_ci95": [
+              -0.08230181277056275,
+              0.2311125992063492
+            ],
+            "p_value": 0.1699
+          },
+          "hit@3": {
+            "diff": -0.075,
+            "diff_ci95": [
+              -0.25,
+              0.075
+            ],
+            "p_value": 0.8626
+          }
+        },
+        "GB_DualTrackFT_minus_BM25": {
+          "precision@3": {
+            "diff": 0.15833333333333335,
+            "diff_ci95": [
+              0.025000000000000005,
+              0.2916666666666667
+            ],
+            "p_value": 0.0096
+          },
+          "ndcg@3": {
+            "diff": 0.15307212739772438,
+            "diff_ci95": [
+              0.01381761652175548,
+              0.2898040955482933
+            ],
+            "p_value": 0.0157
+          },
+          "mrr": {
+            "diff": 0.08883089133089135,
+            "diff_ci95": [
+              -0.055367611555111544,
+              0.2286535374347874
+            ],
+            "p_value": 0.1122
+          },
+          "hit@3": {
+            "diff": 0.025,
+            "diff_ci95": [
+              -0.15,
+              0.175
+            ],
+            "p_value": 0.4381
+          }
+        },
+        "BBswap_DualTrackFT_minus_GB_DualTrackFT": {
+          "precision@3": {
+            "diff": -0.09166666666666667,
+            "diff_ci95": [
+              -0.21666666666666665,
+              0.025
+            ],
+            "p_value": 0.9377
+          },
+          "ndcg@3": {
+            "diff": -0.07653606369886219,
+            "diff_ci95": [
+              -0.20865984075284455,
+              0.0555946701231242
+            ],
+            "p_value": 0.8723
+          },
+          "mrr": {
+            "diff": -0.041282190032190025,
+            "diff_ci95": [
+              -0.18854368894993895,
+              0.10788204156954159
+            ],
+            "p_value": 0.7094
+          },
+          "hit@3": {
+            "diff": -0.05,
+            "diff_ci95": [
+              -0.2,
+              0.1
+            ],
+            "p_value": 0.7881
+          }
+        },
+        "BBswap_BM25_minus_GB_BM25": {
+          "precision@3": {
+            "diff": 0.13333333333333333,
+            "diff_ci95": [
+              0.00833333333333333,
+              0.25833333333333336
+            ],
+            "p_value": 0.0202
+          },
+          "ndcg@3": {
+            "diff": 0.1472061433224399,
+            "diff_ci95": [
+              0.016061888526991194,
+              0.275
+            ],
+            "p_value": 0.0134
+          },
+          "mrr": {
+            "diff": 0.1208041958041958,
+            "diff_ci95": [
+              -0.016935897435897424,
+              0.2547445367132867
+            ],
+            "p_value": 0.041
+          },
+          "hit@3": {
+            "diff": 0.05,
+            "diff_ci95": [
+              -0.125,
+              0.225
+            ],
+            "p_value": 0.3315
+          }
+        },
+        "BBswap_BM25_minus_GB_Frozen256": {
+          "precision@3": {
+            "diff": 0.14166666666666666,
+            "diff_ci95": [
+              0.025000000000000012,
+              0.25833333333333336
+            ],
+            "p_value": 0.0084
+          },
+          "ndcg@3": {
+            "diff": 0.1617319681505689,
+            "diff_ci95": [
+              0.03491763373154251,
+              0.28394506824101284
+            ],
+            "p_value": 0.0063
+          },
+          "mrr": {
+            "diff": 0.10874999999999999,
+            "diff_ci95": [
+              -0.046677083333333334,
+              0.2566666666666667
+            ],
+            "p_value": 0.0837
+          },
+          "hit@3": {
+            "diff": -0.05,
+            "diff_ci95": [
+              -0.225,
+              0.125
+            ],
+            "p_value": 0.7693
+          }
+        }
+      }
+    }
+  },
+  "event_study_and_infogap_28y": {
+    "metadata": {
+      "cleaning_version": "v1.0.1",
+      "coverage_window": "electronic_spy_28y_1998_2025",
+      "run_env": "local",
+      "device": "mps",
+      "total_docs": 447,
+      "n_greenbook_tealbook": 224,
+      "n_beigebook": 223
+    },
+    "splits": {
+      "train_before": "2018-01-01",
+      "dev_before": "2021-01-01",
+      "gap_train_to_dev_days": 41,
+      "gap_dev_to_test_days": 34,
+      "train": {
+        "n": 159,
+        "start": "1998-01-21",
+        "end": "2017-11-29",
+        "gold_labels": {
+          "Flat": 76,
+          "Up": 44,
+          "Down": 39
+        },
+        "policy_regimes": {
+          "Holding": 97,
+          "Hiking": 34,
+          "Cutting": 28
+        },
+        "mean_5d_return": 0.0005476289308176101,
+        "std_5d_return": 0.019273593013237496,
+        "pct_positive": 0.559748427672956,
+        "paired_with_gb": 159
+      },
+      "dev": {
+        "n": 24,
+        "start": "2018-01-17",
+        "end": "2020-12-02",
+        "gold_labels": {
+          "Up": 11,
+          "Flat": 9,
+          "Down": 4
+        },
+        "policy_regimes": {
+          "Hiking": 9,
+          "Cutting": 9,
+          "Holding": 6
+        },
+        "mean_5d_return": -0.0021423333333333333,
+        "std_5d_return": 0.039146941834765234,
+        "pct_positive": 0.75,
+        "paired_with_gb": 24
+      },
+      "test": {
+        "n": 40,
+        "start": "2021-01-13",
+        "end": "2025-11-26",
+        "gold_labels": {
+          "Flat": 16,
+          "Up": 15,
+          "Down": 9
+        },
+        "policy_regimes": {
+          "Holding": 20,
+          "Hiking": 13,
+          "Cutting": 7
+        },
+        "mean_5d_return": 0.0025836000000000006,
+        "std_5d_return": 0.026437717257445193,
+        "pct_positive": 0.6,
+        "paired_with_gb": 0
+      }
+    },
+    "event_study": {
+      "n_events": 223,
+      "by_tau": {
+        "-5": {
+          "n": 223,
+          "mean_ar_bps": -5.983452914798206,
+          "se_ar_bps": 7.6114465489997185,
+          "t_ar": -0.7861124526433861,
+          "p_ar": 0.43263988194707065,
+          "mean_car_bps": -5.983452914798206,
+          "mean_abn_volume": 1.011253811659193,
+          "t_abn_volume_vs_1": 0.4884044580553225,
+          "p_abn_volume_vs_1": 0.6257454631055244,
+          "mean_abn_intraday_vol": 1.0061753363228698,
+          "t_abn_intraday_vol_vs_1": 0.20532758140942486,
+          "p_abn_intraday_vol_vs_1": 0.8375043445378477
+        },
+        "-4": {
+          "n": 223,
+          "mean_ar_bps": 8.075784753363225,
+          "se_ar_bps": 8.030295914296591,
+          "t_ar": 1.005664652903469,
+          "p_ar": 0.31567178685861236,
+          "mean_car_bps": 2.092197309417042,
+          "mean_abn_volume": 1.0752206278026903,
+          "t_abn_volume_vs_1": 2.556951592689574,
+          "p_abn_volume_vs_1": 0.011226442663496981,
+          "mean_abn_intraday_vol": 1.0665695067264573,
+          "t_abn_intraday_vol_vs_1": 1.8608851698776674,
+          "p_abn_intraday_vol_vs_1": 0.06408250304494811
+        },
+        "-3": {
+          "n": 223,
+          "mean_ar_bps": 4.32067264573991,
+          "se_ar_bps": 7.246644347869615,
+          "t_ar": 0.5962308122669372,
+          "p_ar": 0.5516284946049116,
+          "mean_car_bps": 6.412780269058298,
+          "mean_abn_volume": 1.01532466367713,
+          "t_abn_volume_vs_1": 0.48131279819011724,
+          "p_abn_volume_vs_1": 0.6307682724158804,
+          "mean_abn_intraday_vol": 1.0213847533632288,
+          "t_abn_intraday_vol_vs_1": 0.5822755501088467,
+          "p_abn_intraday_vol_vs_1": 0.5609719716202043
+        },
+        "-2": {
+          "n": 223,
+          "mean_ar_bps": 4.153318385650225,
+          "se_ar_bps": 11.188396150570387,
+          "t_ar": 0.3712166006419508,
+          "p_ar": 0.710830225866463,
+          "mean_car_bps": 10.56659192825112,
+          "mean_abn_volume": 0.9087928251121077,
+          "t_abn_volume_vs_1": -4.027638070743261,
+          "p_abn_volume_vs_1": 7.736774687940729e-05,
+          "mean_abn_intraday_vol": 0.956521524663677,
+          "t_abn_intraday_vol_vs_1": -1.1706728706467628,
+          "p_abn_intraday_vol_vs_1": 0.24298539101755387
+        },
+        "-1": {
+          "n": 223,
+          "mean_ar_bps": -0.2619282511210768,
+          "se_ar_bps": 7.269862713954711,
+          "t_ar": -0.036029325645764665,
+          "p_ar": 0.9712913512994641,
+          "mean_car_bps": 10.304304932735423,
+          "mean_abn_volume": 1.0382699551569508,
+          "t_abn_volume_vs_1": 1.362374497718651,
+          "p_abn_volume_vs_1": 0.17446030339447607,
+          "mean_abn_intraday_vol": 1.04920134529148,
+          "t_abn_intraday_vol_vs_1": 1.3181434136631398,
+          "p_abn_intraday_vol_vs_1": 0.18881408559370308
+        },
+        "0": {
+          "n": 223,
+          "mean_ar_bps": 8.238565022421524,
+          "se_ar_bps": 8.744403970928333,
+          "t_ar": 0.9421528385252417,
+          "p_ar": 0.3471385129394892,
+          "mean_car_bps": 18.542780269058294,
+          "mean_abn_volume": 1.0575932735426008,
+          "t_abn_volume_vs_1": 1.9200837345933153,
+          "p_abn_volume_vs_1": 0.05612885738462323,
+          "mean_abn_intraday_vol": 1.048444394618834,
+          "t_abn_intraday_vol_vs_1": 1.2205858207950517,
+          "p_abn_intraday_vol_vs_1": 0.22353774745781108
+        },
+        "1": {
+          "n": 223,
+          "mean_ar_bps": -8.56829596412556,
+          "se_ar_bps": 7.689665393449699,
+          "t_ar": -1.1142612227866646,
+          "p_ar": 0.2663720172541039,
+          "mean_car_bps": 9.974394618834081,
+          "mean_abn_volume": 1.0632515695067264,
+          "t_abn_volume_vs_1": 2.057864201283082,
+          "p_abn_volume_vs_1": 0.04077123062312398,
+          "mean_abn_intraday_vol": 1.0616860986547083,
+          "t_abn_intraday_vol_vs_1": 1.5742905532411202,
+          "p_abn_intraday_vol_vs_1": 0.11684430595150445
+        },
+        "2": {
+          "n": 223,
+          "mean_ar_bps": -2.3356502242152475,
+          "se_ar_bps": 6.85852103504843,
+          "t_ar": -0.34054721306235014,
+          "p_ar": 0.7337665109332293,
+          "mean_car_bps": 7.638385650224213,
+          "mean_abn_volume": 1.167487892376682,
+          "t_abn_volume_vs_1": 4.826876027899775,
+          "p_abn_volume_vs_1": 2.5799689551934767e-06,
+          "mean_abn_intraday_vol": 1.1180260089686098,
+          "t_abn_intraday_vol_vs_1": 2.580863231455711,
+          "p_abn_intraday_vol_vs_1": 0.010499291611261435
+        },
+        "3": {
+          "n": 223,
+          "mean_ar_bps": -7.133632286995514,
+          "se_ar_bps": 9.292113339920993,
+          "t_ar": -0.7677082732458543,
+          "p_ar": 0.44347629317308573,
+          "mean_car_bps": 0.5044843049327395,
+          "mean_abn_volume": 0.9533286995515695,
+          "t_abn_volume_vs_1": -1.5700690401630213,
+          "p_abn_volume_vs_1": 0.1178232270865509,
+          "mean_abn_intraday_vol": 1.0380645739910315,
+          "t_abn_intraday_vol_vs_1": 0.9156880408096361,
+          "p_abn_intraday_vol_vs_1": 0.36082411419305394
+        },
+        "4": {
+          "n": 223,
+          "mean_ar_bps": 5.47067264573991,
+          "se_ar_bps": 8.733218984581152,
+          "t_ar": 0.6264211003295123,
+          "p_ar": 0.5316823570666412,
+          "mean_car_bps": 5.975426008968605,
+          "mean_abn_volume": 1.0233739910313902,
+          "t_abn_volume_vs_1": 0.7885819464114546,
+          "p_abn_volume_vs_1": 0.4311976736166888,
+          "mean_abn_intraday_vol": 1.025654260089686,
+          "t_abn_intraday_vol_vs_1": 0.6579789038181338,
+          "p_abn_intraday_vol_vs_1": 0.511233396655667
+        },
+        "5": {
+          "n": 223,
+          "mean_ar_bps": -1.6978923766816145,
+          "se_ar_bps": 7.2302741601383484,
+          "t_ar": -0.23483098138136524,
+          "p_ar": 0.8145563736147075,
+          "mean_car_bps": 4.277309417040355,
+          "mean_abn_volume": 1.068638116591928,
+          "t_abn_volume_vs_1": 2.286507767945627,
+          "p_abn_volume_vs_1": 0.023167480397715125,
+          "mean_abn_intraday_vol": 1.0320524663677129,
+          "t_abn_intraday_vol_vs_1": 0.8767579937939494,
+          "p_abn_intraday_vol_vs_1": 0.3815658544312479
+        }
+      },
+      "priced_in_correlations": {
+        "finbert_vs_release_day_oc": {
+          "pearson_r": 0.0694382216553681,
+          "pearson_p": 0.3019068035903826,
+          "spearman_rho": 0.09411526639373358,
+          "spearman_p": 0.16131784504561564
+        },
+        "finbert_vs_release_day_cc": {
+          "pearson_r": 0.1235960114616046,
+          "pearson_p": 0.06541961329796346,
+          "spearman_rho": 0.06763036711480071,
+          "spearman_p": 0.3146981986153013
+        },
+        "finbert_vs_overnight_gap": {
+          "pearson_r": 0.14697984140430126,
+          "pearson_p": 0.028201350919981,
+          "spearman_rho": 0.11030868848315994,
+          "spearman_p": 0.10037871661176163
+        },
+        "finbert_vs_post_release_5d_drift": {
+          "pearson_r": 0.06551784775756266,
+          "pearson_p": 0.3300870562562603,
+          "spearman_rho": 0.06077836365569646,
+          "spearman_p": 0.3663405515780122
+        },
+        "uncertainty_vs_vix": {
+          "pearson_r": 0.01161711708924007,
+          "pearson_p": 0.8630354744175222,
+          "spearman_rho": -0.07688010035445186,
+          "spearman_p": 0.2529117033282444
+        },
+        "finbert_vs_vix": {
+          "pearson_r": -0.5002039478399272,
+          "pearson_p": 1.6057100563074904e-15,
+          "spearman_rho": -0.40885316204122535,
+          "spearman_p": 2.1402762579905167e-10
+        },
+        "uncertainty_vs_abn_intraday_vol_T": {
+          "pearson_r": -0.015307783269358187,
+          "pearson_p": 0.8201729011157168,
+          "spearman_rho": -0.045887485458799795,
+          "spearman_p": 0.49539419103725857
+        }
+      }
+    },
+    "information_gap": {
+      "n_paired_cycles": 183,
+      "span": [
+        "1998-01-21",
+        "2020-12-02"
+      ],
+      "finbert_tone": {
+        "bb_mean": 0.0182808961748634,
+        "gb_mean": -0.024276907103825136,
+        "diff_gb_minus_bb_mean": -0.04255780327868853,
+        "diff_std": 0.3369379498158762,
+        "paired_t": -1.7086567187220647,
+        "paired_p": 0.08921929708668852,
+        "wilcoxon_p": 0.14685294615613811,
+        "pearson_r_bb_vs_gb": 0.23457585468617875,
+        "pearson_p_bb_vs_gb": 0.0013922331995511981
+      },
+      "lexical_divergence": {
+        "uncertainty_bb_mean": 0.006386508196721313,
+        "uncertainty_gb_mean": 0.002797245901639344,
+        "uncertainty_paired_t": -10.667968154338427,
+        "uncertainty_paired_p": 6.024964219733574e-21,
+        "dove_bb_mean": 0.00800535519125683,
+        "dove_gb_mean": 0.007605163934426231,
+        "dove_paired_t": -0.7853650693256023,
+        "dove_paired_p": 0.4332607390609575,
+        "hawk_bb_mean": 0.017400688524590164,
+        "hawk_gb_mean": 0.01582646994535519,
+        "hawk_paired_t": -1.4198365261427524,
+        "hawk_paired_p": 0.15736589915938765
+      },
+      "embedding_alignment_frozen_minilm": {
+        "same_cycle_mean_cos": 0.4529050290584564,
+        "off_cycle_mean_cos": 0.4301452040672302,
+        "delta_cos": 0.022759824991226196
+      },
+      "macro_and_market_signal": {
+        "bb_finbert_vs_vix": {
+          "r": -0.5504104536610699,
+          "p": 6.947132822775959e-16
+        },
+        "gb_finbert_vs_vix": {
+          "r": -0.22105845531930401,
+          "p": 0.002636438607133539
+        },
+        "bb_finbert_vs_irx_chg_90d": {
+          "r": 0.5838434108453379,
+          "p": 4.153609676572003e-18
+        },
+        "gb_finbert_vs_irx_chg_90d": {
+          "r": 0.2502626514732974,
+          "p": 0.0006335501395328385
+        },
+        "tone_gap_vs_fomc_5d_spy": {
+          "r": -0.021340889117223164,
+          "p": 0.7743047615577728
+        },
+        "gb_finbert_vs_fomc_5d_spy": {
+          "r": -0.08251854475570686,
+          "p": 0.26676799711102084
+        }
+      },
+      "by_policy_regime": {
+        "Cutting": {
+          "n": 37,
+          "bb_finbert": -0.3047748108108108,
+          "gb_finbert": -0.09580162162162163,
+          "tone_gap": 0.20897318918918917
+        },
+        "Hiking": {
+          "n": 43,
+          "bb_finbert": 0.12331755813953488,
+          "gb_finbert": 0.039108232558139534,
+          "tone_gap": -0.08420932558139535
+        },
+        "Holding": {
+          "n": 103,
+          "bb_finbert": 0.09047977669902912,
+          "gb_finbert": -0.02504532038834951,
+          "tone_gap": -0.11552509708737864
+        }
+      }
+    }
+  },
+  "supervised_configs_28y": {
+    "Supervised Text-Only (No-RAG)": {
+      "C": 0.25,
+      "class_weight": null,
+      "dev_macro_f1": 0.30431372549019614,
+      "dev_acc": 0.4166666666666667
+    },
+    "Supervised + GreenBook-RAG": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dev_macro_f1": 0.38000000000000006,
+      "dev_acc": 0.5
+    },
+    "Supervised + BeigeBook-RAG": {
+      "C": 0.1,
+      "class_weight": null,
+      "dev_macro_f1": 0.43046757164404226,
+      "dev_acc": 0.4583333333333333
+    },
+    "Supervised Dual-Track InfoGap-RAG": {
+      "C": 0.5,
+      "class_weight": "balanced",
+      "dev_macro_f1": 0.4829059829059829,
+      "dev_acc": 0.5416666666666666
+    }
+  },
+  "leakage_28y": {
+    "gated_leaked": 0,
+    "gated_slots": 663,
+    "ungated_leaked": 363,
+    "ungated_slots": 669,
+    "ungated_rate_pct": 54.26,
+    "audit_2024_01_17": {
+      "query_doc_id": "BB_2024_01_17",
+      "query_date": "2024-01-17",
+      "gold_label": "Up",
+      "forward_5d_return": 0.028628,
+      "max_public_release_date": "2008-10-28",
+      "max_outcome_end_date": "2008-11-05",
+      "retrieved": [
+        {
+          "doc_id": "GB_2003_10_28",
+          "source_v1": "greenbook",
+          "meeting_date": "2003-10-28",
+          "public_release_date": "2008-10-28",
+          "outcome_end_date": "2008-11-05",
+          "target_label": "Up",
+          "contemp_label": "Flat",
+          "l2_distance": 0.8447707891464233
+        },
+        {
+          "doc_id": "GB_2003_06_25",
+          "source_v1": "greenbook",
+          "meeting_date": "2003-06-25",
+          "public_release_date": "2008-06-25",
+          "outcome_end_date": "2008-07-03",
+          "target_label": "Down",
+          "contemp_label": "Up",
+          "l2_distance": 0.8490116596221924
+        },
+        {
+          "doc_id": "GB_2002_12_10",
+          "source_v1": "greenbook",
+          "meeting_date": "2002-12-10",
+          "public_release_date": "2007-12-10",
+          "outcome_end_date": "2007-12-18",
+          "target_label": "Down",
+          "contemp_label": "Flat",
+          "l2_distance": 0.8584583401679993
+        }
+      ]
+    }
+  },
+  "exploratory_28y": {
+    "contrarian_fade_test_n40": {
+      "No-RAG LLM (Qwen2.5-7B) [Expl. fade]": {
+        "n": 40,
+        "accuracy": 0.3,
+        "accuracy_ci95": [
+          0.175,
+          0.45
+        ],
+        "macro_f1": 0.27089490968801316,
+        "macro_f1_ci95": [
+          0.14285588042215824,
+          0.4020440486075161
+        ],
+        "sharpe_net": 0.3687599273774554,
+        "sharpe_net_ci95": [
+          -0.5881591754031038,
+          1.1566102944852577
+        ],
+        "balanced_accuracy": 0.27314814814814814,
+        "per_class": {
+          "Up": {
+            "precision": 0.35714285714285715,
+            "recall": 0.3333333333333333,
+            "f1": 0.3448275862068966,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.14285714285714285,
+            "recall": 0.1111111111111111,
+            "f1": 0.125,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.3157894736842105,
+            "recall": 0.375,
+            "f1": 0.34285714285714286,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              5,
+              3,
+              7
+            ],
+            [
+              2,
+              1,
+              6
+            ],
+            [
+              7,
+              3,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": 0.444855958035535,
+        "n_trades": 21,
+        "cum_net_return": 0.09692107832498587,
+        "pred_distribution": {
+          "Up": 14,
+          "Down": 7,
+          "Flat": 19
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "GreenBook-RAG (BM25) [Expl. fade]": {
+        "n": 40,
+        "accuracy": 0.35,
+        "accuracy_ci95": [
+          0.2,
+          0.5
+        ],
+        "macro_f1": 0.3433048433048433,
+        "macro_f1_ci95": [
+          0.1868413185087414,
+          0.490257713284029
+        ],
+        "sharpe_net": 0.3340124875679254,
+        "sharpe_net_ci95": [
+          -0.5345234955606193,
+          1.2748817555060403
+        ],
+        "balanced_accuracy": 0.35000000000000003,
+        "per_class": {
+          "Up": {
+            "precision": 0.3333333333333333,
+            "recall": 0.4666666666666667,
+            "f1": 0.3888888888888889,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.4,
+            "recall": 0.25,
+            "f1": 0.3076923076923077,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              7,
+              3,
+              5
+            ],
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              9,
+              3,
+              4
+            ]
+          ]
+        },
+        "sharpe_gross": 0.42503068739815786,
+        "n_trades": 30,
+        "cum_net_return": 0.1038268559583504,
+        "pred_distribution": {
+          "Up": 21,
+          "Down": 9,
+          "Flat": 10
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "GreenBook-RAG (DualTrack-FT) [Expl. fade]": {
+        "n": 40,
+        "accuracy": 0.325,
+        "accuracy_ci95": [
+          0.175,
+          0.475
+        ],
+        "macro_f1": 0.26011904761904764,
+        "macro_f1_ci95": [
+          0.15021839454405245,
+          0.36204954954954954
+        ],
+        "sharpe_net": 0.38348005240854144,
+        "sharpe_net_ci95": [
+          -0.5567601606035919,
+          1.2201190487706608
+        ],
+        "balanced_accuracy": 0.28055555555555556,
+        "per_class": {
+          "Up": {
+            "precision": 0.4117647058823529,
+            "recall": 0.4666666666666667,
+            "f1": 0.4375,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.3157894736842105,
+            "recall": 0.375,
+            "f1": 0.34285714285714286,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              7,
+              1,
+              7
+            ],
+            [
+              3,
+              0,
+              6
+            ],
+            [
+              7,
+              3,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": 0.46518816030549487,
+        "n_trades": 21,
+        "cum_net_return": 0.09429096593860087,
+        "pred_distribution": {
+          "Up": 17,
+          "Down": 4,
+          "Flat": 19
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "BeigeBook-RAG (Source Swap) [Expl. fade]": {
+        "n": 40,
+        "accuracy": 0.3,
+        "accuracy_ci95": [
+          0.175,
+          0.45
+        ],
+        "macro_f1": 0.27597817252989665,
+        "macro_f1_ci95": [
+          0.14682458022141004,
+          0.4055299539170507
+        ],
+        "sharpe_net": -0.16089269111590346,
+        "sharpe_net_ci95": [
+          -1.1484307403498908,
+          0.70353058712572
+        ],
+        "balanced_accuracy": 0.27314814814814814,
+        "per_class": {
+          "Up": {
+            "precision": 0.2777777777777778,
+            "recall": 0.3333333333333333,
+            "f1": 0.30303030303030304,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.1111111111111111,
+            "recall": 0.1111111111111111,
+            "f1": 0.1111111111111111,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.46153846153846156,
+            "recall": 0.375,
+            "f1": 0.41379310344827586,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              5,
+              5,
+              5
+            ],
+            [
+              6,
+              1,
+              2
+            ],
+            [
+              7,
+              3,
+              6
+            ]
+          ]
+        },
+        "sharpe_gross": -0.07961793432037327,
+        "n_trades": 27,
+        "cum_net_return": -0.062168872051559076,
+        "pred_distribution": {
+          "Up": 18,
+          "Down": 9,
+          "Flat": 13
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      },
+      "DualTrack InfoGap-RAG [Expl. fade]": {
+        "n": 40,
+        "accuracy": 0.325,
+        "accuracy_ci95": [
+          0.175,
+          0.475
+        ],
+        "macro_f1": 0.26641414141414144,
+        "macro_f1_ci95": [
+          0.15433697647490752,
+          0.3719422340111995
+        ],
+        "sharpe_net": -0.08666667392556196,
+        "sharpe_net_ci95": [
+          -1.0445269080525124,
+          0.8001596537965676
+        ],
+        "balanced_accuracy": 0.2791666666666667,
+        "per_class": {
+          "Up": {
+            "precision": 0.35294117647058826,
+            "recall": 0.4,
+            "f1": 0.375,
+            "support": 15
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.4117647058823529,
+            "recall": 0.4375,
+            "f1": 0.42424242424242425,
+            "support": 16
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              6,
+              3,
+              6
+            ],
+            [
+              5,
+              0,
+              4
+            ],
+            [
+              6,
+              3,
+              7
+            ]
+          ]
+        },
+        "sharpe_gross": -0.006903869600499265,
+        "n_trades": 23,
+        "cum_net_return": -0.032570939267429155,
+        "pred_distribution": {
+          "Up": 17,
+          "Down": 6,
+          "Flat": 17
+        },
+        "gold_distribution": {
+          "Up": 15,
+          "Down": 9,
+          "Flat": 16
+        }
+      }
+    },
+    "contrarian_fade_paired": {
+      "GB_FT_fade_minus_NoRAG_fade": {
+        "accuracy": {
+          "diff": 0.025000000000000022,
+          "diff_ci95": [
+            -0.07500000000000001,
+            0.125
+          ],
+          "diff_ci90": [
+            -0.07499999999999998,
+            0.125
+          ],
+          "p_value": 0.4047,
+          "n_discordant": 8
+        },
+        "macro_f1": {
+          "diff": -0.010775862068965525,
+          "diff_ci95": [
+            -0.12309637961598756,
+            0.09607007189230897
+          ],
+          "diff_ci90": [
+            -0.10296494071649703,
+            0.08205261477738288
+          ],
+          "p_value": 0.5463,
+          "n_discordant": 8
+        },
+        "sharpe_net": {
+          "diff": 0.014720125031086051,
+          "diff_ci95": [
+            -0.6190668480779841,
+            0.6577054068190684
+          ],
+          "diff_ci90": [
+            -0.5067693926482191,
+            0.549746502198979
+          ],
+          "p_value": 0.4594,
+          "n_discordant": 8
+        }
+      },
+      "DualTrack_fade_minus_NoRAG_fade": {
+        "accuracy": {
+          "diff": 0.025000000000000022,
+          "diff_ci95": [
+            -0.07500000000000001,
+            0.125
+          ],
+          "diff_ci90": [
+            -0.07499999999999996,
+            0.125
+          ],
+          "p_value": 0.4138,
+          "n_discordant": 9
+        },
+        "macro_f1": {
+          "diff": -0.004480768273871727,
+          "diff_ci95": [
+            -0.11951778438471983,
+            0.10630751870238833
+          ],
+          "diff_ci90": [
+            -0.09883297195006342,
+            0.09011910446237686
+          ],
+          "p_value": 0.5059,
+          "n_discordant": 9
+        },
+        "sharpe_net": {
+          "diff": -0.4554266013030174,
+          "diff_ci95": [
+            -1.3931879885959868,
+            0.37016820120969807
+          ],
+          "diff_ci90": [
+            -1.2279940353476884,
+            0.26966580000048723
+          ],
+          "p_value": 0.8305,
+          "n_discordant": 9
+        }
+      }
+    },
+    "threshold_sensitivity_n40": {
+      "exploratory": 1,
+      "n": 40,
+      "bands": {
+        "+/-0.5%": {
+          "threshold": 0.005,
+          "prespecified": 0,
+          "gold_distribution": {
+            "Up": 20,
+            "Down": 13,
+            "Flat": 7
+          },
+          "systems": {
+            "No-RAG LLM (Qwen2.5-7B)": {
+              "accuracy": 0.225,
+              "macro_f1": 0.2241215574548908,
+              "balanced_accuracy": 0.23882783882783884
+            },
+            "GreenBook-RAG (DualTrack-FT)": {
+              "accuracy": 0.175,
+              "macro_f1": 0.17008547008547006,
+              "balanced_accuracy": 0.18351648351648353
+            },
+            "BeigeBook-RAG (Source Swap)": {
+              "accuracy": 0.375,
+              "macro_f1": 0.3551353355580274,
+              "balanced_accuracy": 0.3747252747252747
+            },
+            "DualTrack InfoGap-RAG": {
+              "accuracy": 0.3,
+              "macro_f1": 0.2914529914529915,
+              "balanced_accuracy": 0.3157509157509158
+            },
+            "Supervised Text-Only (No-RAG)": {
+              "accuracy": 0.4,
+              "macro_f1": 0.3070669168230144,
+              "balanced_accuracy": 0.42142857142857143
+            },
+            "Always Up (buy & hold)": {
+              "accuracy": 0.5,
+              "macro_f1": 0.2222222222222222,
+              "balanced_accuracy": 0.3333333333333333
+            },
+            "Majority (expanding)": {
+              "accuracy": 0.175,
+              "macro_f1": 0.09929078014184396,
+              "balanced_accuracy": 0.3333333333333333
+            }
+          }
+        },
+        "+/-1.0%": {
+          "threshold": 0.01,
+          "prespecified": 1,
+          "gold_distribution": {
+            "Up": 15,
+            "Down": 9,
+            "Flat": 16
+          },
+          "systems": {
+            "No-RAG LLM (Qwen2.5-7B)": {
+              "accuracy": 0.275,
+              "macro_f1": 0.2631658196875588,
+              "balanced_accuracy": 0.2657407407407408
+            },
+            "GreenBook-RAG (DualTrack-FT)": {
+              "accuracy": 0.25,
+              "macro_f1": 0.22629651050703684,
+              "balanced_accuracy": 0.2583333333333333
+            },
+            "BeigeBook-RAG (Source Swap)": {
+              "accuracy": 0.425,
+              "macro_f1": 0.42496807151979565,
+              "balanced_accuracy": 0.4583333333333333
+            },
+            "DualTrack InfoGap-RAG": {
+              "accuracy": 0.375,
+              "macro_f1": 0.3648573648573649,
+              "balanced_accuracy": 0.3976851851851852
+            },
+            "Supervised Text-Only (No-RAG)": {
+              "accuracy": 0.55,
+              "macro_f1": 0.41375661375661377,
+              "balanced_accuracy": 0.47222222222222215
+            },
+            "Always Up (buy & hold)": {
+              "accuracy": 0.375,
+              "macro_f1": 0.1818181818181818,
+              "balanced_accuracy": 0.3333333333333333
+            },
+            "Majority (expanding)": {
+              "accuracy": 0.4,
+              "macro_f1": 0.19047619047619047,
+              "balanced_accuracy": 0.3333333333333333
+            }
+          }
+        },
+        "+/-2.0%": {
+          "threshold": 0.02,
+          "prespecified": 0,
+          "gold_distribution": {
+            "Up": 9,
+            "Down": 8,
+            "Flat": 23
+          },
+          "systems": {
+            "No-RAG LLM (Qwen2.5-7B)": {
+              "accuracy": 0.35,
+              "macro_f1": 0.30266955266955264,
+              "balanced_accuracy": 0.3023349436392915
+            },
+            "GreenBook-RAG (DualTrack-FT)": {
+              "accuracy": 0.35,
+              "macro_f1": 0.29001221001221,
+              "balanced_accuracy": 0.30696457326892107
+            },
+            "BeigeBook-RAG (Source Swap)": {
+              "accuracy": 0.325,
+              "macro_f1": 0.2948717948717949,
+              "balanced_accuracy": 0.34681964573268925
+            },
+            "DualTrack InfoGap-RAG": {
+              "accuracy": 0.35,
+              "macro_f1": 0.3011111111111111,
+              "balanced_accuracy": 0.33413848631239934
+            },
+            "Supervised Text-Only (No-RAG)": {
+              "accuracy": 0.575,
+              "macro_f1": 0.40952380952380957,
+              "balanced_accuracy": 0.4911433172302737
+            },
+            "Always Up (buy & hold)": {
+              "accuracy": 0.225,
+              "macro_f1": 0.12244897959183675,
+              "balanced_accuracy": 0.3333333333333333
+            },
+            "Majority (expanding)": {
+              "accuracy": 0.575,
+              "macro_f1": 0.24338624338624337,
+              "balanced_accuracy": 0.3333333333333333
+            }
+          }
+        }
+      }
+    }
+  },
+  "legacy_4y_baseline": {
+    "present": 1,
+    "window": "original_4y_2022_2025",
+    "model": "llama3:latest (digest not recorded at inference time)",
+    "n_total": 32,
+    "n_test": 16,
+    "gold_test": {
+      "Flat": 8,
+      "Up": 6,
+      "Down": 2
+    },
+    "test_systems": {
+      "FinRAG (Llama 3, 4y)": {
+        "n": 16,
+        "accuracy": 0.25,
+        "accuracy_ci95": [
+          0.0625,
+          0.5
+        ],
+        "macro_f1": 0.21010101010101012,
+        "macro_f1_ci95": [
+          0.041666666666666664,
+          0.3703703703703704
+        ],
+        "sharpe_net": -0.9398210852789398,
+        "sharpe_net_ci95": [
+          -2.589616188266196,
+          0.4083684290411079
+        ],
+        "balanced_accuracy": 0.19444444444444442,
+        "per_class": {
+          "Up": {
+            "precision": 0.2222222222222222,
+            "recall": 0.3333333333333333,
+            "f1": 0.26666666666666666,
+            "support": 6
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "Flat": {
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              5,
+              1,
+              2
+            ]
+          ]
+        },
+        "sharpe_gross": -0.8242639527197847,
+        "n_trades": 13,
+        "cum_net_return": -0.1010940944296912,
+        "pred_distribution": {
+          "Up": 9,
+          "Down": 4,
+          "Flat": 3
+        },
+        "gold_distribution": {
+          "Up": 6,
+          "Down": 2,
+          "Flat": 8
+        }
+      },
+      "No-RAG LLM (Llama 3, 4y)": {
+        "n": 16,
+        "accuracy": 0.3125,
+        "accuracy_ci95": [
+          0.125,
+          0.5625
+        ],
+        "macro_f1": 0.2333333333333333,
+        "macro_f1_ci95": [
+          0.08333333333333333,
+          0.38974358974358975
+        ],
+        "sharpe_net": -0.7904633542647836,
+        "sharpe_net_ci95": [
+          -2.0361865006713433,
+          0.5968421505935783
+        ],
+        "balanced_accuracy": 0.2222222222222222,
+        "per_class": {
+          "Up": {
+            "precision": 0.25,
+            "recall": 0.16666666666666666,
+            "f1": 0.2,
+            "support": 6
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "Flat": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              4
+            ]
+          ]
+        },
+        "sharpe_gross": -0.7011877455560828,
+        "n_trades": 8,
+        "cum_net_return": -0.06544847388777919,
+        "pred_distribution": {
+          "Up": 4,
+          "Down": 4,
+          "Flat": 8
+        },
+        "gold_distribution": {
+          "Up": 6,
+          "Down": 2,
+          "Flat": 8
+        }
+      },
+      "Always Up (2024-2025, n=16)": {
+        "n": 16,
+        "accuracy": 0.375,
+        "accuracy_ci95": [
+          0.125,
+          0.625
+        ],
+        "macro_f1": 0.1818181818181818,
+        "macro_f1_ci95": [
+          0.07407407407407407,
+          0.25641025641025644
+        ],
+        "sharpe_net": 0.7827489099290704,
+        "sharpe_net_ci95": [
+          -0.6050265033016003,
+          2.693677132018288
+        ],
+        "balanced_accuracy": 0.3333333333333333,
+        "per_class": {
+          "Up": {
+            "precision": 0.375,
+            "recall": 1.0,
+            "f1": 0.5454545454545454,
+            "support": 6
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "Flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              0
+            ]
+          ]
+        },
+        "sharpe_gross": 0.9269380756808163,
+        "n_trades": 16,
+        "cum_net_return": 0.08736570145966827,
+        "pred_distribution": {
+          "Up": 16,
+          "Down": 0,
+          "Flat": 0
+        },
+        "gold_distribution": {
+          "Up": 6,
+          "Down": 2,
+          "Flat": 8
+        }
+      }
+    },
+    "paired_finrag_minus_norag": {
+      "accuracy": {
+        "diff": -0.0625,
+        "diff_ci95": [
+          -0.25,
+          0.125
+        ],
+        "diff_ci90": [
+          -0.25,
+          0.125
+        ],
+        "p_value": 0.8157,
+        "n_discordant": 5
+      },
+      "macro_f1": {
+        "diff": -0.023232323232323188,
+        "diff_ci95": [
+          -0.18055555555555555,
+          0.13095342522974102
+        ],
+        "diff_ci90": [
+          -0.15555555555555556,
+          0.10884004067827599
+        ],
+        "p_value": 0.6331,
+        "n_discordant": 5
+      },
+      "sharpe_net": {
+        "diff": -0.14935773101415617,
+        "diff_ci95": [
+          -1.3207079745328694,
+          0.9893452326846692
+        ],
+        "diff_ci90": [
+          -1.1308061207264357,
+          0.7760870322592414
+        ],
+        "p_value": 0.6319631963196319,
+        "n_discordant": 5
+      }
+    },
+    "exploratory": {
+      "finrag_fade_test_n16": {
+        "n": 16,
+        "accuracy": 0.4375,
+        "accuracy_ci95": [
+          0.1875,
+          0.6875
+        ],
+        "macro_f1": 0.4424242424242424,
+        "macro_f1_ci95": [
+          0.19047619047619047,
+          0.6655303030303027
+        ],
+        "sharpe_net": 0.7076598273167981,
+        "sharpe_net_ci95": [
+          -0.6717479390477801,
+          2.3421587802047923
+        ],
+        "balanced_accuracy": 0.5833333333333334,
+        "per_class": {
+          "Up": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "support": 6
+          },
+          "Down": {
+            "precision": 0.2222222222222222,
+            "recall": 1.0,
+            "f1": 0.36363636363636365,
+            "support": 2
+          },
+          "Flat": {
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              5,
+              2
+            ]
+          ]
+        },
+        "sharpe_gross": 0.8242639527197847,
+        "n_trades": 13,
+        "cum_net_return": 0.07724212222511428,
+        "pred_distribution": {
+          "Up": 4,
+          "Down": 9,
+          "Flat": 3
+        },
+        "gold_distribution": {
+          "Up": 6,
+          "Down": 2,
+          "Flat": 8
+        }
+      },
+      "norag_fade_test_n16": {
+        "n": 16,
+        "accuracy": 0.4375,
+        "accuracy_ci95": [
+          0.1875,
+          0.6875
+        ],
+        "macro_f1": 0.3666666666666667,
+        "macro_f1_ci95": [
+          0.16666666666666666,
+          0.5238095238095238
+        ],
+        "sharpe_net": 0.60945477519596,
+        "sharpe_net_ci95": [
+          -0.813274746424481,
+          1.8772554964404944
+        ],
+        "balanced_accuracy": 0.3333333333333333,
+        "per_class": {
+          "Up": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "support": 6
+          },
+          "Down": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "Flat": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ]
+        },
+        "sharpe_gross": 0.7011877455560828,
+        "n_trades": 8,
+        "cum_net_return": 0.04945036558240745,
+        "pred_distribution": {
+          "Up": 4,
+          "Down": 4,
+          "Flat": 8
+        },
+        "gold_distribution": {
+          "Up": 6,
+          "Down": 2,
+          "Flat": 8
+        }
+      },
+      "finrag_fade_full_n32_reused_not_submitted": {
+        "n": 32,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.3125,
+          0.6875
+        ],
+        "macro_f1": 0.4619047619047619,
+        "macro_f1_ci95": [
+          0.278242466068553,
+          0.6309689153439151
+        ],
+        "sharpe_net": 1.2099069939381761,
+        "sharpe_net_ci95": [
+          0.24600391066955646,
+          2.3150640875364115
+        ],
+        "balanced_accuracy": 0.5328282828282829,
+        "per_class": {
+          "Up": {
+            "precision": 0.625,
+            "recall": 0.4166666666666667,
+            "f1": 0.5,
+            "support": 12
+          },
+          "Down": {
+            "precision": 0.42857142857142855,
+            "recall": 1.0,
+            "f1": 0.6,
+            "support": 9
+          },
+          "Flat": {
+            "precision": 0.6666666666666666,
+            "recall": 0.18181818181818182,
+            "f1": 0.2857142857142857,
+            "support": 11
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Up",
+            "Down",
+            "Flat"
+          ],
+          "matrix": [
+            [
+              5,
+              6,
+              1
+            ],
+            [
+              0,
+              9,
+              0
+            ],
+            [
+              3,
+              6,
+              2
+            ]
+          ]
+        },
+        "sharpe_gross": 1.3084226404779449,
+        "n_trades": 29,
+        "cum_net_return": 0.400236321049261,
+        "pred_distribution": {
+          "Up": 8,
+          "Down": 21,
+          "Flat": 3
+        },
+        "gold_distribution": {
+          "Up": 12,
+          "Down": 9,
+          "Flat": 11
+        }
+      }
+    },
+    "rationales_n32": {
+      "FinRAG": {
+        "n": 32,
+        "has_retrieved_context": 1,
+        "empty_rate": 0.0,
+        "cites_retrieved_doc_rate": 0.90625,
+        "hallucinated_doc_id_rate": 0.0,
+        "fabricated_doc_id_tag_rate": 0.0,
+        "mentions_greenbook_without_context_rate": 0.0,
+        "unsupported_date_rate": 0.0,
+        "future_date_rate": 0.0,
+        "semantic_heuristic": {
+          "is_heuristic": 1,
+          "ungrounded_pct_rate": 0.0625,
+          "mean_max_cosine_to_retrieved_gb": null,
+          "min_max_cosine_to_retrieved_gb": null,
+          "max_max_cosine_to_retrieved_gb": null,
+          "mean_cosine_to_beigebook": null
+        },
+        "human_scores": {
+          "n_rated": 32,
+          "mean": 1.84375,
+          "counts": {
+            "1": 5,
+            "2": 27
+          },
+          "rater_note": "Single rater (Cyril Cheng); no inter-rater reliability; 7/7 No-RAG score-2 items contain invented Greenbook dates."
+        }
+      },
+      "No-RAG LLM": {
+        "n": 32,
+        "has_retrieved_context": 0,
+        "empty_rate": 0.0,
+        "cites_retrieved_doc_rate": 0.0,
+        "hallucinated_doc_id_rate": 0.0,
+        "fabricated_doc_id_tag_rate": 0.34375,
+        "mentions_greenbook_without_context_rate": 0.90625,
+        "unsupported_date_rate": 0.4375,
+        "future_date_rate": 0.0,
+        "semantic_heuristic": {
+          "is_heuristic": 1,
+          "ungrounded_pct_rate": 0.125,
+          "mean_max_cosine_to_retrieved_gb": null,
+          "min_max_cosine_to_retrieved_gb": null,
+          "max_max_cosine_to_retrieved_gb": null,
+          "mean_cosine_to_beigebook": null
+        },
+        "human_scores": {
+          "n_rated": 32,
+          "mean": 1.1875,
+          "counts": {
+            "0": 1,
+            "1": 24,
+            "2": 7
+          },
+          "rater_note": "Single rater (Cyril Cheng); no inter-rater reliability; 7/7 No-RAG score-2 items contain invented Greenbook dates."
+        }
+      }
+    }
+  },
+  "window_comparison": {
+    "original_4y_2022_2025": {
+      "span": "2022-2025 (GB 2012-2020)",
+      "total_docs": 104,
+      "n_gb": 72,
+      "n_bb": 32,
+      "n_train": 0,
+      "n_dev": 16,
+      "n_test": 16,
+      "leakage_gated": "0/96",
+      "leakage_ungated": "15/96 (15.6%)",
+      "primary_llm": "Llama 3 (8B, tag llama3:latest)",
+      "norag_acc": 0.3125,
+      "norag_f1": 0.2333333333333333,
+      "norag_sharpe": -0.7904633542647836,
+      "finrag_acc": 0.25,
+      "finrag_f1": 0.21010101010101012,
+      "finrag_sharpe": -0.9398210852789398
+    },
+    "intermediate_20y_2006_2025": {
+      "span": "2006-2025 (GB 2000-2020)",
+      "total_docs": 328,
+      "n_gb": 168,
+      "n_bb": 160,
+      "n_train": 96,
+      "n_dev": 24,
+      "n_test": 40,
+      "leakage_gated": "0/480",
+      "leakage_ungated": "213/480 (44.4%)",
+      "b1a_dualtrack_mrr": 0.27127854970596904,
+      "b1b_gb_dualtrack_p3": 0.4083333333333333,
+      "b1b_bb_bm25_p3": 0.525,
+      "sup_textonly_acc": 0.4,
+      "sup_textonly_f1": 0.30952380952380953,
+      "sup_gbrag_acc": 0.5,
+      "sup_gbrag_f1": 0.3815825751309623,
+      "infogap_n_cycles": 120,
+      "infogap_tone_p": 0.0012218434609539623
+    },
+    "frozen_28y_v1_1998_2025": {
+      "span": "1998-2025 (GB 1993-2020)",
+      "total_docs": 447,
+      "n_gb": 224,
+      "n_bb": 223,
+      "n_train": 159,
+      "n_dev": 24,
+      "n_test": 40,
+      "leakage_gated": "0/663",
+      "leakage_ungated": "363/669 (54.3%)",
+      "b1a_dualtrack_mrr": 0.2555097937971269,
+      "b1a_hybrid_mrr": 0.2835690260002898,
+      "b1b_gb_dualtrack_p3": 0.5416666666666666,
+      "b1b_bb_bm25_p3": 0.5166666666666666,
+      "sup_textonly_acc": 0.55,
+      "sup_textonly_f1": 0.41375661375661377,
+      "sup_gbrag_acc": 0.325,
+      "sup_gbrag_f1": 0.3238366571699905,
+      "infogap_n_cycles": 183,
+      "infogap_tone_p": 0.08921929708668852,
+      "qwen_norag_acc": 0.275,
+      "qwen_norag_f1": 0.2631658196875588,
+      "qwen_norag_sharpe": -0.5200456061233407,
+      "qwen_gb_ft_acc": 0.25,
+      "qwen_gb_ft_f1": 0.22629651050703684,
+      "qwen_gb_ft_sharpe": -0.5458027572386711,
+      "qwen_dual_acc": 0.375,
+      "qwen_dual_f1": 0.3648573648573649,
+      "qwen_dual_sharpe": -0.07287142136516707
+    }
+  }
+}

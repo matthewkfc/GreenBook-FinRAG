@@ -1,6 +1,6 @@
 """
 src/baselines.py
-Non-RAG baselines for GreenBook-FinRAG (owner: Charles).
+Non-RAG baselines for GreenBook-FinRAG (Huahui Wu).
 
 Every baseline predicts one ternary label ('Up', 'Down', 'Flat') per Beige Book and
 returns a pd.Series indexed by Beige Book doc_id, in the same row order as
@@ -26,19 +26,20 @@ import pandas as pd
 from src.data_ingestion import DOWN_THRESHOLD, UP_THRESHOLD
 
 LABELS = ("Up", "Down", "Flat")
-# The stated Up/Down call is the wrong way round on this sample (cautious text, then the
-# opposite 5-day move). Flat has no position, so it stays flat. This is an execution
-# overlay, not a rewrite of the model's rationale.
+# Exploratory-only contrarian execution overlay: flips stated Up/Down labels while leaving
+# Flat unchanged. Retained solely for post-hoc / development-frozen exploratory diagnostics;
+# the pre-specified submitted system is always the model's stated label.
 FADE = {"Up": "Down", "Down": "Up", "Flat": "Flat"}
 
 
 def fade_label(label: str) -> str:
-    """Position actually traded: the reverse of a stated Up/Down call."""
+    """Exploratory contrarian overlay: reverse a stated Up/Down call (Flat unchanged)."""
     try:
         return FADE[str(label)]
     except KeyError as exc:
         raise ValueError(f"Cannot fade label {label!r}; expected one of {LABELS}") from exc
 FINBERT_MODEL_NAME = "ProsusAI/finbert"
+FINBERT_MODEL_REVISION = "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
 FINBERT_TO_LABEL = {"positive": "Up", "negative": "Down", "neutral": "Flat"}
 
 RETRIEVED_DOC_COLUMNS = [
@@ -61,11 +62,15 @@ def _as_series(bb: pd.DataFrame, predictions: List[str], name: str) -> pd.Series
     return pd.Series(predictions, index=pd.Index(bb["doc_id"], name="doc_id"), name=name)
 
 
-def label_from_return(ret: float) -> str:
-    """Maps a return to the project's ternary label: Up > +1%, Down < -1%, else Flat."""
-    if ret > UP_THRESHOLD:
+def label_from_return(
+    ret: float,
+    up_threshold: float = UP_THRESHOLD,
+    down_threshold: float = DOWN_THRESHOLD,
+) -> str:
+    """Maps a return to the project's ternary label: Up > up_threshold, Down < down_threshold, else Flat."""
+    if ret > up_threshold:
         return "Up"
-    if ret < DOWN_THRESHOLD:
+    if ret < down_threshold:
         return "Down"
     return "Flat"
 
@@ -95,10 +100,19 @@ def run_majority(df: pd.DataFrame, default: str = "Up") -> pd.Series:
     return _as_series(bb, predictions, "majority")
 
 
-def run_historical(df: pd.DataFrame, mode: str = "momentum") -> pd.Series:
+def run_historical(
+    df: pd.DataFrame,
+    mode: str = "momentum",
+    price_basis: str = "close_to_close",
+) -> pd.Series:
     """
-    Historical Return baseline built on hist_return, the SPY close-to-close return over
-    the 5 trading days ending on public_release_date (known before the T+1 Open entry).
+    Historical Return baseline over the 5 trading sessions ending on or before public_release_date.
+
+    price_basis="open_to_open" uses `hist_return_open_to_open` (Open_T / Open_{T-5} - 1), matching
+    the target's open-to-open 5-trading-day return convention (Open_{T+6} / Open_{T+1} - 1) while
+    remaining strictly known prior to both the 2:00 PM ET release and T+1 Open entry.
+    price_basis="close_to_close" uses `hist_return` (Close_T / Close_{T-5} - 1), which ends at the
+    release-day close (strictly before T+1 Open, but a close-to-close rather than open-to-open window).
 
     mode="momentum": the next 5 days repeat the last 5 days' direction.
     mode="reversal": the next 5 days reverse it (mean reversion).
@@ -106,11 +120,22 @@ def run_historical(df: pd.DataFrame, mode: str = "momentum") -> pd.Series:
     """
     if mode not in ("momentum", "reversal"):
         raise ValueError(f"mode must be 'momentum' or 'reversal', got {mode!r}")
+    if price_basis not in ("close_to_close", "open_to_open"):
+        raise ValueError(
+            f"price_basis must be 'close_to_close' or 'open_to_open', got {price_basis!r}"
+        )
     bb = _beige_books(df)
-    signal = bb["hist_return"].astype(float)
+    col = "hist_return_open_to_open" if price_basis == "open_to_open" else "hist_return"
+    if col not in bb.columns:
+        raise KeyError(
+            f"Column {col!r} missing from dataset; regenerate dataset with src.data_ingestion "
+            "or use price_basis='close_to_close'."
+        )
+    signal = bb[col].astype(float)
     if mode == "reversal":
         signal = -signal
-    return _as_series(bb, [label_from_return(r) for r in signal], f"historical_{mode}")
+    suffix = "o2o" if price_basis == "open_to_open" else "c2c"
+    return _as_series(bb, [label_from_return(r) for r in signal], f"historical_{mode}_{suffix}")
 
 
 def run_constant(df: pd.DataFrame, label: str = "Up") -> pd.Series:
@@ -151,8 +176,10 @@ def run_finbert(
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+    from src.runtime import resolve_device
+
     bb = _beige_books(df)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = resolve_device()
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForSequenceClassification.from_pretrained(model_name).to(device).eval()
 

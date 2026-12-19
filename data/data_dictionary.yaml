@@ -1,0 +1,429 @@
+schema_version: "1.0.0"
+cleaning_version: "v1.0.1"
+cleaning_changelog:
+  - "v1.0.0: Initial staged 28y (1998-2025) cleaning pipeline with NFKC normalization, hyphenation rejoining, sentence-boundary truncation, and loud validation."
+  - "v1.0.1 (label-free audit fix): Fixed 1998-2002 dual-date Beige Book filename parsing (release date vs FOMC meeting date), fixed unclosed legacy <p> tag nesting in 1998-2002 HTML, and tightened Tealbook A right-margin crop (w*0.91 + upright char filter) to strip vertical sidebar tab artifacts (80/85 PDFs cleaned to 0 artifacts)."
+dataset_path: "data/processed/v1/processed_dataset.csv"
+coverage_era: "electronic_spy_28y_1998_2025"
+freeze_policy: "Frozen strictly label-free before scoring held-out 2021-2025 test labels."
+missing_label_policy: "Fail loudly; zero silent drops permitted."
+outlier_policy: "No winsorization or clipping of realized SPY returns; extreme |forward_return| > 5% flagged in is_return_outlier_5pct and audited in DATA_QUALITY_REPORT.md."
+
+fields:
+  - name: doc_id
+    type: string
+    units: identifier
+    source: derived
+    description: Canonical unique document identifier formatted as GB_YYYY_MM_DD (Greenbook/Tealbook A by FOMC meeting date) or BB_YYYY_MM_DD (Beige Book by public release date).
+    allowed_values: "^(GB|BB)_[0-9]{4}_[0-9]{2}_[0-9]{2}$"
+    nullable: false
+    validation_rule: "Unique across table; matches source prefix and canonical date."
+    transformation_history: "Parsed from official Federal Reserve archive PDF/HTML filenames."
+    coverage_era_applicability: "All eras (1993-2020 GB/TB; 1998-2025 BB)."
+
+  - name: source
+    type: string
+    units: category
+    source: federalreserve.gov
+    description: Official Federal Reserve publication series distinguishing pre-2010 Greenbook Part 1, post-2010 Tealbook A, and public Beige Books.
+    allowed_values: ["greenbook", "tealbook_a", "beige_book"]
+    nullable: false
+    validation_rule: "Must be one of {'greenbook', 'tealbook_a', 'beige_book'}."
+    transformation_history: "Derived from official Fed archive series ('gbpt1' -> greenbook, 'tealbooka' -> tealbook_a, Beige Book archive -> beige_book)."
+    coverage_era_applicability: "greenbook: 1993-2010 (Apr); tealbook_a: 2010 (Jun)-2020; beige_book: 1998-2025."
+
+  - name: meeting_date
+    type: date
+    units: ISO-8601 (YYYY-MM-DD)
+    source: federalreserve.gov
+    description: Scheduled FOMC meeting date for Greenbooks/Tealbook A; publication release date for Beige Books.
+    allowed_values: "1993-01-01..2025-12-31"
+    nullable: false
+    validation_rule: "Strict ISO-8601 date; >= 1993-01-29 (SPY inception)."
+    transformation_history: "Extracted from FOMC/Beige Book archive identifiers and validated via pandas.to_datetime."
+    coverage_era_applicability: "All eras."
+
+  - name: public_release_date
+    type: date
+    units: ISO-8601 (YYYY-MM-DD)
+    source: federalreserve.gov / 5-year FOMC embargo rule
+    description: Earliest calendar date document text is publicly available. Equals meeting_date + 5 calendar years for greenbook/tealbook_a; equals release date for beige_book.
+    allowed_values: "1998-01-01..2025-12-31"
+    nullable: false
+    validation_rule: "For greenbook/tealbook_a: public_release_date >= meeting_date + 5 calendar years. Primary temporal gate: public_release_date < query_date."
+    transformation_history: "DateOffset(years=5) applied to meeting_date for confidential staff documents."
+    coverage_era_applicability: "All eras (1998-2025 public span)."
+
+  - name: outcome_start
+    type: date
+    units: ISO-8601 (YYYY-MM-DD)
+    source: yfinance (SPY)
+    description: First SPY trading day strictly after public_release_date (T+1 Open entry date).
+    allowed_values: "Valid NYSE trading date > public_release_date"
+    nullable: false
+    validation_rule: "outcome_start > public_release_date."
+    transformation_history: "First SPY trading index strictly greater than public_release_date."
+    coverage_era_applicability: "All eras."
+
+  - name: outcome_end
+    type: date
+    units: ISO-8601 (YYYY-MM-DD)
+    source: yfinance (SPY)
+    description: SPY exit trading date five trading days after outcome_start (T+6 Open exit date).
+    allowed_values: "Valid NYSE trading date > outcome_start"
+    nullable: false
+    validation_rule: "outcome_end > outcome_start > public_release_date. Secondary temporal gate: outcome_end < query_date."
+    transformation_history: "Fifth trading session after outcome_start on SPY daily calendar."
+    coverage_era_applicability: "All eras."
+
+  - name: text
+    type: string
+    units: UTF-8 normalized narrative text
+    source: federalreserve.gov (PDF/HTML)
+    description: Cleaned Domestic Developments / Outlook excerpt (greenbook/tealbook_a) or National Summary narrative (beige_book), NFKC normalized, stripped of headers/footers/boilerplate, truncated on sentence boundary to <= 4,000 chars.
+    allowed_values: "len >= 180 chars; alpha_ratio >= 0.55; zero CID/mojibake/gov-banner artifacts"
+    nullable: false
+    validation_rule: "Non-empty, >= 180 chars, no '(cid:', no .gov banner, NFKC normalized."
+    transformation_history: "Raw extract -> NFKC -> hyphen rejoin -> header/footer/page-num strip -> boilerplate strip -> whitespace collapse -> sentence-boundary truncate (<= 4000 chars)."
+    coverage_era_applicability: "All eras."
+
+  - name: label
+    type: string
+    units: ternary class
+    source: derived from forward_return
+    description: Pre-specified 5-trading-day forward SPY direction label from public_release_date (T+1 Open to T+6 Open).
+    allowed_values: ["Up", "Down", "Flat"]
+    nullable: false
+    validation_rule: "Up iff forward_return > +0.01; Down iff forward_return < -0.01; else Flat."
+    transformation_history: "Deterministic threshold mapping (+/-1.0%) on forward_return."
+    coverage_era_applicability: "All eras."
+
+  - name: forward_return
+    type: float64
+    units: decimal return (e.g., 0.01 = +1.0%)
+    source: yfinance (SPY, auto_adjust=True)
+    description: Realized 5-trading-day open-to-open SPY return: Open_{T+6} / Open_{T+1} - 1 following public_release_date.
+    allowed_values: "Finite float in (-0.50, +0.50)"
+    nullable: false
+    validation_rule: "Finite float; matches label under +/-0.01 thresholds; unclipped."
+    transformation_history: "Computed from auto-adjusted SPY Open prices on outcome_start and outcome_end, rounded to 6 decimals."
+    coverage_era_applicability: "All eras."
+
+  - name: hist_return_close_to_close
+    type: float64
+    units: decimal return
+    source: yfinance (SPY, auto_adjust=True)
+    description: Past 5-trading-day close-to-close SPY return ending on or before public_release_date (Close_T / Close_{T-5} - 1). Preserved for comparability with earlier baseline.
+    allowed_values: "Finite float in (-0.50, +0.50)"
+    nullable: false
+    validation_rule: "Finite float computed strictly on trading dates <= public_release_date."
+    transformation_history: "Computed from auto-adjusted SPY Close prices strictly <= public_release_date."
+    coverage_era_applicability: "All eras."
+
+  - name: hist_return_open_to_open
+    type: float64
+    units: decimal return
+    source: yfinance (SPY, auto_adjust=True)
+    description: Past 5-trading-day open-to-open SPY return ending on or before public_release_date (Open_T / Open_{T-5} - 1). Matches target open-to-open convention strictly before 2:00 PM ET release and T+1 Open.
+    allowed_values: "Finite float in (-0.50, +0.50)"
+    nullable: false
+    validation_rule: "Finite float computed strictly on trading dates <= public_release_date."
+    transformation_history: "Computed from auto-adjusted SPY Open prices strictly <= public_release_date."
+    coverage_era_applicability: "All eras."
+
+  - name: release_timestamp_granularity
+    type: string
+    units: metadata enum
+    source: Federal Reserve release schedule documentation
+    description: Precision of publication timestamp. Beige Books publish at 14:00 ET on scheduled Wednesdays; Greenbook/Tealbook A embargo releases are tracked at calendar-date granularity.
+    allowed_values: ["date_with_1400_ET_schedule", "calendar_date_only"]
+    nullable: false
+    validation_rule: "Must be one of allowed enum values; entry at T+1 Open prevents intraday look-ahead."
+    transformation_history: "Assigned deterministically by source type."
+    coverage_era_applicability: "All eras."
+
+  - name: split
+    type: string
+    units: partition enum
+    source: chronological protocol
+    description: Chronological evaluation split. Beige Books partition into train (1998-2017), dev (2018-2020), and held-out test (2021-2025) with non-overlapping gaps (>30 days). Greenbooks/Tealbook A belong to corpus_pool (dynamically time-gated per query).
+    allowed_values: ["train", "dev", "test", "corpus_pool"]
+    nullable: false
+    validation_rule: "Non-overlapping chronological dates across train < dev < test with gap > 5 trading days."
+    transformation_history: "Assigned strictly from public_release_date prior to modeling."
+    coverage_era_applicability: "All eras."
+
+  - name: text_sha256
+    type: string
+    units: hex SHA-256 (64 chars)
+    source: derived
+    description: Full SHA-256 cryptographic digest of UTF-8 cleaned `text` column used for deduplication and tamper verification.
+    allowed_values: "^[0-9a-f]{64}$"
+    nullable: false
+    validation_rule: "64-char lowercase hex; unique within (source, meeting_date, text_sha256)."
+    transformation_history: "hashlib.sha256(text.encode('utf-8')).hexdigest()."
+    coverage_era_applicability: "All eras."
+
+  - name: pdf_sha256
+    type: string
+    units: hex SHA-256 (64 chars) or empty
+    source: raw PDF artifact
+    description: SHA-256 digest of raw downloaded PDF bytes when extracted from or accompanied by PDF; empty string when HTML-only (1998-2009 Beige Books).
+    allowed_values: "^([0-9a-f]{64})?$"
+    nullable: true
+    validation_rule: "Non-empty 64-char hex for all greenbook/tealbook_a rows."
+    transformation_history: "Computed directly on raw bytes saved under data/raw/."
+    coverage_era_applicability: "All greenbook/tealbook_a (1993-2020); beige_book when PDF used."
+
+  - name: html_sha256
+    type: string
+    units: hex SHA-256 (64 chars) or empty
+    source: raw HTML artifact
+    description: SHA-256 digest of raw downloaded HTML bytes for Beige Book releases extracted from HTML; empty string for PDF-only documents.
+    allowed_values: "^([0-9a-f]{64})?$"
+    nullable: true
+    validation_rule: "Non-empty 64-char hex for HTML-extracted beige_book rows; at least one of pdf_sha256 or html_sha256 must be non-empty for every row."
+    transformation_history: "Computed directly on raw HTML bytes saved under data/raw/."
+    coverage_era_applicability: "All beige_book HTML releases (1998-2025)."
+
+  - name: extraction_method
+    type: string
+    units: provenance enum
+    source: src/data_cleaning.py
+    description: Exact parser path that produced `text`.
+    allowed_values: ["pdfplumber_margin_crop", "pdfplumber_fallback_pages", "bs4_article_body", "bs4_leftText", "bs4_filtered_paragraphs", "pdfplumber_bb_pdf"]
+    nullable: false
+    validation_rule: "Must be one of recorded parser paths."
+    transformation_history: "Logged at extraction time for provenance audit."
+    coverage_era_applicability: "All eras."
+
+  - name: cleaning_version
+    type: string
+    units: semantic version
+    source: src/data_cleaning.py
+    description: Frozen version identifier of the cleaning and normalization ruleset.
+    allowed_values: ["v1.0.0"]
+    nullable: false
+    validation_rule: "Equals 'v1.0.0' for data/processed/v1/."
+    transformation_history: "Stamped by src/data_cleaning.py."
+    coverage_era_applicability: "All eras."
+
+  - name: source_url
+    type: string
+    units: HTTPS URL
+    source: federalreserve.gov
+    description: Official Federal Reserve URL from which the raw document was fetched.
+    allowed_values: "^https://www\\.federalreserve\\.gov/.+"
+    nullable: false
+    validation_rule: "Must start with https://www.federalreserve.gov/."
+    transformation_history: "Recorded verbatim during live archive discovery."
+    coverage_era_applicability: "All eras."
+
+  - name: fetch_timestamp
+    type: datetime
+    units: UTC ISO-8601
+    source: src/data_cleaning.py
+    description: UTC timestamp when the raw artifact was fetched from federalreserve.gov.
+    allowed_values: "ISO-8601 UTC string ending in Z or +00:00"
+    nullable: false
+    validation_rule: "Valid ISO-8601 timestamp."
+    transformation_history: "Recorded in data/raw/raw_ingest_manifest.json at fetch time."
+    coverage_era_applicability: "All eras."
+
+  - name: coverage_era
+    type: string
+    units: era identifier
+    source: data/COVERAGE_AVAILABILITY.md
+    description: Historical era tag documenting document regime and archive generation.
+    allowed_values: ["era1_gb_early_1993_1997", "era2_gb_html_bb_1998_2005", "era3_gfc_transition_2006_2010", "era4_tealbook_modern_2011_2020", "era5_heldout_postcovid_2021_2025"]
+    nullable: false
+    validation_rule: "Non-empty era identifier matching meeting_date year."
+    transformation_history: "Assigned deterministically by calendar year of meeting_date."
+    coverage_era_applicability: "All eras."
+
+  - name: contemp_outcome_start
+    type: date
+    units: ISO-8601 (YYYY-MM-DD)
+    source: yfinance (SPY)
+    description: First SPY trading day strictly after meeting_date (for greenbook/tealbook_a: actual FOMC meeting-week T+1 Open; for beige_book: equals outcome_start).
+    allowed_values: "Valid NYSE trading date > meeting_date"
+    nullable: false
+    validation_rule: "contemp_outcome_start > meeting_date; for greenbook/tealbook_a strictly < public_release_date."
+    transformation_history: "Computed on SPY trading calendar strictly after meeting_date."
+    coverage_era_applicability: "All eras (1993+ SPY)."
+
+  - name: contemp_outcome_end
+    type: date
+    units: ISO-8601 (YYYY-MM-DD)
+    source: yfinance (SPY)
+    description: SPY exit trading date five trading days after contemp_outcome_start (closed ~5 years before public_release_date for Greenbooks/Tealbook A).
+    allowed_values: "Valid NYSE trading date > contemp_outcome_start"
+    nullable: false
+    validation_rule: "contemp_outcome_end > contemp_outcome_start."
+    transformation_history: "Fifth trading session after contemp_outcome_start."
+    coverage_era_applicability: "All eras (1993+ SPY)."
+
+  - name: contemp_5d_return
+    type: float64
+    units: decimal return
+    source: yfinance (SPY, auto_adjust=True)
+    description: Contemporaneous 5-day open-to-open SPY return following the FOMC meeting date (reflects true market reaction during the macroeconomic regime described in a Greenbook).
+    allowed_values: "Finite float in (-0.50, +0.50)"
+    nullable: false
+    validation_rule: "Finite float; matches contemp_label under +/-0.01 thresholds."
+    transformation_history: "Open_{m+6} / Open_{m+1} - 1 from auto-adjusted SPY."
+    coverage_era_applicability: "All eras (1993+ SPY)."
+
+  - name: contemp_label
+    type: string
+    units: ternary class
+    source: derived from contemp_5d_return
+    description: Ternary direction label of contemp_5d_return under the exact +/-1.0% threshold rule.
+    allowed_values: ["Up", "Down", "Flat"]
+    nullable: false
+    validation_rule: "Matches contemp_5d_return (+/-1.0%)."
+    transformation_history: "Deterministic threshold mapping."
+    coverage_era_applicability: "All eras."
+
+  - name: paired_doc_id
+    type: string
+    units: identifier or empty
+    source: FOMC cycle calendar alignment
+    description: Matched contemporaneous Beige Book <-> Greenbook/Tealbook A doc_id from the same FOMC cycle (meeting_date 3 to 32 days after Beige Book release). Empty for 1993-1997 Greenbooks and 2021-2025 embargoed Beige Books.
+    allowed_values: "^((GB|BB)_[0-9]{4}_[0-9]{2}_[0-9]{2})?$"
+    nullable: true
+    validation_rule: "If non-empty, paired_doc_id must exist in doc_id column."
+    transformation_history: "Calendar pairing strictly for historical info-gap measurement and train-only contrastive learning."
+    coverage_era_applicability: "Paired cycles span 1998-2020 (~183 pairs)."
+
+  - name: policy_regime
+    type: string
+    units: macro regime enum
+    source: yfinance (^IRX)
+    description: Pre-specified observable monetary policy regime from trailing 90-trading-day change in 13-week T-bill yield (^IRX) strictly on/before economic reference date: Hiking (> +0.25 pp), Cutting (< -0.25 pp), else Holding.
+    allowed_values: ["Hiking", "Cutting", "Holding"]
+    nullable: false
+    validation_rule: "Must be one of {'Hiking', 'Cutting', 'Holding'}; strictly observable prior to query."
+    transformation_history: "Derived from trailing 90d ^IRX Close change strictly <= reference date."
+    coverage_era_applicability: "All eras."
+
+  - name: irx_level
+    type: float64
+    units: percentage points (annualized yield)
+    source: yfinance (^IRX)
+    description: 13-week US Treasury bill yield strictly on or before reference date.
+    allowed_values: "Finite float >= -1.0"
+    nullable: false
+    validation_rule: "Finite float."
+    transformation_history: "Latest ^IRX Close <= reference date."
+    coverage_era_applicability: "All eras."
+
+  - name: irx_chg_90d
+    type: float64
+    units: percentage points
+    source: yfinance (^IRX)
+    description: Trailing 90-trading-day change in ^IRX yield strictly on/before reference date.
+    allowed_values: "Finite float"
+    nullable: false
+    validation_rule: "Finite float; determines policy_regime."
+    transformation_history: "IRX_t - IRX_{t-90}."
+    coverage_era_applicability: "All eras."
+
+  - name: vix_level
+    type: float64
+    units: volatility index points
+    source: yfinance (^VIX)
+    description: CBOE Volatility Index closing level strictly on/before reference date.
+    allowed_values: "Finite float > 0"
+    nullable: false
+    validation_rule: "Positive finite float."
+    transformation_history: "Latest ^VIX Close <= reference date."
+    coverage_era_applicability: "All eras (1990+ ^VIX)."
+
+  - name: prior_20d_vol
+    type: float64
+    units: annualized decimal volatility
+    source: yfinance (SPY)
+    description: Realized 20-trading-day annualized SPY close-to-close volatility strictly <= reference date.
+    allowed_values: "Finite float >= 0"
+    nullable: false
+    validation_rule: "Non-negative finite float."
+    transformation_history: "std(daily_ret[-20:], ddof=1) * sqrt(252)."
+    coverage_era_applicability: "All eras."
+
+  - name: prior_20d_ret
+    type: float64
+    units: decimal return
+    source: yfinance (SPY)
+    description: Trailing 20-trading-day SPY close-to-close return strictly <= reference date.
+    allowed_values: "Finite float"
+    nullable: false
+    validation_rule: "Finite float."
+    transformation_history: "Close_t / Close_{t-20} - 1."
+    coverage_era_applicability: "All eras."
+
+  - name: release_day_ret_oc
+    type: float64
+    units: decimal return
+    source: yfinance (SPY)
+    description: Intraday Open-to-Close SPY return on public_release_date (event-study immediate absorption check).
+    allowed_values: "Finite float"
+    nullable: false
+    validation_rule: "Finite float."
+    transformation_history: "Close_T / Open_T - 1."
+    coverage_era_applicability: "All eras."
+
+  - name: release_day_ret_cc
+    type: float64
+    units: decimal return
+    source: yfinance (SPY)
+    description: Close-to-Close SPY return on public_release_date (Close_T / Close_{T-1} - 1).
+    allowed_values: "Finite float"
+    nullable: false
+    validation_rule: "Finite float."
+    transformation_history: "Close_T / Close_{T-1} - 1."
+    coverage_era_applicability: "All eras."
+
+  - name: overnight_gap_ret
+    type: float64
+    units: decimal return
+    source: yfinance (SPY)
+    description: Overnight SPY gap from release-day close to next-day entry open (Open_{T+1} / Close_T - 1).
+    allowed_values: "Finite float"
+    nullable: false
+    validation_rule: "Finite float."
+    transformation_history: "Open_{T+1} / Close_T - 1."
+    coverage_era_applicability: "All eras."
+
+  - name: abnormal_volume_T
+    type: float64
+    units: ratio (1.0 = trailing 20d baseline)
+    source: yfinance (SPY)
+    description: Release-day SPY volume divided by trailing 20-trading-day mean volume (T-20..T-1).
+    allowed_values: "Finite float > 0"
+    nullable: false
+    validation_rule: "Positive finite float."
+    transformation_history: "Volume_T / mean(Volume_{T-20..T-1})."
+    coverage_era_applicability: "All eras."
+
+  - name: abnormal_intraday_vol_T
+    type: float64
+    units: ratio (1.0 = trailing 20d baseline)
+    source: yfinance (SPY)
+    description: Release-day normalized intraday range (High_T - Low_T)/Open_T divided by trailing 20-day mean range.
+    allowed_values: "Finite float >= 0"
+    nullable: false
+    validation_rule: "Non-negative finite float."
+    transformation_history: "Range_T / mean(Range_{T-20..T-1})."
+    coverage_era_applicability: "All eras."
+
+  - name: is_return_outlier_5pct
+    type: boolean
+    units: flag
+    source: derived
+    description: Audit flag indicating |forward_return| > 0.05 (5% five-day move). Rows are NEVER dropped or clipped; flagged strictly for transparent outlier reporting.
+    allowed_values: [true, false]
+    nullable: false
+    validation_rule: "Boolean matching abs(forward_return) > 0.05."
+    transformation_history: "abs(forward_return) > 0.05."
+    coverage_era_applicability: "All eras."

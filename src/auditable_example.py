@@ -1,5 +1,6 @@
 """
 src/auditable_example.py
+Owner: Matthew Cheng (Cheng Kam Fung).
 TA Requirement #5: Deterministic "Auditable Example" proving zero look-ahead bias.
 
 Picks Beige Book release date 2024-01-17, runs time-gated retrieve_context(),
@@ -9,17 +10,17 @@ public_release_date < 2024-01-17 AND outcome_end_date < 2024-01-17.
 
 import pandas as pd
 from tabulate import tabulate
-from src.data_ingestion import OUTPUT_CSV_PATH, run_ingestion
-from src.rag_pipeline import retrieve_context
+from src.data_cleaning import PROCESSED_V1_CSV, load_v1_compat
+from src.rag_pipeline import TimeGatedGreenBookRAG
 
 AUDIT_QUERY_DATE = "2024-01-17"
 
 
-def run_auditable_example() -> None:
-    try:
-        df = pd.read_csv(OUTPUT_CSV_PATH)
-    except FileNotFoundError:
-        df = run_ingestion(try_live_scrape=True)
+def run_auditable_example(dataset_path: str = PROCESSED_V1_CSV) -> pd.DataFrame:
+    if dataset_path == PROCESSED_V1_CSV or dataset_path.endswith("v1/processed_dataset.csv"):
+        df = load_v1_compat(dataset_path)
+    else:
+        df = pd.read_csv(dataset_path)
 
     # Locate the 2024-01-17 Beige Book query text
     bb_row = df[(df["source"] == "BeigeBook") & (df["public_release_date"] == AUDIT_QUERY_DATE)]
@@ -33,11 +34,11 @@ def run_auditable_example() -> None:
             "Manufacturing activity decreased and expectations of easing interest rates supported optimism."
         )
 
-    retrieved = retrieve_context(
+    rag_engine = TimeGatedGreenBookRAG(df)
+    retrieved = rag_engine.retrieve_context(
         query_date=AUDIT_QUERY_DATE,
         query_text=query_text,
         k=3,
-        dataset_path=OUTPUT_CSV_PATH,
     )
 
     display_table = pd.DataFrame(
@@ -52,8 +53,10 @@ def run_auditable_example() -> None:
     )
 
     print("=" * 90)
+    return retrieved
     print(f"TA AUDITABLE EXAMPLE — QUERY BEIGE BOOK: {bb_id} (Release Date: {AUDIT_QUERY_DATE})")
     print("=" * 90)
+    return retrieved
     print(tabulate(display_table, headers="keys", tablefmt="github", showindex=False))
     print("-" * 90)
 
@@ -74,6 +77,7 @@ def run_auditable_example() -> None:
         f"Max Outcome End Date = {max_out_dt.strftime('%Y-%m-%d')} < {AUDIT_QUERY_DATE})."
     )
     print("=" * 90)
+    return retrieved
 
 
 if __name__ == "__main__":

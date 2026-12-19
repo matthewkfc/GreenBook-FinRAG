@@ -1,8 +1,15 @@
-# Data & CSV artifacts (TA Rule: never commit raw/processed datasets)
-data/
+# Data & CSV artifacts (TA Rule: never commit raw/processed datasets or PDFs)
+data/*
+!data/data_dictionary.yaml
+!data/DATA_DICTIONARY.md
+!data/DATA_QUALITY_REPORT.md
+!data/COVERAGE_AVAILABILITY.md
 *.csv
 *.parquet
 *.pdf
+# The course report and vector figures are deliverables. Federal Reserve source PDFs stay ignored.
+!report/final_report.pdf
+!report/figures/*.pdf
 
 # Python byte-compiled / cache / virtual environments
 __pycache__/
@@ -27,5 +34,8 @@ env/
 .vscode/
 .cursor/
 
-# Scored LLM run with ISO release dates. Market data in data/ stays ignored.
+# Scored prediction & evaluation CSVs committed for reproducibility; raw/market data in data/ stay ignored.
 !results/llm_predictions.csv
+!results/qwen25_predictions.csv
+!results/non_llm_predictions.csv
+!results/window_20y/non_llm_predictions.csv
