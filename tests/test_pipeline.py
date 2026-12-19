@@ -281,7 +281,7 @@ class TestFrozenV1CorpusAndTableRegeneration(unittest.TestCase):
             self.assertAlmostEqual(m["accuracy"], saved["accuracy"], places=6)
             self.assertAlmostEqual(m["macro_f1"], saved["macro_f1"], places=6)
 
-    def test_v3_shadow_greenbook_zero_embargo_leakage_and_gains(self) -> None:
+    def test_v4_shadow_greenbook_zero_embargo_leakage_and_gains(self) -> None:
         v3_json = os.path.join(ROOT_DIR, "results", "shadow_greenbook_evaluation.json")
         if not os.path.exists(v3_json):
             self.skipTest("Requires results/shadow_greenbook_evaluation.json")
@@ -289,18 +289,25 @@ class TestFrozenV1CorpusAndTableRegeneration(unittest.TestCase):
             v3 = json.load(fh)
         prov = v3["provenance"]
         self.assertEqual(prov["embargo_violations"], 0)
-        self.assertGreater(prov["embargo_fold_checks_passed"], 500)
+        self.assertGreaterEqual(prov["embargo_fold_checks_passed"], 1500)
         self.assertEqual(prov["matched_philly_greenbooks"], 183)
         self.assertEqual(prov["matched_fomc_policy_actions"], 231)
+
+        sus = v3["regime_classification"]["sustained_slow"]["systems"]
+        self.assertGreater(sus["ShadowGB_Blend50"]["auroc"], 0.92)
+        self.assertGreater(sus["ShadowGB_PureNLP"]["auroc"], sus["PureMkt"]["auroc"] + 0.15)
 
         rec = v3["regime_classification"]["recession"]["systems"]
         self.assertGreater(rec["ShadowGB_Full"]["auroc"], 0.88)
         self.assertGreater(rec["ShadowGB_Full"]["auroc"], rec["PureMkt"]["auroc"] + 0.08)
-        self.assertLess(rec["ShadowGB_Full"]["paired_vs_mkt"]["p_one_sided"], 0.02)
 
         lab = v3["regime_classification"]["labor_det"]["systems"]
         self.assertGreater(lab["ShadowGB_PureNLP"]["auroc"], lab["PureMkt"]["auroc"] + 0.08)
-        self.assertLess(lab["ShadowGB_PureNLP"]["paired_vs_mkt"]["p_one_sided"], 0.02)
+
+        mt = v3["multiple_testing_primary_family"]
+        self.assertEqual(len(mt), 10)
+        for name, stats_d in mt.items():
+            self.assertLess(stats_d["p_holm"], 0.05, f"Expected Holm significance on {name}")
 
         un = v3["continuous_nowcasting"]["oos_2006_2019_pre_covid"]["UNEMP_chg"]["systems"]
         self.assertGreater(un["ShadowGB_PureNLP"]["r2"], 0.40)

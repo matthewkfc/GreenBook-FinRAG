@@ -319,52 +319,64 @@ def run_full_audit() -> Dict[str, Any]:
             check_present("v2_District", "Pristine 2026 Qwen2.5 District-BoG-RAG Sharpe", [_f3(ev2["pristine_2026"]["District-BoG-RAG (Qwen2.5-7B)"]["sharpe_net"], signed=True)])
 
     # ------------------------------------------------------------------
-    # 7b. v3.0 Shadow Greenbook (Greenbook-as-Training / LUPI) Audit
+    # 7b. v4.0 Bayes-Calibrated Shadow Greenbook (LUPI) Full Audit
     # ------------------------------------------------------------------
     v3_path = os.path.join(ROOT_DIR, "results", "shadow_greenbook_evaluation.json")
     if os.path.exists(v3_path):
         v3 = json.load(open(v3_path, "r", encoding="utf-8"))
-        check_present("v3_ShadowGB", "1,040 embargo fold checks", ["1,040"])
-        check_present("v3_ShadowGB", "183 Philly Fed Greenbooks", ["183"])
+        check_present("v4_ShadowGB", "1,544 embargo fold checks", ["1,544"])
+        check_present("v4_ShadowGB", "183 Philly Fed Greenbooks", ["183"])
+        sus = v3["regime_classification"]["sustained_slow"]["systems"]
         rec = v3["regime_classification"]["recession"]["systems"]
         lab = v3["regime_classification"]["labor_det"]["systems"]
+        ipc = v3["regime_classification"]["ip_contraction"]["systems"]
         un = v3["continuous_nowcasting"]["oos_2006_2019_pre_covid"]["UNEMP_chg"]["systems"]
-        gdp = v3["continuous_nowcasting"]["oos_2006_2019_pre_covid"]["gRGDPF0"]["systems"]
-        gdp_all = v3["continuous_nowcasting"]["oos_2006_2020_all"]["gRGDPF0"]["systems"]
         mt = v3["multiple_testing_primary_family"]
+        dmt = v3["downstream_multiple_testing"]
+        dr = v3["downstream_risk_eval"]["fwd_high_vol20"]["systems"]
         ov = v3["spy_macro_overlay_eval"]["oos_2006_2025"]
         fomc_ev = v3["next_fomc_policy_eval"]
 
-        for s in ["Stale5yGB", "PureMkt", "NatSum", "ShadowGB_PureNLP", "ShadowGB_Full"]:
-            check_present("v3_ShadowGB", f"Slowdown {s} AUROC", _alt_dot(_f3(rec[s]["auroc"])))
-            check_present("v3_ShadowGB", f"LaborDet {s} AUROC", _alt_dot(_f3(lab[s]["auroc"])))
-            check_present("v3_ShadowGB", f"LaborDet {s} Macro-F1", _alt_dot(_f3(lab[s]["macro_f1"])))
-        check_present("v3_ShadowGB", "Slowdown Full Acc", _alt_dot(_f3(rec["ShadowGB_Full"]["accuracy"])))
-        check_present("v3_ShadowGB", "Slowdown Full F1", _alt_dot(_f3(rec["ShadowGB_Full"]["macro_f1"])))
-        check_present("v3_ShadowGB", "LaborDet PureNLP Acc", _alt_dot(_f3(lab["ShadowGB_PureNLP"]["accuracy"])))
-        for s in ["Stale5yGB", "PureMkt", "NatSum", "ShadowGB_PureNLP", "ShadowGB_Blend"]:
-            check_present("v3_ShadowGB", f"UNEMP_chg {s} R2", [_f3(un[s]["r2"], signed=True)])
-            check_present("v3_ShadowGB", f"UNEMP_chg {s} r", _alt_dot(_f3(un[s]["pearson_r"], signed=True)))
-            check_present("v3_ShadowGB", f"gRGDPF0 {s} r", _alt_dot(_f3(gdp[s]["pearson_r"], signed=True)))
-        check_present("v3_ShadowGB", "UNEMP_chg PureNLP RMSE", [_f3(un["ShadowGB_PureNLP"]["rmse"])])
-        check_present("v3_ShadowGB", "UNEMP_chg PureMkt RMSE", [_f3(un["PureMkt"]["rmse"])])
-        check_present("v3_ShadowGB", "UNEMP_chg Stale5yGB RMSE", [_f3(un["Stale5yGB"]["rmse"])])
-        check_present("v3_ShadowGB", "gRGDPF0 Blend RMSE", [_f3(gdp["ShadowGB_Blend"]["rmse"])])
-        check_present("v3_ShadowGB", "gRGDPF0 Blend R2", [_f3(gdp["ShadowGB_Blend"]["r2"], signed=True)])
-        check_present("v3_ShadowGB", "gRGDPF0 All Joint RMSE", [_f3(gdp_all["ShadowGB_Joint"]["rmse"])])
-        check_present("v3_ShadowGB", "gRGDPF0 All Joint R2", [_f3(gdp_all["ShadowGB_Joint"]["r2"], signed=True)])
-        check_present("v3_ShadowGB", "gRGDPF0 All Joint r", [_f3(gdp_all["ShadowGB_Joint"]["pearson_r"], signed=True)])
-        for k in ["recession_PureNLP_vs_Mkt", "recession_Full_vs_Mkt", "labor_det_PureNLP_vs_Mkt", "labor_det_Full_vs_Mkt", "unemp_chg_PureNLP_vs_Mkt_DM", "unemp_chg_Blend_vs_Mkt_DM"]:
-            check_present("v3_ShadowGB_Holm", f"{k} p_Holm", _alt_dot(_f3(mt[k]["p_holm"])))
-        check_present("v3_ShadowGB_SPY", "20y BH SPY MDD -53.0%", [f"{ov['Always Up (Buy & Hold SPY)']['mdd']*100:.1f}%"])
-        check_present("v3_ShadowGB_SPY", "20y ShadowGB MDD -23.3%", [f"{ov['ShadowGB Full Gate (SPY/SHY)']['mdd']*100:.1f}%"])
-        check_present("v3_ShadowGB_SPY", "20y BH SPY Calmar", [_f3(ov["Always Up (Buy & Hold SPY)"]["calmar"])])
-        check_present("v3_ShadowGB_SPY", "20y ShadowGB Calmar", [_f3(ov["ShadowGB Full Gate (SPY/SHY)"]["calmar"])])
-        check_present("v3_ShadowGB_SPY", "20y BH SPY Sharpe", [_f3(ov["Always Up (Buy & Hold SPY)"]["sharpe"], signed=True)])
-        check_present("v3_ShadowGB_SPY", "20y ShadowGB Sharpe", [_f3(ov["ShadowGB Full Gate (SPY/SHY)"]["sharpe"], signed=True)])
-        check_present("v3_ShadowGB_FOMC", "Next-FOMC PureMkt OOS Acc", [_f3(fomc_ev["oos_2006_2025"]["PureMarket_Rates (No-NLP)"]["accuracy"])])
-        check_present("v3_ShadowGB_FOMC", "Next-FOMC PureMkt Test Acc", [_f3(fomc_ev["test_2021_2025"]["PureMarket_Rates (No-NLP)"]["accuracy"])])
-        check_present("v3_ShadowGB_Honesty", "Actual GCP spend $0.00 disclosed", ["$0.00", "0.00"])
+        for s in ["Stale5yGB", "PureMkt", "NatSum", "ShadowGB_PureNLP", "ShadowGB_Full", "ShadowGB_Blend50"]:
+            check_present("v4_ShadowGB", f"Sustained2Q {s} AUROC", _alt_dot(_f3(sus[s]["auroc"])))
+            check_present("v4_ShadowGB", f"Slowdown {s} AUROC", _alt_dot(_f3(rec[s]["auroc"])))
+            check_present("v4_ShadowGB", f"Slowdown {s} Macro-F1", _alt_dot(_f3(rec[s]["macro_f1"])))
+            check_present("v4_ShadowGB", f"LaborDet {s} AUROC", _alt_dot(_f3(lab[s]["auroc"])))
+            check_present("v4_ShadowGB", f"LaborDet {s} Brier", _alt_dot(_f3(lab[s]["brier"])))
+            check_present("v4_ShadowGB", f"IPContract {s} AUROC", _alt_dot(_f3(ipc[s]["auroc"])))
+        check_present("v4_ShadowGB", "Sustained2Q PureNLP Acc", _alt_dot(_f3(sus["ShadowGB_PureNLP"]["accuracy"])))
+        check_present("v4_ShadowGB", "Sustained2Q PureNLP F1", _alt_dot(_f3(sus["ShadowGB_PureNLP"]["macro_f1"])))
+        check_present("v4_ShadowGB", "Slowdown Full Acc", _alt_dot(_f3(rec["ShadowGB_Full"]["accuracy"])))
+        check_present("v4_ShadowGB", "Slowdown Full Brier", [f"{rec['ShadowGB_Full']['brier']:.4f}", _f3(rec["ShadowGB_Full"]["brier"])])
+        check_present("v4_ShadowGB", "LaborDet PureNLP Acc", _alt_dot(_f3(lab["ShadowGB_PureNLP"]["accuracy"])))
+        check_present("v4_ShadowGB", "LaborDet PureNLP F1", _alt_dot(_f3(lab["ShadowGB_PureNLP"]["macro_f1"])))
+        check_present("v4_ShadowGB", "IPContract Blend50 Acc", _alt_dot(_f3(ipc["ShadowGB_Blend50"]["accuracy"])))
+        check_present("v4_ShadowGB", "IPContract Blend50 F1", _alt_dot(_f3(ipc["ShadowGB_Blend50"]["macro_f1"])))
+        check_present("v4_ShadowGB", "UNEMP_chg PureNLP RMSE", [_f3(un["ShadowGB_PureNLP"]["rmse"])])
+        check_present("v4_ShadowGB", "UNEMP_chg PureNLP R2", [_f3(un["ShadowGB_PureNLP"]["r2"], signed=True)])
+        check_present("v4_ShadowGB", "UNEMP_chg PureNLP r", _alt_dot(_f3(un["ShadowGB_PureNLP"]["pearson_r"], signed=True)))
+        check_present("v4_ShadowGB", "UNEMP_chg PureMkt RMSE", [_f3(un["PureMkt"]["rmse"])])
+        check_present("v4_ShadowGB", "UNEMP_chg Stale5yGB RMSE", [_f3(un["Stale5yGB"]["rmse"])])
+        for k in ["recession_Full_vs_Mkt", "sustained_PureNLP_vs_Mkt", "labor_det_PureNLP_vs_Mkt", "ip_contract_Blend50_vs_Mkt", "unemp_chg_PureNLP_vs_Mkt_DM", "unemp_chg_Blend_vs_Mkt_DM"]:
+            check_present("v4_ShadowGB_Holm", f"{k} p_Holm", _alt_dot(_f3(mt[k]["p_holm"])))
+        check_present("v4_ShadowGB_Risk", "HighVol20 PureNLP AUROC", _alt_dot(_f3(dr["ShadowGB_PureNLP"]["auroc"])))
+        check_present("v4_ShadowGB_Risk", "HighVol20 Stale5yGB AUROC", _alt_dot(_f3(dr["Stale5yGB"]["auroc"])))
+        check_present("v4_ShadowGB_Risk", "HighVol20 p_Holm", _alt_dot(_f3(dmt["HighVol20_PureNLP_vs_Stale"]["p_holm"])))
+        check_present("v4_ShadowGB_SPY", "20y BH SPY MDD -53.0%", [f"{ov['Always Up (Buy & Hold SPY)']['mdd']*100:.1f}%"])
+        check_present("v4_ShadowGB_SPY", "20y PureNLP MDD -19.3%", [f"{ov['ShadowGB PureNLP (SPY/SHY)']['mdd']*100:.1f}%"])
+        check_present("v4_ShadowGB_SPY", "20y Blend50 SHY+IEF MDD -20.6%", [f"{ov['ShadowGB Blend50 (SPY/SHY+IEF)']['mdd']*100:.1f}%"])
+        check_present("v4_ShadowGB_SPY", "20y Blend50 SHY MDD -23.1%", [f"{ov['ShadowGB Blend50 (SPY/SHY)']['mdd']*100:.1f}%"])
+        check_present("v4_ShadowGB_SPY", "20y BH SPY Calmar", _alt_dot(_f3(ov["Always Up (Buy & Hold SPY)"]["calmar"])))
+        check_present("v4_ShadowGB_SPY", "20y PureNLP Calmar", _alt_dot(_f3(ov["ShadowGB PureNLP (SPY/SHY)"]["calmar"])))
+        check_present("v4_ShadowGB_SPY", "20y Blend50 SHY+IEF Calmar", _alt_dot(_f3(ov["ShadowGB Blend50 (SPY/SHY+IEF)"]["calmar"])))
+        check_present("v4_ShadowGB_SPY", "20y BH SPY Sharpe", _alt_dot(_f3(ov["Always Up (Buy & Hold SPY)"]["sharpe"], signed=True)))
+        check_present("v4_ShadowGB_SPY", "20y PureNLP Sharpe", _alt_dot(_f3(ov["ShadowGB PureNLP (SPY/SHY)"]["sharpe"], signed=True)))
+        check_present("v4_ShadowGB_SPY", "20y Blend50 SHY+IEF Sharpe", _alt_dot(_f3(ov["ShadowGB Blend50 (SPY/SHY+IEF)"]["sharpe"], signed=True)))
+        check_present("v4_ShadowGB_SPY", "20y Blend50 MDD p_BH", _alt_dot(_f3(dmt["Blend50_SPY_SHY_IEF_mdd"]["p_bh"])))
+        check_present("v4_ShadowGB_SPY", "20y Blend50 Sharpe p (honest ns)", _alt_dot(_f3(dmt["Blend50_SPY_SHY_IEF_sharpe"]["p_raw"])))
+        check_present("v4_ShadowGB_FOMC", "Next-FOMC PureMkt OOS Acc", [_f3(fomc_ev["oos_2006_2025"]["PureMarket_Rates (No-NLP)"]["accuracy"])])
+        check_present("v4_ShadowGB_FOMC", "Next-FOMC PureMkt Test Acc", [_f3(fomc_ev["test_2021_2025"]["PureMarket_Rates (No-NLP)"]["accuracy"])])
+        check_present("v4_ShadowGB_Honesty", "Actual GCP spend $0.00 disclosed", ["$0.00", "0.00"])
 
     # ------------------------------------------------------------------
     # 8. Exploratory Table (Fades + Threshold Sensitivity)

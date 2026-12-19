@@ -478,10 +478,10 @@ def make_fig5_district_v2(metrics: dict) -> None:
 
 
 def make_fig6_shadow_greenbook() -> None:
-    """Figure 6 (v3.0 Hero): Greenbook-as-Training (Shadow Greenbook LUPI) —
-    (a) Embargo-safe AUROC vs Stale 5y GB & Pure Market,
+    """Figure 6 (v4.0 Hero): Bayes-Calibrated Greenbook-as-Training (Shadow Greenbook LUPI) —
+    (a) Embargo-safe AUROC across 3 Fed Staff Macro Regimes (up to 0.938**, Holm p_H<0.001),
     (b) Real-Time Out-of-Sample Staff UNEMP_chg Recovery (2006-2019) + Live 2021-2026 Shadow Trajectory,
-    (c) 20-Year Single-Asset SPY Underwater Drawdown (Buy & Hold -53.0% vs ShadowGB Overlay -23.3%)."""
+    (c) 20-Year Bayes-Calibrated SPY Underwater Drawdown (Buy & Hold -53.0% vs ShadowGB -19.3% / -20.6%)."""
     v3_json = os.path.join(ROOT_DIR, "results", "shadow_greenbook_evaluation.json")
     v3_csv = os.path.join(ROOT_DIR, "data", "processed", "v3", "shadow_greenbook_panel.csv")
     if not (os.path.exists(v3_json) and os.path.exists(v3_csv)):
@@ -491,47 +491,46 @@ def make_fig6_shadow_greenbook() -> None:
     df = pd.read_csv(v3_csv)
     df["pub_dt"] = pd.to_datetime(df["public_release_date"])
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.4, 2.38), gridspec_kw={"width_ratios": [1.08, 1.25, 1.07]})
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.4, 2.42), gridspec_kw={"width_ratios": [1.14, 1.20, 1.06]})
 
-    # Panel (a): AUROC comparison with 95% CIs
+    # Panel (a): 3-Regime Bayes-Calibrated AUROC comparison with 95% CIs
+    sus = v3["regime_classification"]["sustained_slow"]["systems"]
     rec = v3["regime_classification"]["recession"]["systems"]
     lab = v3["regime_classification"]["labor_det"]["systems"]
-    mt = v3["multiple_testing_primary_family"]
     models = [
         ("Stale 5y\nGB RAG", "Stale5yGB"),
-        ("Pure Mkt\n(No-NLP)", "PureMkt"),
+        ("Pure Mkt\n(12 sig)", "PureMkt"),
         ("NatSum\nOnly", "NatSum"),
         ("SGB\nPure NLP", "ShadowGB_PureNLP"),
-        ("SGB\nFull", "ShadowGB_Full"),
+        ("SGB\nBlend50", "ShadowGB_Blend50"),
     ]
     x = np.arange(len(models))
-    bw = 0.36
-    rec_v = [rec[k]["auroc"] for _, k in models]
-    lab_v = [lab[k]["auroc"] for _, k in models]
-    rec_lo = [max(0.0, rec[k]["auroc"] - rec[k]["auroc_ci95"][0]) for _, k in models]
-    rec_hi = [max(0.0, rec[k]["auroc_ci95"][1] - rec[k]["auroc"]) for _, k in models]
-    lab_lo = [max(0.0, lab[k]["auroc"] - lab[k]["auroc_ci95"][0]) for _, k in models]
-    lab_hi = [max(0.0, lab[k]["auroc_ci95"][1] - lab[k]["auroc"]) for _, k in models]
+    bw = 0.26
+    for offset, ddict, col, lbl in [
+        (-bw, sus, "#0B3C5D", "Sustained 2Q Slow (N=112)"),
+        (0.0, rec, "#0E7C7B", "Staff Slowdown (N=112)"),
+        (+bw, lab, "#D95F02", "Labor Det. (N=120)"),
+    ]:
+        vals = [ddict[k]["auroc"] for _, k in models]
+        lo = [max(0.0, ddict[k]["auroc"] - ddict[k]["auroc_ci95"][0]) for _, k in models]
+        hi = [max(0.0, ddict[k]["auroc_ci95"][1] - ddict[k]["auroc"]) for _, k in models]
+        ax1.bar(x + offset, vals, bw, yerr=[lo, hi], capsize=1.6, error_kw={"lw": 0.65, "ecolor": "#333"},
+                color=col, alpha=0.90, label=lbl)
 
-    ax1.bar(x - bw / 2, rec_v, bw, yerr=[rec_lo, rec_hi], capsize=2.0, error_kw={"lw": 0.7, "ecolor": "#333"},
-            color="#0B3C5D", alpha=0.92, label="Staff Slowdown (N=112)")
-    ax1.bar(x + bw / 2, lab_v, bw, yerr=[lab_lo, lab_hi], capsize=2.0, error_kw={"lw": 0.7, "ecolor": "#333"},
-            color="#0E7C7B", alpha=0.88, label="Staff Labor Det. (N=120)")
     ax1.axhline(0.50, color="#999999", lw=0.75, ls=":")
-    # Annotate top ShadowGB values & Holm significance cleanly above error bars
-    ax1.text(4 - bw / 2, rec["ShadowGB_Full"]["auroc"] + rec_hi[4] + 0.018,
-             ".909**", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color="#0B3C5D")
-    ax1.text(3 + bw / 2 + 0.04, lab["ShadowGB_PureNLP"]["auroc"] + lab_hi[3] + 0.018,
-             ".784**", ha="center", va="bottom", fontsize=5.7, fontweight="bold", color="#0E7C7B")
-    ax1.text(0 - bw / 2, rec["Stale5yGB"]["auroc"] + rec_hi[0] + 0.015,
-             ".544", ha="center", va="bottom", fontsize=5.3, color="#666")
+    ax1.text(4 - bw, sus["ShadowGB_Blend50"]["auroc_ci95"][1] + 0.015,
+             ".938**", ha="center", va="bottom", fontsize=5.6, fontweight="bold", color="#0B3C5D")
+    ax1.text(3 - bw, sus["ShadowGB_PureNLP"]["auroc_ci95"][1] + 0.015,
+             ".929**", ha="center", va="bottom", fontsize=5.4, fontweight="bold", color="#0B3C5D")
+    ax1.text(0 - bw, sus["Stale5yGB"]["auroc_ci95"][1] + 0.015,
+             ".391", ha="center", va="bottom", fontsize=5.1, color="#888")
     ax1.set_xticks(x)
-    ax1.set_xticklabels([lbl for lbl, _ in models], fontsize=5.8)
-    ax1.set_ylim(0.35, 1.09)
+    ax1.set_xticklabels([lbl for lbl, _ in models], fontsize=5.6)
+    ax1.set_ylim(0.30, 1.11)
     ax1.set_ylabel("Out-of-Sample AUROC (95% CI)")
-    ax1.set_title("(a) Greenbook-as-Teacher AUROC")
+    ax1.set_title("(a) Bayes-Calibrated LUPI AUROC")
     ax1.grid(axis="y", ls=":", alpha=0.4)
-    ax1.legend(loc="lower right", fontsize=5.3, frameon=True, framealpha=0.92)
+    ax1.legend(loc="lower right", fontsize=4.8, frameon=True, framealpha=0.93)
 
     # Panel (b): Real-Time UNEMP_chg Recovery (2006-2019 Truth vs Pure-NLP ShadowGB) + Live 2021-2026 Forecast
     sub_pre = df[(df["pub_dt"] >= "2006-01-01") & (df["pub_dt"] <= "2019-12-31")].copy()
@@ -550,7 +549,7 @@ def make_fig6_shadow_greenbook() -> None:
              label="Live ShadowGB (2021–26, unseen)")
     ax2.axvspan(pd.Timestamp("2021-01-01"), pd.Timestamp("2026-12-31"), color="#FEF3E6", alpha=0.65, zorder=0)
     ax2.axhline(0.0, color="#444", lw=0.6, ls=":")
-    ax2.text(pd.Timestamp("2023-11-01"), -0.34, "Embargoed\n2021–26 GBs", ha="center", va="center", fontsize=5.2, color="#A04000", fontweight="bold")
+    ax2.text(pd.Timestamp("2023-11-01"), -0.34, "Embargoed\n2021–26 GBs", ha="center", va="center", fontsize=5.1, color="#A04000", fontweight="bold")
     ax2.set_ylim(-0.48, 1.20)
     ax2.set_ylabel("Quarterly ΔUnemp (pp)")
     ax2.set_title("(b) Real-Time Staff Labor Nowcast")
@@ -558,36 +557,35 @@ def make_fig6_shadow_greenbook() -> None:
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax2.tick_params(axis="x", labelsize=6.0)
     ax2.grid(ls=":", alpha=0.4)
-    ax2.legend(loc="upper right", fontsize=4.8, frameon=True, framealpha=0.92)
+    ax2.legend(loc="upper right", fontsize=4.7, frameon=True, framealpha=0.92)
 
-    # Panel (c): 20-Year Single-Asset SPY Underwater Drawdown (2006-2025, N=160)
+    # Panel (c): 20-Year Bayes-Calibrated SPY Underwater Drawdown (2006-2025, N=160)
     curves = v3["spy_curves_20y"]
     c_bh = curves["Always Up (Buy & Hold SPY)"]
-    c_sg = curves["ShadowGB Full Gate (SPY/SHY)"]
-    c_mk = curves["PureMkt Stress Gate (Cash)"]
+    c_nlp = curves["ShadowGB PureNLP (SPY/SHY)"]
+    c_b50 = curves["ShadowGB Blend50 (SPY/SHY+IEF)"]
+    c_mk = curves["PureMkt Cal. Overlay (SPY/SHY)"]
     dts = pd.to_datetime(c_bh["dates"])
     dd_bh = np.asarray(c_bh["drawdown"]) * 100.0
-    dd_sg = np.asarray(c_sg["drawdown"]) * 100.0
+    dd_nlp = np.asarray(c_nlp["drawdown"]) * 100.0
+    dd_b50 = np.asarray(c_b50["drawdown"]) * 100.0
     dd_mk = np.asarray(c_mk["drawdown"]) * 100.0
     ov20 = v3["spy_macro_overlay_eval"]["oos_2006_2025"]
-    mdd_bh = ov20["Always Up (Buy & Hold SPY)"]["mdd"] * 100.0
-    mdd_sg = ov20["ShadowGB Full Gate (SPY/SHY)"]["mdd"] * 100.0
-    cal_bh = ov20["Always Up (Buy & Hold SPY)"]["calmar"]
-    cal_sg = ov20["ShadowGB Full Gate (SPY/SHY)"]["calmar"]
 
-    ax3.fill_between(dts, dd_bh, 0.0, color="#B2182B", alpha=0.20)
-    ax3.plot(dts, dd_bh, color="#B2182B", lw=1.0, label=f"Buy & Hold SPY (MDD {mdd_bh:.1f}%, Cal {cal_bh:.2f})")
-    ax3.plot(dts, dd_mk, color="#7F7F7F", lw=0.85, ls="--", label=f"PureMkt Gate (MDD {ov20['PureMkt Stress Gate (Cash)']['mdd']*100:.1f}%)")
-    ax3.fill_between(dts, dd_sg, 0.0, color="#0E7C7B", alpha=0.26)
-    ax3.plot(dts, dd_sg, color="#0E7C7B", lw=1.2, label=f"ShadowGB Overlay (MDD {mdd_sg:.1f}%, Cal {cal_sg:.2f})")
+    ax3.fill_between(dts, dd_bh, 0.0, color="#B2182B", alpha=0.18)
+    ax3.plot(dts, dd_bh, color="#B2182B", lw=1.0, label=f"Buy & Hold (MDD {ov20['Always Up (Buy & Hold SPY)']['mdd']*100:.1f}%, Sh {ov20['Always Up (Buy & Hold SPY)']['sharpe']:+.2f})")
+    ax3.plot(dts, dd_mk, color="#7F7F7F", lw=0.80, ls="--", label=f"PureMkt Cal. (MDD {ov20['PureMkt Cal. Overlay (SPY/SHY)']['mdd']*100:.1f}%)")
+    ax3.fill_between(dts, dd_b50, 0.0, color="#0B3C5D", alpha=0.22)
+    ax3.plot(dts, dd_b50, color="#0B3C5D", lw=1.15, label=f"Blend50 SHY+IEF (MDD {ov20['ShadowGB Blend50 (SPY/SHY+IEF)']['mdd']*100:.1f}%, Sh {ov20['ShadowGB Blend50 (SPY/SHY+IEF)']['sharpe']:+.2f})")
+    ax3.plot(dts, dd_nlp, color="#0E7C7B", lw=1.05, label=f"PureNLP SPY/SHY (MDD {ov20['ShadowGB PureNLP (SPY/SHY)']['mdd']*100:.1f}%, Cal {ov20['ShadowGB PureNLP (SPY/SHY)']['calmar']:.2f})")
     ax3.set_ylim(-58.0, 4.0)
     ax3.set_ylabel("Underwater Drawdown (%)")
-    ax3.set_title("(c) 20y SPY Drawdown (N=160)")
+    ax3.set_title("(c) 20y SPY Risk Overlay (N=160)")
     ax3.xaxis.set_major_locator(mdates.YearLocator(5))
     ax3.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax3.tick_params(axis="x", labelsize=6.0)
     ax3.grid(ls=":", alpha=0.4)
-    ax3.legend(loc="lower right", fontsize=4.8, frameon=True, framealpha=0.92)
+    ax3.legend(loc="lower right", fontsize=4.35, frameon=True, framealpha=0.93)
 
     plt.tight_layout(w_pad=0.85)
     fig.savefig(os.path.join(FIG_DIR, "fig6_shadow_greenbook_lupi.pdf"), bbox_inches="tight")
@@ -596,7 +594,7 @@ def make_fig6_shadow_greenbook() -> None:
 
 
 def make_fig7_shadow_gb_roc_and_districts() -> None:
-    """Figure 7 (Presentation & Supplementary): Exact OOS ROC Curves + 12-District Fed Macro-Lexicon Contrast."""
+    """Figure 7 (Presentation & Supplementary): Exact OOS ROC Curves (Sustained 2Q Slowdown) + 12-District Fed Macro-Lexicon Contrast."""
     v3_json = os.path.join(ROOT_DIR, "results", "shadow_greenbook_evaluation.json")
     if not os.path.exists(v3_json):
         return
@@ -605,32 +603,32 @@ def make_fig7_shadow_gb_roc_and_districts() -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 2.85), gridspec_kw={"width_ratios": [1.0, 1.25]})
 
-    # Panel (a): Exact OOS ROC Curves for Staff Slowdown (N=112)
-    rocs = v3["roc_curves"]["recession"]
-    rec_sys = v3["regime_classification"]["recession"]["systems"]
+    # Panel (a): Exact OOS ROC Curves for Sustained 2Q Staff Slowdown (N=112)
+    rocs = v3["roc_curves"]["sustained_slow"]
+    sus_sys = v3["regime_classification"]["sustained_slow"]["systems"]
     styles = [
-        ("ShadowGB_Full", "ShadowGB Full (12-Dist+Mkt)", "#0B3C5D", "-", 1.8),
+        ("ShadowGB_Blend50", "ShadowGB Blend50 (Late Fusion)", "#0B3C5D", "-", 1.9),
         ("ShadowGB_PureNLP", "ShadowGB Pure NLP (0 Market)", "#0E7C7B", "-", 1.6),
         ("NatSum", "National Summary Only", "#386CB0", "-.", 1.2),
         ("PureMkt", "Pure Market (12 Signals)", "#D95F02", "--", 1.3),
         ("Stale5yGB", "Stale 5y GB (RAG Proxy)", "#B2182B", ":", 1.3),
     ]
     for key, lbl, col, ls, lw in styles:
-        auc = rec_sys[key]["auroc"]
+        auc = sus_sys[key]["auroc"]
         ax1.plot(rocs[key]["fpr"], rocs[key]["tpr"], color=col, ls=ls, lw=lw, label=f"{lbl} ({auc:.3f})")
     ax1.plot([0, 1], [0, 1], color="#AAAAAA", lw=0.7, ls="--")
     ax1.set_xlabel("False Positive Rate")
     ax1.set_ylabel("True Positive Rate")
-    ax1.set_title("(a) OOS ROC: Staff Slowdown (gRGDP < 1.5%, N=112)")
+    ax1.set_title("(a) OOS ROC: Sustained 2Q Slowdown (N=112)")
     ax1.grid(ls=":", alpha=0.4)
-    ax1.legend(loc="lower right", fontsize=5.8, frameon=True, framealpha=0.94)
+    ax1.legend(loc="lower right", fontsize=5.6, frameon=True, framealpha=0.94)
 
     # Panel (b): 12-District Macro-Lexicon Slowdown Signal Strength (Growth Drop + Layoff Surge)
     prof = v3["district_macro_profile"]
     rows = sorted(prof.values(), key=lambda r: r["growth_lex_gap"])
     names = [r["name"] for r in rows]
     g_gaps = [r["growth_lex_gap"] for r in rows]
-    l_gaps = [r["labor_slack_gap"] * 4.0 for r in rows]  # scaled x4 to overlay cleanly per 1k words
+    l_gaps = [r["labor_slack_gap"] * 4.0 for r in rows]
     y = np.arange(len(rows))
     h = 0.37
     ax2.barh(y + h / 2, g_gaps, h, color="#0B3C5D", alpha=0.90, label="Growth Lexicon Drop (Exp − Slowdown, /1k words)")

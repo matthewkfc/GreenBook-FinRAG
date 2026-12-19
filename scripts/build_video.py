@@ -12,6 +12,7 @@ Usage:
 """
 
 import argparse
+import asyncio
 import io
 import json
 import os
@@ -19,6 +20,7 @@ import subprocess
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
+import edge_tts
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
@@ -359,37 +361,126 @@ def render_all_frames(scripts: List[Dict[str, Any]]) -> List[str]:
     return frame_paths
 
 
-def synthesize_slide_audio(scripts: List[Dict[str, Any]], voice: str = "Daniel", rate: int = 198) -> List[Tuple[str, float]]:
-    """Synthesizes broadcast-normalized 48kHz stereo WAV narration per slide using macOS Daniel voice."""
+# TED-Talk prosody profiles for Microsoft Azure Neural voice (en-US-AndrewMultilingualNeural):
+# Warm, friendly, human conversational tone with expressive fast storytelling & deliberate slow punchlines.
+TED_VOICE_DEFAULT = "en-US-AndrewMultilingualNeural"
+PROSODY_PROFILES: Dict[str, Tuple[str, str]] = {
+    "hook": ("+6%", "+2Hz"),       # Warm, energetic TED-Talk opening / rhetorical hook
+    "story": ("+9%", "+1Hz"),      # Brisk, engaging storytelling momentum
+    "explain": ("+2%", "+0Hz"),    # Natural, friendly conversational rhythm
+    "slow": ("-8%", "-1Hz"),       # Intentional slowdown for critical numbers & contrasts
+    "punchline": ("-12%", "-2Hz"), # Resonant, unhurried stage landing
+}
+
+
+async def _render_beat_mp3(text: str, out_mp3: str, voice: str, rate: str, pitch: str) -> None:
+    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+    await comm.save(out_mp3)
+
+
+async def _render_all_beats_parallel(
+    jobs: List[Tuple[str, str, str, str, str]],
+    max_concurrency: int = 8,
+) -> None:
+    sem = asyncio.Semaphore(max_concurrency)
+
+    async def _one(text: str, out_mp3: str, voice: str, rate: str, pitch: str) -> None:
+        if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1000:
+            return
+        async with sem:
+            for attempt in range(4):
+                try:
+                    await _render_beat_mp3(text, out_mp3, voice=voice, rate=rate, pitch=pitch)
+                    if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1000:
+                        return
+                except Exception:
+                    if attempt == 3:
+                        raise
+                    await asyncio.sleep(0.6 * (attempt + 1))
+
+    await asyncio.gather(*(_one(*j) for j in jobs))
+
+
+def _stitch_slide_beats(
+    beat_files: List[Tuple[str, int]],
+    out_wav: str,
+) -> float:
+    """Stitches a single slide's TED-Talk beats with intentional pauses + warm studio vocal EQ."""
+    inputs: List[str] = []
+    fc_parts: List[str] = []
+    concat_labels: List[str] = []
+    for i, (mp3_p, pause_ms) in enumerate(beat_files):
+        inputs.extend(["-i", mp3_p])
+        delay_clause = f"adelay={pause_ms}|{pause_ms}," if pause_ms > 0 else ""
+        fc_parts.append(
+            f"[{i}:a]silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,"
+            f"areverse,silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,"
+            f"{delay_clause}aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[b{i}]"
+        )
+        concat_labels.append(f"[b{i}]")
+
+    n_b = len(beat_files)
+    master_chain = (
+        f"{''.join(concat_labels)}concat=n={n_b}:v=0:a=1,"
+        "apad=pad_dur=0.60,"
+        "highpass=f=75,"
+        "equalizer=f=220:t=q:w=1.2:g=1.5,"
+        "equalizer=f=3200:t=q:w=1.5:g=1.2,"
+        "acompressor=threshold=-20dB:ratio=2.2:attack=12:release=140,"
+        "loudnorm=I=-16:TP=-1.5:LRA=9[aout]"
+    )
+    fc_parts.append(master_chain)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            *inputs,
+            "-filter_complex", ";".join(fc_parts),
+            "-map", "[aout]",
+            "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
+            out_wav,
+        ],
+        check=True,
+    )
+    dur_str = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", out_wav],
+        text=True,
+    ).strip()
+    return float(dur_str)
+
+
+def synthesize_slide_audio(scripts: List[Dict[str, Any]], voice: str = TED_VOICE_DEFAULT) -> List[Tuple[str, float]]:
+    """Synthesizes expressive TED-Talk 48kHz stereo WAV narration concurrently via AndrewMultilingualNeural."""
     os.makedirs(AUDIO_DIR, exist_ok=True)
-    out_audio: List[Tuple[str, float]] = []
+    jobs: List[Tuple[str, str, str, str, str]] = []
+    slide_beat_plans: List[Tuple[int, str, List[Tuple[str, int]]]] = []
+
     for sc in scripts:
         snum = sc["slide"]
-        text = sc["narration"].replace("—", ", ").replace("  ", " ")
-        # Insert crisp breath pauses after sentences for natural academic pacing
-        paced_text = text.replace(". ", ". [[slnc 200]] ")
-        raw_aiff = os.path.join(AUDIO_DIR, f"slide_{snum:02d}_raw.aiff")
-        norm_wav = os.path.join(AUDIO_DIR, f"slide_{snum:02d}.wav")
+        beat_dir = os.path.join(AUDIO_DIR, f"s{snum:02d}_beats")
+        os.makedirs(beat_dir, exist_ok=True)
+        beats = sc.get("beats") or [{"style": "explain", "pause_before_ms": 320, "text": sc["narration"]}]
+        bf_list: List[Tuple[str, int]] = []
+        for b_idx, beat in enumerate(beats):
+            style = str(beat.get("style", "explain"))
+            rate, pitch = PROSODY_PROFILES.get(style, ("+2%", "+0Hz"))
+            pause_ms = int(beat.get("pause_before_ms", 220 if b_idx > 0 else 320))
+            txt = str(beat["text"]).strip()
+            if not txt:
+                continue
+            mp3_path = os.path.join(beat_dir, f"b{b_idx:02d}_{style}.mp3")
+            jobs.append((txt, mp3_path, voice, rate, pitch))
+            bf_list.append((mp3_path, pause_ms))
+        slide_beat_plans.append((snum, sc["title"], bf_list))
 
-        subprocess.run(["say", "-v", voice, "-r", str(rate), "-o", raw_aiff, paced_text], check=True)
-        # Add clean 0.35s leading silence + 0.55s trailing breath + broadcast EQ & loudness normalization
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-v", "error",
-                "-i", raw_aiff,
-                "-af", "adelay=350|350,apad=pad_dur=0.55,highpass=f=85,lowpass=f=11000,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
-                norm_wav,
-            ],
-            check=True,
-        )
-        dur_str = subprocess.check_output(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", norm_wav],
-            text=True,
-        ).strip()
-        dur = float(dur_str)
+    print(f"[TTS] Synthesizing {len(jobs)} TED-Talk neural beats concurrently ({voice}, fast/slow cadence)...")
+    asyncio.run(_render_all_beats_parallel(jobs, max_concurrency=8))
+
+    out_audio: List[Tuple[str, float]] = []
+    for snum, stitle, bf_list in slide_beat_plans:
+        norm_wav = os.path.join(AUDIO_DIR, f"slide_{snum:02d}.wav")
+        dur = _stitch_slide_beats(bf_list, norm_wav)
         out_audio.append((norm_wav, dur))
-        print(f"  [AUDIO] Slide {snum:02d} ({sc['title']:26s}): {dur:5.2f}s")
+        print(f"  [AUDIO] Slide {snum:02d} ({stitle:26s}): {dur:5.2f}s ({len(bf_list)} prosody beats)")
     return out_audio
 
 
