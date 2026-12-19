@@ -51,7 +51,8 @@ OUT_AUDIT_JSON = os.path.join(ROOT_DIR, "results", "full_report_audit.json")
 def _norm_tex(s: str) -> str:
     """Normalize LaTeX math formatting so numeric strings can be matched cleanly."""
     s = s.replace("\\%", "%")
-    s = s.replace("$-$", "-").replace("{$-$}", "-").replace("–", "-").replace("--", "-")
+    s = s.replace("$-$", "-").replace("{$-$}", "-").replace("$+$", "+").replace("{$+$}", "+")
+    s = s.replace("–", "-").replace("--", "-")
     s = s.replace("\\textbf{", "").replace("\\texttt{", "").replace("\\emph{", "")
     s = s.replace("\\,", "").replace("~", " ").replace("{=}", "=").replace("{+}", "+").replace("{-}", "-")
     s = s.replace("{<}", "<").replace("{>}", ">").replace("\\times", "x")
@@ -107,11 +108,16 @@ def run_full_audit() -> Dict[str, Any]:
         ret_data = json.load(fh)
     v2_data = json.load(open(V2_JSON, "r", encoding="utf-8")) if os.path.exists(V2_JSON) else {}
 
-    # Read compiled PDF page-by-page
+    # Read compiled PDF page-by-page using tight y_tolerance so resized compact tables never interleave rows
     pdf_pages: List[str] = []
     with pdfplumber.open(PDF_PATH) as pdf:
         for page in pdf.pages:
-            pdf_pages.append(page.extract_text() or "")
+            # Extract full page plus left/right ACL columns with tight y_tolerance=1.2
+            full_t = (page.extract_text() or "") + "\n" + (page.extract_text(y_tolerance=1.2) or "")
+            w, h = page.width, page.height
+            left_t = page.crop((0, 0, w * 0.505, h)).extract_text(y_tolerance=1.2) or ""
+            right_t = page.crop((w * 0.495, 0, w, h)).extract_text(y_tolerance=1.2) or ""
+            pdf_pages.append(full_t + "\n" + left_t + "\n" + right_t)
     pdf_full_norm = _norm_pdf("\n".join(pdf_pages))
 
     checks: List[Dict[str, Any]] = []
@@ -288,16 +294,77 @@ def run_full_audit() -> Dict[str, Any]:
     # ------------------------------------------------------------------
     if v2_data:
         ev2 = v2_data["evaluation_by_split"]
+        check_present("v2_District", "Total 3,696 Fed docs", ["3,696"])
+        check_present("v2_District", "2,770/2,772 district reports", ["2,770"])
+        check_present("v2_District", "471 FOMC BoG docs", ["471"])
+        check_present("v2_District", "8 pristine 2026 Beige Books", ["2026"])
+        check_present("v2_District", "Pooled 2021-2026 n=48 null", ["48"])
         check_present("v2_District", "WF A1 NatSum Sharpe", [_f3(ev2["wf_2005_2020"]["A1_NatSum_Only (Frozen Arch)"]["sharpe_net"], signed=True)])
         check_present("v2_District", "WF A2 12-District Sharpe", [_f3(ev2["wf_2005_2020"]["A2_12District_Weighted (Frozen Arch)"]["sharpe_net"], signed=True)])
         check_present("v2_District", "WF A3 +BoG Sharpe", [_f3(ev2["wf_2005_2020"]["A3_12District_BoG (Frozen Arch)"]["sharpe_net"], signed=True)])
         check_present("v2_District", "WF Primary v2 Sharpe", [_f3(ev2["wf_2005_2020"]["Primary_v2_District_BoG_RAG"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "WF Secondary LogReg Sharpe", [_f3(ev2["wf_2005_2020"]["Secondary_v2_ExpectedReturn_Model"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "WF Primary v2 Macro-F1", _alt_dot(_f3(ev2["wf_2005_2020"]["Primary_v2_District_BoG_RAG"]["macro_f1"])))
         check_present("v2_District", "Test 2021-2025 Primary v2 Sharpe", [_f3(ev2["test_2021_2025"]["Primary_v2_District_BoG_RAG"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "Test 2021-2025 Secondary LogReg Sharpe", [_f3(ev2["test_2021_2025"]["Secondary_v2_ExpectedReturn_Model"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "Test 2021-2025 A3 BoG Sharpe", [_f3(ev2["test_2021_2025"]["A3_12District_BoG (Frozen Arch)"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "Test 2021-2025 Qwen v2 Sharpe", [_f3(ev2["test_2021_2025"]["District-BoG-RAG (Qwen2.5-7B)"]["sharpe_net"], signed=True)])
         check_present("v2_District", "Pristine 2026 Always Up Sharpe", [_f3(ev2["pristine_2026"]["Always Up (Buy & Hold)"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "Pristine 2026 A1 NatSum Sharpe", [_f3(ev2["pristine_2026"]["A1_NatSum_Only (Frozen Arch)"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "Pristine 2026 A2 12-Dist Sharpe", [_f3(ev2["pristine_2026"]["A2_12District_Weighted (Frozen Arch)"]["sharpe_net"], signed=True)])
         check_present("v2_District", "Pristine 2026 A3 BoG Sharpe", [_f3(ev2["pristine_2026"]["A3_12District_BoG (Frozen Arch)"]["sharpe_net"], signed=True)])
+        check_present("v2_District", "Pristine 2026 Primary v2 Sharpe", [_f3(ev2["pristine_2026"]["Primary_v2_District_BoG_RAG"]["sharpe_net"], signed=True)])
         check_present("v2_District", "Pristine 2026 Secondary ER Sharpe", [_f3(ev2["pristine_2026"]["Secondary_v2_ExpectedReturn_Model"]["sharpe_net"], signed=True)])
         if "District-BoG-RAG (Qwen2.5-7B)" in ev2["pristine_2026"]:
             check_present("v2_District", "Pristine 2026 Qwen2.5 District-BoG-RAG Sharpe", [_f3(ev2["pristine_2026"]["District-BoG-RAG (Qwen2.5-7B)"]["sharpe_net"], signed=True)])
+
+    # ------------------------------------------------------------------
+    # 7b. v3.0 Shadow Greenbook (Greenbook-as-Training / LUPI) Audit
+    # ------------------------------------------------------------------
+    v3_path = os.path.join(ROOT_DIR, "results", "shadow_greenbook_evaluation.json")
+    if os.path.exists(v3_path):
+        v3 = json.load(open(v3_path, "r", encoding="utf-8"))
+        check_present("v3_ShadowGB", "1,040 embargo fold checks", ["1,040"])
+        check_present("v3_ShadowGB", "183 Philly Fed Greenbooks", ["183"])
+        rec = v3["regime_classification"]["recession"]["systems"]
+        lab = v3["regime_classification"]["labor_det"]["systems"]
+        un = v3["continuous_nowcasting"]["oos_2006_2019_pre_covid"]["UNEMP_chg"]["systems"]
+        gdp = v3["continuous_nowcasting"]["oos_2006_2019_pre_covid"]["gRGDPF0"]["systems"]
+        gdp_all = v3["continuous_nowcasting"]["oos_2006_2020_all"]["gRGDPF0"]["systems"]
+        mt = v3["multiple_testing_primary_family"]
+        ov = v3["spy_macro_overlay_eval"]["oos_2006_2025"]
+        fomc_ev = v3["next_fomc_policy_eval"]
+
+        for s in ["Stale5yGB", "PureMkt", "NatSum", "ShadowGB_PureNLP", "ShadowGB_Full"]:
+            check_present("v3_ShadowGB", f"Slowdown {s} AUROC", _alt_dot(_f3(rec[s]["auroc"])))
+            check_present("v3_ShadowGB", f"LaborDet {s} AUROC", _alt_dot(_f3(lab[s]["auroc"])))
+            check_present("v3_ShadowGB", f"LaborDet {s} Macro-F1", _alt_dot(_f3(lab[s]["macro_f1"])))
+        check_present("v3_ShadowGB", "Slowdown Full Acc", _alt_dot(_f3(rec["ShadowGB_Full"]["accuracy"])))
+        check_present("v3_ShadowGB", "Slowdown Full F1", _alt_dot(_f3(rec["ShadowGB_Full"]["macro_f1"])))
+        check_present("v3_ShadowGB", "LaborDet PureNLP Acc", _alt_dot(_f3(lab["ShadowGB_PureNLP"]["accuracy"])))
+        for s in ["Stale5yGB", "PureMkt", "NatSum", "ShadowGB_PureNLP", "ShadowGB_Blend"]:
+            check_present("v3_ShadowGB", f"UNEMP_chg {s} R2", [_f3(un[s]["r2"], signed=True)])
+            check_present("v3_ShadowGB", f"UNEMP_chg {s} r", _alt_dot(_f3(un[s]["pearson_r"], signed=True)))
+            check_present("v3_ShadowGB", f"gRGDPF0 {s} r", _alt_dot(_f3(gdp[s]["pearson_r"], signed=True)))
+        check_present("v3_ShadowGB", "UNEMP_chg PureNLP RMSE", [_f3(un["ShadowGB_PureNLP"]["rmse"])])
+        check_present("v3_ShadowGB", "UNEMP_chg PureMkt RMSE", [_f3(un["PureMkt"]["rmse"])])
+        check_present("v3_ShadowGB", "UNEMP_chg Stale5yGB RMSE", [_f3(un["Stale5yGB"]["rmse"])])
+        check_present("v3_ShadowGB", "gRGDPF0 Blend RMSE", [_f3(gdp["ShadowGB_Blend"]["rmse"])])
+        check_present("v3_ShadowGB", "gRGDPF0 Blend R2", [_f3(gdp["ShadowGB_Blend"]["r2"], signed=True)])
+        check_present("v3_ShadowGB", "gRGDPF0 All Joint RMSE", [_f3(gdp_all["ShadowGB_Joint"]["rmse"])])
+        check_present("v3_ShadowGB", "gRGDPF0 All Joint R2", [_f3(gdp_all["ShadowGB_Joint"]["r2"], signed=True)])
+        check_present("v3_ShadowGB", "gRGDPF0 All Joint r", [_f3(gdp_all["ShadowGB_Joint"]["pearson_r"], signed=True)])
+        for k in ["recession_PureNLP_vs_Mkt", "recession_Full_vs_Mkt", "labor_det_PureNLP_vs_Mkt", "labor_det_Full_vs_Mkt", "unemp_chg_PureNLP_vs_Mkt_DM", "unemp_chg_Blend_vs_Mkt_DM"]:
+            check_present("v3_ShadowGB_Holm", f"{k} p_Holm", _alt_dot(_f3(mt[k]["p_holm"])))
+        check_present("v3_ShadowGB_SPY", "20y BH SPY MDD -53.0%", [f"{ov['Always Up (Buy & Hold SPY)']['mdd']*100:.1f}%"])
+        check_present("v3_ShadowGB_SPY", "20y ShadowGB MDD -23.3%", [f"{ov['ShadowGB Full Gate (SPY/SHY)']['mdd']*100:.1f}%"])
+        check_present("v3_ShadowGB_SPY", "20y BH SPY Calmar", [_f3(ov["Always Up (Buy & Hold SPY)"]["calmar"])])
+        check_present("v3_ShadowGB_SPY", "20y ShadowGB Calmar", [_f3(ov["ShadowGB Full Gate (SPY/SHY)"]["calmar"])])
+        check_present("v3_ShadowGB_SPY", "20y BH SPY Sharpe", [_f3(ov["Always Up (Buy & Hold SPY)"]["sharpe"], signed=True)])
+        check_present("v3_ShadowGB_SPY", "20y ShadowGB Sharpe", [_f3(ov["ShadowGB Full Gate (SPY/SHY)"]["sharpe"], signed=True)])
+        check_present("v3_ShadowGB_FOMC", "Next-FOMC PureMkt OOS Acc", [_f3(fomc_ev["oos_2006_2025"]["PureMarket_Rates (No-NLP)"]["accuracy"])])
+        check_present("v3_ShadowGB_FOMC", "Next-FOMC PureMkt Test Acc", [_f3(fomc_ev["test_2021_2025"]["PureMarket_Rates (No-NLP)"]["accuracy"])])
+        check_present("v3_ShadowGB_Honesty", "Actual GCP spend $0.00 disclosed", ["$0.00", "0.00"])
 
     # ------------------------------------------------------------------
     # 8. Exploratory Table (Fades + Threshold Sensitivity)

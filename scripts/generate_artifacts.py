@@ -1,12 +1,16 @@
-"""Generate all 4 publication-quality ACL figures and verified LaTeX table numbers
-directly from results/evaluation_metrics.json and data/processed/v1/processed_dataset.csv.
+"""Generate all 7 publication-quality ACL & presentation figures and verified LaTeX table numbers
+directly from results/{evaluation_metrics,district_nlp_evaluation,shadow_greenbook_evaluation}.json
+and data/processed/{v1,v3}/.
 
 Outputs:
-  - report/figures/fig1_timeline.pdf             (+ .png preview)
-  - report/figures/fig2_heldout_ci.pdf           (+ .png preview)
-  - report/figures/fig3_retrieval_benchmarks.pdf (+ .png preview)
-  - report/figures/fig4_event_study_infogap.pdf  (+ .png preview)
-  - report/tables/generated_numbers.json         (single-source verification table)
+  - report/figures/fig1_timeline.pdf                  (+ .png preview)
+  - report/figures/fig2_heldout_ci.pdf                (+ .png preview)
+  - report/figures/fig3_retrieval_benchmarks.pdf      (+ .png preview)
+  - report/figures/fig4_event_study_infogap.pdf       (+ .png preview)
+  - report/figures/fig5_district_weights_and_v2.pdf   (+ .png preview)
+  - report/figures/fig6_shadow_greenbook_lupi.pdf     (+ .png preview)
+  - report/figures/fig7_shadow_gb_roc_and_districts.pdf (+ .png preview)
+  - report/tables/generated_numbers.json              (single-source verification table)
 """
 
 import json
@@ -473,6 +477,180 @@ def make_fig5_district_v2(metrics: dict) -> None:
     plt.close(fig)
 
 
+def make_fig6_shadow_greenbook() -> None:
+    """Figure 6 (v3.0 Hero): Greenbook-as-Training (Shadow Greenbook LUPI) —
+    (a) Embargo-safe AUROC vs Stale 5y GB & Pure Market,
+    (b) Real-Time Out-of-Sample Staff UNEMP_chg Recovery (2006-2019) + Live 2021-2026 Shadow Trajectory,
+    (c) 20-Year Single-Asset SPY Underwater Drawdown (Buy & Hold -53.0% vs ShadowGB Overlay -23.3%)."""
+    v3_json = os.path.join(ROOT_DIR, "results", "shadow_greenbook_evaluation.json")
+    v3_csv = os.path.join(ROOT_DIR, "data", "processed", "v3", "shadow_greenbook_panel.csv")
+    if not (os.path.exists(v3_json) and os.path.exists(v3_csv)):
+        return
+    with open(v3_json, "r", encoding="utf-8") as fh:
+        v3 = json.load(fh)
+    df = pd.read_csv(v3_csv)
+    df["pub_dt"] = pd.to_datetime(df["public_release_date"])
+
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.4, 2.38), gridspec_kw={"width_ratios": [1.08, 1.25, 1.07]})
+
+    # Panel (a): AUROC comparison with 95% CIs
+    rec = v3["regime_classification"]["recession"]["systems"]
+    lab = v3["regime_classification"]["labor_det"]["systems"]
+    mt = v3["multiple_testing_primary_family"]
+    models = [
+        ("Stale 5y\nGB RAG", "Stale5yGB"),
+        ("Pure Mkt\n(No-NLP)", "PureMkt"),
+        ("NatSum\nOnly", "NatSum"),
+        ("SGB\nPure NLP", "ShadowGB_PureNLP"),
+        ("SGB\nFull", "ShadowGB_Full"),
+    ]
+    x = np.arange(len(models))
+    bw = 0.36
+    rec_v = [rec[k]["auroc"] for _, k in models]
+    lab_v = [lab[k]["auroc"] for _, k in models]
+    rec_lo = [max(0.0, rec[k]["auroc"] - rec[k]["auroc_ci95"][0]) for _, k in models]
+    rec_hi = [max(0.0, rec[k]["auroc_ci95"][1] - rec[k]["auroc"]) for _, k in models]
+    lab_lo = [max(0.0, lab[k]["auroc"] - lab[k]["auroc_ci95"][0]) for _, k in models]
+    lab_hi = [max(0.0, lab[k]["auroc_ci95"][1] - lab[k]["auroc"]) for _, k in models]
+
+    ax1.bar(x - bw / 2, rec_v, bw, yerr=[rec_lo, rec_hi], capsize=2.0, error_kw={"lw": 0.7, "ecolor": "#333"},
+            color="#0B3C5D", alpha=0.92, label="Staff Slowdown (N=112)")
+    ax1.bar(x + bw / 2, lab_v, bw, yerr=[lab_lo, lab_hi], capsize=2.0, error_kw={"lw": 0.7, "ecolor": "#333"},
+            color="#0E7C7B", alpha=0.88, label="Staff Labor Det. (N=120)")
+    ax1.axhline(0.50, color="#999999", lw=0.75, ls=":")
+    # Annotate top ShadowGB values & Holm significance cleanly above error bars
+    ax1.text(4 - bw / 2, rec["ShadowGB_Full"]["auroc"] + rec_hi[4] + 0.018,
+             ".909**", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color="#0B3C5D")
+    ax1.text(3 + bw / 2 + 0.04, lab["ShadowGB_PureNLP"]["auroc"] + lab_hi[3] + 0.018,
+             ".784**", ha="center", va="bottom", fontsize=5.7, fontweight="bold", color="#0E7C7B")
+    ax1.text(0 - bw / 2, rec["Stale5yGB"]["auroc"] + rec_hi[0] + 0.015,
+             ".544", ha="center", va="bottom", fontsize=5.3, color="#666")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([lbl for lbl, _ in models], fontsize=5.8)
+    ax1.set_ylim(0.35, 1.09)
+    ax1.set_ylabel("Out-of-Sample AUROC (95% CI)")
+    ax1.set_title("(a) Greenbook-as-Teacher AUROC")
+    ax1.grid(axis="y", ls=":", alpha=0.4)
+    ax1.legend(loc="lower right", fontsize=5.3, frameon=True, framealpha=0.92)
+
+    # Panel (b): Real-Time UNEMP_chg Recovery (2006-2019 Truth vs Pure-NLP ShadowGB) + Live 2021-2026 Forecast
+    sub_pre = df[(df["pub_dt"] >= "2006-01-01") & (df["pub_dt"] <= "2019-12-31")].copy()
+    sub_live = df[df["pub_dt"] >= "2021-01-01"].copy()
+    un_stats = v3["continuous_nowcasting"]["oos_2006_2019_pre_covid"]["UNEMP_chg"]["systems"]
+    r_nlp = un_stats["ShadowGB_PureNLP"]["pearson_r"]
+    r2_nlp = un_stats["ShadowGB_PureNLP"]["r2"]
+    r_mkt = un_stats["PureMkt"]["pearson_r"]
+
+    ax2.plot(sub_pre["pub_dt"], sub_pre["gb_true_UNEMP_chg"], color="#111111", lw=1.25, label="Actual Fed GB (embargoed)")
+    ax2.plot(sub_pre["pub_dt"], sub_pre["v3_UNEMP_chg_ShadowGB_PureNLP"], color="#0E7C7B", lw=1.15,
+             label=f"ShadowGB Pure NLP (r={r_nlp:+.2f}, R²={r2_nlp:+.2f})")
+    ax2.plot(sub_pre["pub_dt"], sub_pre["v3_UNEMP_chg_PureMkt"], color="#999999", lw=0.85, ls="--",
+             label=f"Pure Market (r={r_mkt:+.2f})")
+    ax2.plot(sub_live["pub_dt"], sub_live["v3_UNEMP_chg_ShadowGB_PureNLP"], color="#D95F02", lw=1.2,
+             label="Live ShadowGB (2021–26, unseen)")
+    ax2.axvspan(pd.Timestamp("2021-01-01"), pd.Timestamp("2026-12-31"), color="#FEF3E6", alpha=0.65, zorder=0)
+    ax2.axhline(0.0, color="#444", lw=0.6, ls=":")
+    ax2.text(pd.Timestamp("2023-11-01"), -0.34, "Embargoed\n2021–26 GBs", ha="center", va="center", fontsize=5.2, color="#A04000", fontweight="bold")
+    ax2.set_ylim(-0.48, 1.20)
+    ax2.set_ylabel("Quarterly ΔUnemp (pp)")
+    ax2.set_title("(b) Real-Time Staff Labor Nowcast")
+    ax2.xaxis.set_major_locator(mdates.YearLocator(4))
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    ax2.tick_params(axis="x", labelsize=6.0)
+    ax2.grid(ls=":", alpha=0.4)
+    ax2.legend(loc="upper right", fontsize=4.8, frameon=True, framealpha=0.92)
+
+    # Panel (c): 20-Year Single-Asset SPY Underwater Drawdown (2006-2025, N=160)
+    curves = v3["spy_curves_20y"]
+    c_bh = curves["Always Up (Buy & Hold SPY)"]
+    c_sg = curves["ShadowGB Full Gate (SPY/SHY)"]
+    c_mk = curves["PureMkt Stress Gate (Cash)"]
+    dts = pd.to_datetime(c_bh["dates"])
+    dd_bh = np.asarray(c_bh["drawdown"]) * 100.0
+    dd_sg = np.asarray(c_sg["drawdown"]) * 100.0
+    dd_mk = np.asarray(c_mk["drawdown"]) * 100.0
+    ov20 = v3["spy_macro_overlay_eval"]["oos_2006_2025"]
+    mdd_bh = ov20["Always Up (Buy & Hold SPY)"]["mdd"] * 100.0
+    mdd_sg = ov20["ShadowGB Full Gate (SPY/SHY)"]["mdd"] * 100.0
+    cal_bh = ov20["Always Up (Buy & Hold SPY)"]["calmar"]
+    cal_sg = ov20["ShadowGB Full Gate (SPY/SHY)"]["calmar"]
+
+    ax3.fill_between(dts, dd_bh, 0.0, color="#B2182B", alpha=0.20)
+    ax3.plot(dts, dd_bh, color="#B2182B", lw=1.0, label=f"Buy & Hold SPY (MDD {mdd_bh:.1f}%, Cal {cal_bh:.2f})")
+    ax3.plot(dts, dd_mk, color="#7F7F7F", lw=0.85, ls="--", label=f"PureMkt Gate (MDD {ov20['PureMkt Stress Gate (Cash)']['mdd']*100:.1f}%)")
+    ax3.fill_between(dts, dd_sg, 0.0, color="#0E7C7B", alpha=0.26)
+    ax3.plot(dts, dd_sg, color="#0E7C7B", lw=1.2, label=f"ShadowGB Overlay (MDD {mdd_sg:.1f}%, Cal {cal_sg:.2f})")
+    ax3.set_ylim(-58.0, 4.0)
+    ax3.set_ylabel("Underwater Drawdown (%)")
+    ax3.set_title("(c) 20y SPY Drawdown (N=160)")
+    ax3.xaxis.set_major_locator(mdates.YearLocator(5))
+    ax3.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    ax3.tick_params(axis="x", labelsize=6.0)
+    ax3.grid(ls=":", alpha=0.4)
+    ax3.legend(loc="lower right", fontsize=4.8, frameon=True, framealpha=0.92)
+
+    plt.tight_layout(w_pad=0.85)
+    fig.savefig(os.path.join(FIG_DIR, "fig6_shadow_greenbook_lupi.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(FIG_DIR, "fig6_shadow_greenbook_lupi.png"), bbox_inches="tight", dpi=260)
+    plt.close(fig)
+
+
+def make_fig7_shadow_gb_roc_and_districts() -> None:
+    """Figure 7 (Presentation & Supplementary): Exact OOS ROC Curves + 12-District Fed Macro-Lexicon Contrast."""
+    v3_json = os.path.join(ROOT_DIR, "results", "shadow_greenbook_evaluation.json")
+    if not os.path.exists(v3_json):
+        return
+    with open(v3_json, "r", encoding="utf-8") as fh:
+        v3 = json.load(fh)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 2.85), gridspec_kw={"width_ratios": [1.0, 1.25]})
+
+    # Panel (a): Exact OOS ROC Curves for Staff Slowdown (N=112)
+    rocs = v3["roc_curves"]["recession"]
+    rec_sys = v3["regime_classification"]["recession"]["systems"]
+    styles = [
+        ("ShadowGB_Full", "ShadowGB Full (12-Dist+Mkt)", "#0B3C5D", "-", 1.8),
+        ("ShadowGB_PureNLP", "ShadowGB Pure NLP (0 Market)", "#0E7C7B", "-", 1.6),
+        ("NatSum", "National Summary Only", "#386CB0", "-.", 1.2),
+        ("PureMkt", "Pure Market (12 Signals)", "#D95F02", "--", 1.3),
+        ("Stale5yGB", "Stale 5y GB (RAG Proxy)", "#B2182B", ":", 1.3),
+    ]
+    for key, lbl, col, ls, lw in styles:
+        auc = rec_sys[key]["auroc"]
+        ax1.plot(rocs[key]["fpr"], rocs[key]["tpr"], color=col, ls=ls, lw=lw, label=f"{lbl} ({auc:.3f})")
+    ax1.plot([0, 1], [0, 1], color="#AAAAAA", lw=0.7, ls="--")
+    ax1.set_xlabel("False Positive Rate")
+    ax1.set_ylabel("True Positive Rate")
+    ax1.set_title("(a) OOS ROC: Staff Slowdown (gRGDP < 1.5%, N=112)")
+    ax1.grid(ls=":", alpha=0.4)
+    ax1.legend(loc="lower right", fontsize=5.8, frameon=True, framealpha=0.94)
+
+    # Panel (b): 12-District Macro-Lexicon Slowdown Signal Strength (Growth Drop + Layoff Surge)
+    prof = v3["district_macro_profile"]
+    rows = sorted(prof.values(), key=lambda r: r["growth_lex_gap"])
+    names = [r["name"] for r in rows]
+    g_gaps = [r["growth_lex_gap"] for r in rows]
+    l_gaps = [r["labor_slack_gap"] * 4.0 for r in rows]  # scaled x4 to overlay cleanly per 1k words
+    y = np.arange(len(rows))
+    h = 0.37
+    ax2.barh(y + h / 2, g_gaps, h, color="#0B3C5D", alpha=0.90, label="Growth Lexicon Drop (Exp − Slowdown, /1k words)")
+    ax2.barh(y - h / 2, l_gaps, h, color="#D95F02", alpha=0.86, label="Layoff/Slack Surge ×4 (Slowdown − Exp, /1k words)")
+    for yi, gv in zip(y, g_gaps):
+        ax2.text(gv + 0.15, yi + h / 2, f"{gv:+.1f}", va="center", ha="left", fontsize=5.6, color="#0B3C5D")
+    ax2.set_yticks(y)
+    ax2.set_yticklabels(names, fontsize=6.6)
+    ax2.set_xlim(0, max(max(g_gaps), max(l_gaps)) + 2.4)
+    ax2.set_xlabel("Lexicon Contrast Intensity (per 1,000 Words)")
+    ax2.set_title("(b) 12-District Macro Signal Contrast (1998–2020)")
+    ax2.grid(axis="x", ls=":", alpha=0.4)
+    ax2.legend(loc="lower right", fontsize=5.4, frameon=True, framealpha=0.94)
+
+    plt.tight_layout(w_pad=1.0)
+    fig.savefig(os.path.join(FIG_DIR, "fig7_shadow_gb_roc_and_districts.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(FIG_DIR, "fig7_shadow_gb_roc_and_districts.png"), bbox_inches="tight", dpi=260)
+    plt.close(fig)
+
+
 def export_verified_summary(metrics: dict) -> None:
     os.makedirs(TABLE_DIR, exist_ok=True)
     ho = metrics["heldout_test_28y"]
@@ -529,8 +707,10 @@ def main() -> None:
     make_fig3_retrieval(metrics)
     make_fig4_event_study(metrics)
     make_fig5_district_v2(metrics)
+    make_fig6_shadow_greenbook()
+    make_fig7_shadow_gb_roc_and_districts()
     export_verified_summary(metrics)
-    print(f"Generated 5 ACL figures in {FIG_DIR} and verified numbers in {TABLE_DIR}.")
+    print(f"Generated 7 ACL & presentation figures in {FIG_DIR} and verified numbers in {TABLE_DIR}.")
 
 
 if __name__ == "__main__":

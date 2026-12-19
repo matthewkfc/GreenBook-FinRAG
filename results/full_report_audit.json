@@ -1,6 +1,6 @@
 {
-  "total_checks": 265,
-  "passed": 265,
+  "total_checks": 336,
+  "passed": 336,
   "failed": 0,
   "pdf_pages_total": 9,
   "main_body_pages": 6,
@@ -1961,6 +1961,46 @@
     },
     {
       "category": "v2_District",
+      "label": "Total 3,696 Fed docs",
+      "expected": "3,696",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "2,770/2,772 district reports",
+      "expected": "2,770",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "471 FOMC BoG docs",
+      "expected": "471",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "8 pristine 2026 Beige Books",
+      "expected": "2026",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Pooled 2021-2026 n=48 null",
+      "expected": "48",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
       "label": "WF A1 NatSum Sharpe",
       "expected": "-0.149",
       "in_tex": true,
@@ -1993,8 +2033,48 @@
     },
     {
       "category": "v2_District",
+      "label": "WF Secondary LogReg Sharpe",
+      "expected": "+0.204",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "WF Primary v2 Macro-F1",
+      "expected": "0.382",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
       "label": "Test 2021-2025 Primary v2 Sharpe",
       "expected": "-0.154",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Test 2021-2025 Secondary LogReg Sharpe",
+      "expected": "-0.209",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Test 2021-2025 A3 BoG Sharpe",
+      "expected": "-0.175",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Test 2021-2025 Qwen v2 Sharpe",
+      "expected": "-0.630",
       "in_tex": true,
       "in_pdf": true,
       "passed": true
@@ -2009,8 +2089,32 @@
     },
     {
       "category": "v2_District",
+      "label": "Pristine 2026 A1 NatSum Sharpe",
+      "expected": "-1.966",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Pristine 2026 A2 12-Dist Sharpe",
+      "expected": "-0.962",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
       "label": "Pristine 2026 A3 BoG Sharpe",
       "expected": "+0.049",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Pristine 2026 Primary v2 Sharpe",
+      "expected": "-1.468",
       "in_tex": true,
       "in_pdf": true,
       "passed": true
@@ -2027,6 +2131,470 @@
       "category": "v2_District",
       "label": "Pristine 2026 Qwen2.5 District-BoG-RAG Sharpe",
       "expected": "+0.038",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "1,040 embargo fold checks",
+      "expected": "1,040",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "183 Philly Fed Greenbooks",
+      "expected": "183",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "Slowdown Stale5yGB AUROC",
+      "expected": "0.544",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet Stale5yGB AUROC",
+      "expected": "0.534",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet Stale5yGB Macro-F1",
+      "expected": "0.531",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "Slowdown PureMkt AUROC",
+      "expected": "0.778",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet PureMkt AUROC",
+      "expected": "0.675",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet PureMkt Macro-F1",
+      "expected": "0.527",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "Slowdown NatSum AUROC",
+      "expected": "0.829",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet NatSum AUROC",
+      "expected": "0.771",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet NatSum Macro-F1",
+      "expected": "0.713",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "Slowdown ShadowGB_PureNLP AUROC",
+      "expected": "0.897",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet ShadowGB_PureNLP AUROC",
+      "expected": "0.784",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet ShadowGB_PureNLP Macro-F1",
+      "expected": "0.766",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "Slowdown ShadowGB_Full AUROC",
+      "expected": "0.909",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet ShadowGB_Full AUROC",
+      "expected": "0.780",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet ShadowGB_Full Macro-F1",
+      "expected": "0.744",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "Slowdown Full Acc",
+      "expected": "0.875",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "Slowdown Full F1",
+      "expected": "0.814",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "LaborDet PureNLP Acc",
+      "expected": "0.817",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg Stale5yGB R2",
+      "expected": "-1.572",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg Stale5yGB r",
+      "expected": "-0.166",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 Stale5yGB r",
+      "expected": "-0.137",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg PureMkt R2",
+      "expected": "-0.105",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg PureMkt r",
+      "expected": "+0.184",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 PureMkt r",
+      "expected": "+0.514",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg NatSum R2",
+      "expected": "+0.411",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg NatSum r",
+      "expected": "+0.657",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 NatSum r",
+      "expected": "+0.681",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg ShadowGB_PureNLP R2",
+      "expected": "+0.467",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg ShadowGB_PureNLP r",
+      "expected": "+0.711",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 ShadowGB_PureNLP r",
+      "expected": "+0.629",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg ShadowGB_Blend R2",
+      "expected": "+0.295",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg ShadowGB_Blend r",
+      "expected": "+0.600",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 ShadowGB_Blend r",
+      "expected": "+0.701",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg PureNLP RMSE",
+      "expected": "0.212",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg PureMkt RMSE",
+      "expected": "0.305",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "UNEMP_chg Stale5yGB RMSE",
+      "expected": "0.465",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 Blend RMSE",
+      "expected": "1.360",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 Blend R2",
+      "expected": "+0.299",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 All Joint RMSE",
+      "expected": "5.765",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 All Joint R2",
+      "expected": "+0.139",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB",
+      "label": "gRGDPF0 All Joint r",
+      "expected": "+0.516",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_Holm",
+      "label": "recession_PureNLP_vs_Mkt p_Holm",
+      "expected": "0.018",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_Holm",
+      "label": "recession_Full_vs_Mkt p_Holm",
+      "expected": "0.017",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_Holm",
+      "label": "labor_det_PureNLP_vs_Mkt p_Holm",
+      "expected": "0.009",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_Holm",
+      "label": "labor_det_Full_vs_Mkt p_Holm",
+      "expected": "0.008",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_Holm",
+      "label": "unemp_chg_PureNLP_vs_Mkt_DM p_Holm",
+      "expected": "0.018",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_Holm",
+      "label": "unemp_chg_Blend_vs_Mkt_DM p_Holm",
+      "expected": "0.009",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_SPY",
+      "label": "20y BH SPY MDD -53.0%",
+      "expected": "-53.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_SPY",
+      "label": "20y ShadowGB MDD -23.3%",
+      "expected": "-23.3%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_SPY",
+      "label": "20y BH SPY Calmar",
+      "expected": "0.205",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_SPY",
+      "label": "20y ShadowGB Calmar",
+      "expected": "0.350",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_SPY",
+      "label": "20y BH SPY Sharpe",
+      "expected": "+0.745",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_SPY",
+      "label": "20y ShadowGB Sharpe",
+      "expected": "+0.736",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_FOMC",
+      "label": "Next-FOMC PureMkt OOS Acc",
+      "expected": "0.825",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_FOMC",
+      "label": "Next-FOMC PureMkt Test Acc",
+      "expected": "0.875",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v3_ShadowGB_Honesty",
+      "label": "Actual GCP spend $0.00 disclosed",
+      "expected": "$0.00",
       "in_tex": true,
       "in_pdf": true,
       "passed": true

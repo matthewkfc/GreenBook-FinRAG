@@ -1,5 +1,5 @@
 {
-  "manifest_generated_utc": "2026-12-19T07:53:04.814698+00:00",
+  "manifest_generated_utc": "2026-12-19T11:53:49.827188+00:00",
   "project": "GreenBook-FinRAG",
   "authors": [
     "Matthew Cheng (Cheng Kam Fung)",
@@ -7,9 +7,9 @@
     "Huahui Wu"
   ],
   "git": {
-    "head_commit": "dfc46fd725d9014ed86d773a2e405aecba1f4287",
+    "head_commit": "c6adfe7dce5035cc14277516c50498b8ca1b5c0e",
     "branch": "main",
-    "remote_origin": "https://github.com/hellobroiamsohandsome/GreenBook-FinRAG.git",
+    "remote_origin": "https://github.com/matthewkfc/GreenBook-FinRAG.git",
     "canonical_github_url": "https://github.com/matthewkfc/GreenBook-FinRAG"
   },
   "cloud_architecture": {
@@ -259,7 +259,7 @@
     "evaluation_metrics_json": {
       "path": "results/evaluation_metrics.json",
       "exists": true,
-      "sha256": "58b4b13514536d694711c6214674dd50258e5dde53c173776c528551b5118007"
+      "sha256": "a6360ef6c3653fed006d971bfb773e0af7696fe4aaa0a4782d514a12c7380698"
     },
     "event_study_and_infogap_json": {
       "path": "results/event_study_and_infogap.json",

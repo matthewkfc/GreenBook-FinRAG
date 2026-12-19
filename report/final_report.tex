@@ -11,13 +11,14 @@
 \usepackage{graphicx}
 \usepackage{url}
 
-\setlength{\textfloatsep}{5.0pt plus 1.5pt minus 1.5pt}
-\setlength{\dbltextfloatsep}{6.0pt plus 1.5pt minus 1.5pt}
-\setlength{\floatsep}{4.5pt plus 1.5pt minus 1.5pt}
-\setlength{\abovecaptionskip}{2.2pt}
+\setlength{\textfloatsep}{3.6pt plus 1.0pt minus 1.0pt}
+\setlength{\dbltextfloatsep}{4.2pt plus 1.0pt minus 1.0pt}
+\setlength{\floatsep}{3.4pt plus 1.0pt minus 1.0pt}
+\setlength{\abovecaptionskip}{1.8pt}
 \setlength{\belowcaptionskip}{0pt}
+\renewcommand{\arraystretch}{0.93}
 
-\title{No Evidence That Time-Gated Greenbook Retrieval Improves Five-Day SPY Trading Sharpe: A 28-Year Audit, Contrastive Retrieval Study, and 12-District Policy Extension}
+\title{No Evidence That Inference-Time Greenbook RAG Improves SPY Sharpe---Use Greenbooks as a Training-Time Teacher Instead}
 
 \author{
   Matthew Cheng (Cheng Kam Fung) \quad Cyril Cheng (Cheng Tsz Yiu) \quad Huahui Wu \\
@@ -29,69 +30,64 @@
 \maketitle
 
 \begin{abstract}
-We evaluate whether strictly time-gated retrieval of Federal Reserve Greenbook/Tealbook~A projections (five-year public-release embargo) improves five-trading-day \texttt{SPY} directional accuracy and net Sharpe after Beige Book releases. Triggered by an underpowered 4y \texttt{Llama~3} null ($n{=}16$, 2024--2025; Acc $-0.062$, $p{=}0.816$; Sharpe $-0.149$, $p{=}0.632$), we conduct a label-free audit and expansion (4y $\rightarrow$ 20y $\rightarrow$ 28y; \texttt{v1.0.1}, 447 docs: 224 Greenbooks 1993--2020, 223 Beige Books 1998--2025), disclosing expansion and test-reuse caveats. On held-out 2021--2025 ($n{=}40$, MDE $1.25$), 200 controlled \texttt{Qwen2.5-7B} calls find \textbf{no statistically significant evidence} that embargoed Greenbook RAG improves accuracy ($0.250$ vs.\ $0.275$, $\Delta{=}{-}0.025$ $[-0.125, +0.075]$, $p{=}0.751$), Macro-F1 ($0.226$ vs.\ $0.263$, $p{=}0.735$), or net Sharpe ($-0.546$ vs.\ $-0.520$, $\Delta{=}{-}0.026$, $p{=}0.553$; Holm $p_H{=}1.000$). Four findings explain this null: (1)~dual gating removes $54.3\%$ ($363/669$) leaks ($0/663$ gated; 6 early-1998 embargo slots unfilled) and yields $95.0\%$--$97.5\%$ ID traceability ($0\%$ future dates); (2)~contrastive \texttt{DualTrackBiEncoder} triples FOMC alignment (MRR $0.256$, Hybrid $0.284$ vs.\ $0.081$, $p{<}0.009$) and frozen regime P@3 ($0.542$ vs.\ $0.375$, $p{=}0.0026$); (3)~a descriptive HAC event study ($N{=}223$) confirms Beige Book tone tracks VIX ($r{=}{-}0.500$, $p_{\text{HAC}}{=}3.7{\times}10^{-4}$) with null 5d drift ($r{=}{+}0.066$), while secondary BeigeBook-RAG yields only borderline Macro-F1 ($+0.162$, $p_{\text{BH}}{=}0.049$, Holm $p_H{=}0.096$) and negative Sharpe ($-0.002$ vs.\ Always~Up $+0.169$); and (4)~a pre-registered \texttt{v2.0} extension (2,770 district reports + 471 FOMC docs) lifts 16y WF Sharpe ($-0.149 \rightarrow +0.306$, $n{=}128$) and preserves capital in pristine 2026 ($n{=}8$, Always~Up $-1.494$ vs.\ $+0.049/{+}0.069$), yet 2021--2026 Sharpe alpha remains null ($p_H{=}1.000$).
+We audit whether retrieving 5y-embargoed Fed Greenbook/Tealbook~A docs improves 5d \texttt{SPY} direction and net Sharpe post-Beige Book, then resolve why inference-time RAG fails by using Greenbooks as a \emph{training-time teacher} (\textsc{Shadow Greenbook}). Triggered by an underpowered 4y \texttt{Llama~3} null ($n{=}16$; Acc $-0.062$, $p{=}0.816$; Sharpe $-0.149$, $p{=}0.632$), we expand label-free to 28y (\texttt{v1.0.1}, 447 docs), 3,696 district/FOMC docs (\texttt{v2.0}), and 183 Philadelphia Fed Greenbooks (\texttt{v3.0}), disclosing reuse. On held-out 2021--2025 ($n{=}40$, MDE $1.25$), 200 controlled \texttt{Qwen2.5-7B} calls find \textbf{no statistically significant evidence} that embargoed Greenbook RAG improves accuracy ($0.250$ vs.\ $0.275$, $\Delta{=}{-}0.025$ $[-0.125,{+}0.075]$, $p{=}0.751$), Macro-F1 ($0.226$ vs.\ $0.263$, $p{=}0.735$), or Sharpe ($-0.546$ vs.\ $-0.520$, $\Delta{=}{-}0.026$, $p{=}0.553$; $p_H{=}1.000$). Four findings explain this null and establish NLP wins: (1)~dual gating removes $54.3\%$ ($363/669$) leaks ($0/663$ gated; 6 early-1998 slots unfilled) and lifts traceability to $95.0\%$--$97.5\%$; (2)~\texttt{DualTrackBiEncoder} triples MRR ($0.256$/Hybrid $0.284$ vs.\ $0.081$, $p{<}0.009$) and frozen P@3 ($0.542$ vs.\ $0.375$, $p{=}0.0026$); (3)~HAC tests ($N{=}223$) confirm Beige Book tone mirrors VIX ($r{=}{-}0.500$, $p_{\text{HAC}}{=}3.7{\times}10^{-4}$) with null 5d drift ($r{=}{+}0.066$), while BeigeBook-RAG Macro-F1 ($+0.162$, $p_{\text{BH}}{=}0.049$) is Holm non-significant ($p_H{=}0.096$, Sharpe $-0.002$ vs.\ $+0.169$); and (4)~using Greenbooks as a \textbf{training-time teacher} (\texttt{v3.0}, 1,040/1,040 checks) recovers confidential Fed Staff slowdowns (\textbf{AUROC $0.909$} vs.\ Market $0.778$, $p_H{=}0.017$; Stale $0.544$), labor deterioration (\textbf{AUROC $0.784$/Acc $0.817$}, $p_H{=}0.009$), and $\Delta\text{UNEMP}$ (\textbf{$R^2{=}{+}0.467$/$r{=}{+}0.711$}, $p_H{=}0.018$), halving 20y \texttt{SPY} MDD ($-53.0\%{\rightarrow}{-}23.3\%$) while 2021--2026 equity Sharpe stays null ($p_H{=}1.000$).
 \end{abstract}
 
 \section{Introduction}
-Financial retrieval-augmented generation (RAG; \citealp{lewis2020,lopezlira2023}) faces two recurring methodological traps: \emph{look-ahead leakage}---indexing documents or return labels unavailable at trade entry---and \emph{conflating attribution with trading alpha}, mistaking grounded citations or fragile single-window gains for unpriced market signals \citep{fama1970}.
+Financial retrieval-augmented generation (RAG; \citealp{lewis2020,lopezlira2023}) faces three traps: \emph{look-ahead leakage}, \emph{conflating attribution with trading alpha} \citep{fama1970}, and---\emph{for embargoed macro archives}---\emph{staleness}. Two weeks before each FOMC meeting, the Federal Reserve publishes the qualitative \emph{Beige Book} (National Summary plus 12 district reports), while Board staff draft the confidential quantitative \emph{Greenbook} (\emph{Tealbook~A} since 2010), embargoed for \textbf{five calendar years} \citep{philadelphiafed,romer2000}. Retrieving Greenbooks at inference time forces a 2024 forecaster to read 2014--2018 macro regimes---stale noise for five-day \texttt{SPY} trading.
 
-Federal Reserve publications provide a clean natural experiment. Two weeks before each FOMC meeting, the Fed releases the qualitative \emph{Beige Book} (National Summary plus 12 regional district reports), while Board staff prepare the confidential \emph{Greenbook} (\emph{Tealbook~A} since June 2010), embargoed for \textbf{five calendar years} \citep{philadelphiafed,romer2000}. We ask whether retrieving strictly \emph{time-gated} historical Greenbooks---or expanding to 12-district Beige Books and Board of Governors policy communications---improves five-trading-day \texttt{SPY} directional forecasts and post-cost net Sharpe.
-
-Triggered by an underpowered null in our initial 4-year \texttt{Llama~3} run (2022--2025, $n{=}16$ test, MDE $1.98$), we performed a label-free data audit, expanded coverage to 28 years (\texttt{v1.0.1}, 447 docs), migrated compute to a cloud-portable Vertex~AI architecture, and pre-registered a 12-district + Board-of-Governors extension (\texttt{v2.0}, 3,696 total Fed docs including 8 brand-new, zero-reuse 2026 Beige Books). Our contributions are: (1)~an audited 28-year corpus (\texttt{v1.0.1}) plus multi-window honesty audit (4y vs.\ 20y vs.\ 28y) explicitly disclosing expansion degrees of freedom; (2)~a descriptive event study ($N{=}223$) and 183-cycle Information-Gap study hardened with Newey--West HAC and block bootstraps; (3)~strictly frozen retrieval benchmarks (\texttt{DualTrackBiEncoder} beats frozen MiniLM/BM25, $p{<}0.009$), controlled \texttt{Qwen2.5-7B} ablations, exact slot-level leakage accounting ($0/663$ vs.\ $363/669$), and decoupled three-layer rationale audits; and (4)~a pre-registered \texttt{v2.0} 12-district + Board-of-Governors test separating historical walk-forward gains ($+0.306$ Sharpe, 2005--2020) from honest out-of-sample Sharpe nulls on 2021--2025 and pristine 2026.
+Triggered by an underpowered 4y \texttt{Llama~3} null ($n{=}16$, MDE $1.98$), we conduct a label-free audit/expansion (28y \texttt{v1.0.1}, 447 docs; \texttt{v2.0}, 3,696 docs through 2026; \texttt{v3.0}, 183 official Philadelphia Fed Greenbooks) and propose \textbf{Shadow Greenbook}: repurposing strictly embargo-safe historical $(\text{Beige Book}_s, \text{Greenbook}_s)$ pairs as a \emph{training-time privileged teacher} (LUPI; \citealp{vapnik2009}). At live inference ($0$-day lag), our student reads only today's public 12-district Beige Books and prior public FOMC docs to recover the unobserved contemporaneous Fed Staff macro forecast. Contributions: (1)~multi-window honesty audit (4y/20y/28y) and HAC-hardened descriptive event/Info-Gap study; (2)~strictly frozen retrieval benchmarks (\texttt{DualTrackBiEncoder}, $p{<}0.009$), 200 controlled \texttt{Qwen2.5-7B} calls, exact leakage slot accounting ($0/663$ vs.\ $363/669$), and decoupled three-layer rationale audits; (3)~\textbf{Shadow Greenbook (\texttt{v3.0})} achieving 6/6 Holm-significant ($p_H{<}0.02$) macro recovery wins over stale RAG and all 12 market signals; and (4)~honest \texttt{v2.0}/\texttt{v3.0} equity evaluations separating drawdown cuts ($-53.0\%{\rightarrow}{-}23.3\%$) from 2021--2026 Sharpe nulls.
 
 \section{Related Work}
-\citet{romer2000} showed confidential Greenbook projections contain macroeconomic information beyond private forecasts, and \citet{armesto2009} showed Beige Book text tracks regional economic activity. Semi-strong efficiency \citep{fama1970} predicts rapid price absorption of public releases, while \citet{lo2002} established wide small-sample Sharpe intervals and \citet{newey1987} derived HAC standard errors for autocorrelated macro time series. Financial NLP pairs FinBERT \citep{araci2019} and LLMs \citep{lopezlira2023,llama3,qwen25} with bi-encoders \citep{reimers2019}, FAISS \citep{johnson2019}, BM25 \citep{robertson2009}, Reciprocal Rank Fusion (RRF; \citealp{cormack2009}), and supervised contrastive learning \citep{khosla2020}. We unite these with dual temporal gating, paired bootstraps \citep{efron1993}, and Holm \citep{holm1979} / BH \citep{benjamini1995} controls.
+\citet{romer2000} showed confidential Greenbooks carry macroeconomic signal beyond private forecasts, and \citet{armesto2009} linked Beige Books to regional activity. Market efficiency \citep{fama1970}, Sharpe variance \citep{lo2002}, HAC errors \citep{newey1987}, and Diebold--Mariano tests \citep{diebold1995} govern honest evaluation. Financial NLP unites FinBERT \citep{araci2019}, LLMs \citep{lopezlira2023,llama3,qwen25}, bi-encoders \citep{reimers2019}, FAISS \citep{johnson2019}, BM25 \citep{robertson2009}, RRF \citep{cormack2009}, SupCon \citep{khosla2020}, and LUPI \citep{vapnik2009} with paired bootstraps \citep{efron1993} and Holm \citep{holm1979}/BH \citep{benjamini1995} controls.
 
 \section{Data Provenance, Expansion \& Task}
 \label{sec:data}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.73\textwidth]{figures/fig1_timeline.pdf}
-  \caption{Frozen 28y timeline (\texttt{v1.0.1}, 447 docs): GB/TB meetings (1993--2020, $n{=}224$) release after a 5y lag; Beige Books ($n{=}223$) split into Train ($n{=}159$), 41d gap, Dev ($n{=}24$), 34d gap, and Test (2021--2025, $n{=}40$: 15U/16F/9D). \texttt{v2.0} adds 8 pristine 2026 releases (49d gap).}
+  \includegraphics[width=0.77\textwidth]{figures/fig1_timeline.pdf}
+  \caption{Frozen 28y timeline (\texttt{v1.0.1}, 447 docs): GB/TB meetings (1993--2020, $n{=}224$) release after a 5y lag; Beige Books ($n{=}223$) split into Train ($n{=}159$), 41d gap, Dev ($n{=}24$), 34d gap, and Test (2021--2025, $n{=}40$: 15U/16F/9D). \texttt{v2.0}/\texttt{v3.0} add 2,770 12-district reports, 471 FOMC docs, 183 Philly Fed numerical Greenbooks, and 8 pristine 2026 releases (49d gap).}
   \label{fig:timeline}
 \end{figure*}
 
 \paragraph{Expansion Trigger, Stopping Rule \& Test-Reuse Disclosure.}
-Our 4y study ($n{=}16$ test, 2~Down) had Sharpe MDE $1.98$, and our intermediate 20y run (2006--2025, 328 docs) lacked pre-2000 rate cycles. We therefore probed 1970--2025 official sources label-free (Appendix Table~\ref{tab:coverage}). Three hard upstream bounds govern usability: (i)~\texttt{SPY} begins \texttt{1993-01-29}; (ii)~electronic \texttt{federalreserve.gov} Beige Books return HTTP~404 for 1970--1995 and only 2 issues in 1996, becoming complete in 1997--2025 (2003 omits September in the index table, yielding 7 rows); and (iii)~1993--2020 Greenbook/Tealbook~A PDFs ($n{=}224$) contain native digital text (zero OCR). Our objective stopping rule---maximize native-digital, zero-OCR coverage with $\ge 5$ years of lagged Greenbooks before the first query---froze \texttt{electronic\_spy\_28y\_1998\_2025} (\texttt{v1.0.1}, 447 docs). \textbf{Researcher-degree-of-freedom disclosure:} although the stopping rule used label-free availability/extraction criteria, initiating expansion after observing 4y/20y nulls is a post-hoc researcher degree of freedom; we therefore report 4y, 20y, and 28y side by side in Table~\ref{tab:windows}, flag our subsequent \texttt{v2.0} 12-district run on 2021--2025 as \emph{second-stage}, and introduce 8 brand-new, zero-exposure \textbf{2026 Beige Books} (\texttt{2026-01-14}--\texttt{2026-11-25}) as a pristine forward holdout.
+Our 4y study ($n{=}16$, 2~Down, MDE $1.98$) and 20y run (2006--2025, 328 docs) triggered a label-free 1970--2025 archive probe (Appendix Table~\ref{tab:coverage}). Three hard bounds govern usability: (i)~\texttt{SPY} starts \texttt{1993-01-29}; (ii)~electronic \texttt{federalreserve.gov} Beige Books 404 for 1970--1995 and complete in 1997--2025 (2003 omits Sept.: 7 rows); and (iii)~1993--2020 Greenbook/Tealbook~A PDFs ($n{=}224$) are 100\% native digital (zero OCR). Maximizing native-digital coverage with $\ge 5$y lagged Greenbooks froze \texttt{v1.0.1} (1998--2025, 447 docs). \textbf{Researcher-DoF disclosure:} initiating expansion after 4y/20y nulls is a post-hoc degree of freedom; we therefore report 4y/20y/28y side by side (Table~\ref{tab:windows}), flag \texttt{v2.0} on 2021--2025 as \emph{second-stage}, and add 8 zero-exposure \textbf{2026 Beige Books} as a pristine holdout.
 
-\paragraph{Cleaning (\texttt{v1.0.1}) \& Task.}
-We rebuilt the data dictionary (\texttt{data/data\_dictionary.yaml}) and staged pipeline (\texttt{v1.0.1}, SHA-256 \texttt{25c66931...}, loud checks in \texttt{src/validate\_data.py}), fixing three upstream bugs label-free (Appendix Table~\ref{tab:auditlog}): dual-date 1998--2002 PDF filenames (40/40 rows), unclosed 1998--2002 HTML \texttt{<p>} tags, and 80/85 Tealbook~A vertical right-margin tabs ($x_0{=}568\text{pt} \rightarrow 0/447$ artifacts). Target asset: auto-adjusted \texttt{SPY}, five-trading-day open-to-open return ($T{+}1\rightarrow T{+}6$ Open, clearing 14:00~ET releases and date-only Greenbook timestamps): \textbf{Up} ($r_i{>}{+}1.0\%$), \textbf{Down} ($r_i{<}{-}1.0\%$), or \textbf{Flat} ($[-1.0\%,+1.0\%]$); $9/223$ events with $|r_i|{>}5\%$ are unclipped and flagged. Chronological splits (Figure~\ref{fig:timeline}) keep Test fixed at 2021--2025 ($n{=}40$, 34d gap after Dev $n{=}24$, 41d gap after Train $n{=}159$).
+\paragraph{Cleaning (\texttt{v1.0.1}--\texttt{v3.0}) \& Tasks.}
+Our pipeline (\texttt{v1.0.1}, SHA-256 \texttt{25c66931...}, \texttt{src/validate\_data.py}) fixed three upstream bugs label-free (Appendix Table~\ref{tab:auditlog}): 1998--2002 dual-date filenames (40/40), unclosed HTML \texttt{<p>} tags, and 80/85 Tealbook margin tabs ($0/447$ artifacts). \textbf{Primary equity task:} auto-adjusted \texttt{SPY}, five-trading-day open-to-open return ($T{+}1{\rightarrow}T{+}6$ Open, clearing 14:00~ET releases): \textbf{Up} ($r_i{>}{+}1.0\%$), \textbf{Down} ($r_i{<}{-}1.0\%$), \textbf{Flat} ($[-1.0\%,+1.0\%]$); $9/223$ moves $>5\%$ stay unclipped. \textbf{Multi-doc \& privileged corpora (\texttt{v2.0}/\texttt{v3.0}):} 2,770/2,772 12-district Beige Books (\texttt{minneapolisfed.org}, 1998--2026), 471 FOMC Statements/Minutes (verified lags $[19\text{d},58\text{d}]$, 231/231 matched Next-FOMC Hike/Hold/Cut actions), and 183/183 official Philadelphia Fed numerical Greenbooks (\texttt{GBweb\_Row\_Format.xlsx}: \texttt{gRGDP}, \texttt{UNEMP}, \texttt{gPCPI}, 1998--2020).
 
 \section{Method \& Cloud-Portable Design}
 \label{sec:method}
 
-\paragraph{Cloud Compute \& Proposal Deviation (\texttt{Qwen2.5-7B}).}
-We migrated from Apple MPS/Ollama defaults to a cloud-portable Vertex~AI design (\texttt{cloud/}, Spot NVIDIA~L4/T4, deterministic GCS URIs) via \texttt{src/runtime.py} (\texttt{RUN\_ENV=cloud} enforces \texttt{cuda}$\rightarrow$\texttt{cpu} and OpenAI-compatible vLLM, zero MPS/Ollama; 22/22 unit tests pass). Without local \texttt{gcloud} credentials, actual GCP spend is $\$0.00$ (estimated Spot cost $\$0.48$/run, Appendix~\ref{app:cloud}); empirical runs executed locally (\texttt{RUN\_ENV=local}, M1 Max). \textbf{Proposal deviation:} we upgraded the expanded 28y LLM from proposal's \texttt{Llama~3} (unpinned \texttt{llama3:latest} tag) to pinned \texttt{Qwen2.5-7B-Instruct} (GGUF SHA-256 \texttt{845dbda0...}, temp~0, seed~42) for deterministic digest pinning, 100\% valid JSON adherence ($0/200$ failures), and cloud vLLM/local parity, while retaining legacy 4y \texttt{Llama~3} side by side.
+\paragraph{Cloud Portability, Local Execution \& Model Deviation.}
+We built a containerized Vertex~AI blueprint (\texttt{cloud/}, Spot NVIDIA~L4/T4, GCS URIs) via \texttt{src/runtime.py} (\texttt{RUN\_ENV=cloud} enforces \texttt{cuda}$\rightarrow$\texttt{cpu} and vLLM, zero MPS/Ollama; 23/23 tests pass). \textbf{Execution honesty:} without local \texttt{gcloud} credentials, \textbf{GCP was not executed (actual spend $\$0.00$; estimated Spot $\$0.48$/run)}; all reported numbers ran locally on Apple M1~Max (\texttt{RUN\_ENV=local}). \textbf{Proposal deviation:} we upgraded 28y from unpinned \texttt{Llama~3} (\texttt{llama3:latest}) to digest-pinned \texttt{Qwen2.5-7B-Instruct} (GGUF SHA-256 \texttt{845dbda0...}, temp~0, seed~42) for reproducibility, 100\% valid JSON ($0/200$ errors), and vLLM parity, keeping legacy 4y \texttt{Llama~3} side by side.
 
 \paragraph{Dual Time Gate, Slot Accounting \& Frozen Retrieval.}
-Retrieved Greenbooks $j$ must satisfy $\text{pub}_j < q$ ($\ge\text{meet}_j{+}5\text{y}$) \emph{and} $\text{outcome\_end}_j < q$ (plus closed contemporaneous outcomes); Source-Swap Beige Books satisfy $\text{pub}_j < q$ and $\text{outcome\_end}_j < q$. Across all 223 queries ($k{=}3 \Rightarrow 669$ nominal slots), ungated search leaks $363/669$ ($54.3\%$), whereas dual gating yields \textbf{$0/663$ ($0.0\%$)}---the 6 fewer gated slots arise because only 0, 1, and 2 post-1993 Greenbooks had cleared the 5-year embargo for \texttt{BB\_1998\_01\_21}, \texttt{BB\_1998\_03\_18}, and \texttt{BB\_1998\_05\_06}, respectively (remaining 220 queries fill all 3 slots; Appendix Table~\ref{tab:slots}). We fine-tune \texttt{DualTrackBiEncoder} (\texttt{all-MiniLM-L6-v2} top-4 layers + residual adapter, 160-word chunk pooling) strictly on Train (1998--2017, 159 pairs) with Symmetric InfoNCE + $0.4\times$ macro-regime SupCon \citep{khosla2020}. \textbf{Benchmark 1B purity:} all retriever training and checkpoint selection used Train and Dev Benchmark~1A (2018--2020, $n{=}24$, pool $=224$) \emph{exclusively}; Benchmark~1B (2021--2025, $n{=}40$, pre-query monetary-regime match) is \emph{strictly frozen evaluation only} with zero model or hyperparameter selection, preventing contamination of downstream LLM test evaluations.
+Retrieved Greenbooks $j$ require $\text{pub}_j{<}q$ ($\ge\text{meet}_j{+}5\text{y}$) \emph{and} $\text{outcome\_end}_j{<}q$ (plus closed contemporaneous outcomes). Across 223 queries ($k{=}3{\Rightarrow}669$ nominal slots), ungated search leaks $363/669$ ($54.3\%$) vs.\ \textbf{$0/663$ ($0.0\%$)} gated---6 fewer slots occur because only 0, 1, and 2 post-1993 Greenbooks cleared the 5y embargo for \texttt{BB\_1998\_01\_21}, \texttt{BB\_1998\_03\_18}, and \texttt{BB\_1998\_05\_06} (Appendix Table~\ref{tab:slots}). We train \texttt{DualTrackBiEncoder} (\texttt{all-MiniLM-L6-v2} top-4 layers + adapter) strictly on Train (1998--2017, 159 pairs) with InfoNCE + $0.4\times$ SupCon \citep{khosla2020}. \textbf{Benchmark 1B purity:} all selection used Train and Dev 1A ($n{=}24$, pool $=224$) exclusively; Benchmark~1B (2021--2025, $n{=}40$) is \emph{strictly frozen evaluation only}.
 
-\paragraph{Controlled LLMs, \texttt{v2.0} Multi-Doc Extension \& Metrics.}
-We run 200 controlled \texttt{Qwen2.5-7B} calls ($5{\times}40$ on 2021--2025) varying only context: (1)~No-RAG, (2)~GB-RAG (BM25), (3)~GB-RAG (DualTrack-FT), (4)~BeigeBook-RAG (Source Swap, BM25), and (5)~DualTrack InfoGap-RAG, alongside 10 non-LLM baselines and 4 Dev-selected regularized logistic classifiers. Pre-registered in \path{docs/PREREGISTERED_DISTRICT_PROTOCOL.md} prior to scoring, \texttt{v2.0} adds 2,770/2,772 12-district Beige Book reports (\texttt{minneapolisfed.org}, 1998--2026) and 471 Board of Governors docs (241 FOMC Statements + 230 FOMC Minutes strictly gated with verified release lags $[19\text{d},58\text{d}]$), evaluating 436 regularized district-weighting, Bayes-optimal cost-adjusted, and downside-risk architectures strictly on pre-test Expanding Walk-Forward (2005--2020, $n{=}128$) + Dev (2018--2020, $n{=}24$) before one-shot frozen scoring on 2021--2025 and pristine 2026 ($n{=}8$), plus 56 \texttt{Qwen2.5-7B} District-BoG-RAG calls. Positions map Up $\mapsto{+}1$, Down $\mapsto{-}1$, Flat $\mapsto 0$ with $10$\,bps round-trip cost per active trade, Sharpe $\times\sqrt{8}$ ($r_f{=}0$), 10,000 paired bootstraps reporting $p{=}\mathbb{P}^*(\text{boot}_A{-}\text{boot}_B{\le}0)$ (one-sided non-superiority share), Holm ($p_H$), and BH ($p_{\text{BH}}$). Rationales are audited separately across L1 traceability (structurally $0\%$ for No-RAG), L2 date/leakage compliance, and L3 automated heuristics (distinct from human semantic faithfulness).
+\paragraph{Controlled LLMs, \texttt{v2.0} Districts \& \texttt{v3.0} Shadow Greenbook (LUPI).}
+We run 200 controlled \texttt{Qwen2.5-7B} calls ($5{\times}40$) plus 10 non-LLM and 4 Dev-selected supervised baselines. Pre-registered \texttt{v2.0} (\path{docs/PREREGISTERED_DISTRICT_PROTOCOL.md}) evaluates 436 12-district + BoG configs strictly on 2005--2020 WF ($n{=}128$) + Dev ($n{=}24$) before one-shot scoring on 2021--2025 and 2026 ($n{=}8$). \textbf{\texttt{v3.0} Shadow Greenbook:} in \texttt{src/shadow\_greenbook.py}, rather than retrieving stale Greenbooks at inference, we score 8-aspect Fed macro lexicons (growth, contraction, inflation, disinflation, labor tightness, layoffs/slack, credit stress, housing) + FinBERT across all 2,770 district texts, 231 National Summaries, and 471 FOMC docs. At every expanding fold $t$ (2006--2026), Ridge/Logistic students train \textbf{strictly} on historical pairs $s$ clearing the ultra-conservative 5-calendar-year batch embargo ($\text{Jan~1 of year}_s{+}6 < q_t$; \textbf{1,040/1,040 fold assertions, 0 violations}), predicting contemporaneous unobserved staff \texttt{gRGDPF0}, $\Delta\text{UNEMP}$ (\texttt{UNEMPF0$-$UNEMPB1}), \textbf{Staff Slowdown} (\texttt{gRGDPF0}$<1.5\%$), and \textbf{Staff Labor Deterioration} (\texttt{UNEMPF0}$>$\texttt{UNEMPB1}). Positions map Up/Down/Flat $\mapsto\{+1,-1,0\}$ with $10$\,bps round-trip cost, Sharpe $\times\sqrt{8}$ ($r_f{=}0$), 5k--10k paired bootstraps ($p{=}\mathbb{P}^*(\Delta{\le}0)$), Holm ($p_H$), BH ($p_{\text{BH}}$), and HAC DM tests.
 
 \section{Experimental Results}
 \label{sec:results}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.73\textwidth]{figures/fig4_event_study_infogap.pdf}
-  \caption{Descriptive/exploratory 28y event study ($N{=}223$) and 183-cycle Info-Gap. (a)~Daily CAR (bps, $\pm 1.96\,\text{SE}_{\text{AR}}$) and abnormal volume. (b)~Signed Pearson $r$ with \textbf{Newey--West HAC (\texttt{lag=4})} stars: Beige Book tracks VIX/$\Delta\text{IRX}$ under HAC, whereas Greenbook--VIX weakens ($p_{\text{HAC}}{=}0.095$) and 5d drift is null.}
+  \includegraphics[width=0.63\textwidth]{figures/fig4_event_study_infogap.pdf}
+  \caption{Descriptive/exploratory 28y event study ($N{=}223$) and 183-cycle Info-Gap. (a)~Daily CAR (bps, $\pm 1.96\,\text{SE}_{\text{AR}}$) and abnormal volume. (b)~Signed Pearson $r$ with \textbf{Newey--West HAC (\texttt{lag=4})} stars: Beige Book tracks VIX/$\Delta\text{IRX}$ under HAC, whereas Greenbook--VIX weakens to non-significance ($p_{\text{HAC}}{=}0.095$) and 5d drift is null.}
   \label{fig:event}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.73\textwidth]{figures/fig3_retrieval_benchmarks.pdf}
+  \includegraphics[width=0.63\textwidth]{figures/fig3_retrieval_benchmarks.pdf}
   \caption{Retrieval benchmarks on \texttt{v1.0.1} (95\% CIs). (a)~1A FOMC Alignment (Dev $n{=}24$): \texttt{DualTrack-FT} and Hybrid~RRF triple MRR ($p{<}0.009$). (b)~Strictly frozen 1B Macro-Regime (Test $n{=}40$, zero selection): \texttt{DualTrack-FT (GB)} hits P@3 $0.542$ ($p{=}0.0026$ vs.\ Frozen, $p{=}0.0096$ vs.\ BM25).}
   \label{fig:retrieval}
 \end{figure*}
 
-\subsection{Descriptive Event Study \& Info-Gap (HAC)}
-Because macroeconomic series exhibit autocorrelation, we treat event-study and Info-Gap patterns as \textbf{descriptive/exploratory} (non-causal) and compute Bartlett-kernel Newey--West HAC (\texttt{lag=4}, \citealp{newey1987}) plus moving-block bootstrap (\texttt{block=4}, 10,000 resamples) tests alongside naive i.i.d.\ $p$-values (Figure~\ref{fig:event}). Across 223 Beige Books, release-day return is null ($\text{AR}_0{=}{+}8.2$\,bps, $p{=}0.347$; $\text{CAR}_{+5}{=}{+}4.3$\,bps) while volume rises post-release ($1.063\times$ at $\tau{=}{+}1$, $1.167\times$ at $\tau{=}{+}2$). Beige Book FinBERT tone strongly mirrors pre-release VIX ($r{=}{-}0.500$; naive $p{<}10^{-14}$ attenuates to $p_{\text{HAC}}{=}3.7{\times}10^{-4}$, block 95\% CI $[-0.639, -0.303]$) and 90d $\Delta\text{IRX}$ across 183 cycles ($r{=}{+}0.584$, $p_{\text{HAC}}{=}1.1{\times}10^{-8}$, CI $[+0.435,+0.693]$), aligns mildly with the overnight gap ($r{=}{+}0.147$, $p_{\text{HAC}}{=}0.037$), and has null 5d post-open drift ($r{=}{+}0.066$, $p_{\text{HAC}}{=}0.159$). Notably, Greenbook--VIX ($r{=}{-}0.221$, naive $p{=}0.0026$) becomes \textbf{non-significant under HAC} ($p_{\text{HAC}}{=}0.095$), confirming why autocorrelation adjustment is essential. Descriptively, Greenbooks exhibit $2.3\times$ lower hedging/uncertainty rates than Beige Books ($0.28\%$ vs.\ $0.64\%$, HAC $t{=}{-}8.66$, $p_{\text{HAC}}{=}2.5{\times}10^{-15}$).
-
-\subsection{Retrieval Benchmarks (Strictly Frozen 1B)}
-Figure~\ref{fig:retrieval} confirms statistically significant contrastive retrieval gains: on \textbf{1A (Dev $n{=}24$)}, \texttt{DualTrack-FT} lifts MRR from $0.081$ (Frozen) and $0.117$ (BM25) to \textbf{$0.256$} ($p{=}0.0085$/$0.0020$; R@10 $0.667$), and Hybrid~RRF reaches \textbf{MRR $0.284$} ($p{<}0.0001$; R@3 $0.375$). On strictly frozen \textbf{1B (Test $n{=}40$)}, \texttt{DualTrack-FT (GB)} achieves \textbf{P@3 $0.542$} and \textbf{nDCG@3 $0.544$}, significantly beating Frozen MiniLM ($0.375$, $p{=}0.0026$) and BM25 ($0.383$, $p{=}0.0096$), matching zero-embargo BeigeBook-Swap BM25 ($0.517$, nDCG@3 $0.538$).
+\subsection{Descriptive Event Study (HAC) \& Frozen Retrieval}
+We treat event-study tests as \textbf{descriptive/exploratory} and apply Newey--West HAC (\texttt{lag=4}) + moving-block bootstrap (\texttt{block=4}, 10k resamples; Figure~\ref{fig:event}). Across 223 Beige Books, release-day return is null ($\text{AR}_0{=}{+}8.2$\,bps, $p{=}0.347$; $\text{CAR}_{+5}{=}{+}4.3$\,bps) while volume jumps ($1.063\times$ at $\tau{=}{+}1$, $1.167\times$ at $\tau{=}{+}2$). Beige Book tone mirrors pre-release VIX ($r{=}{-}0.500$, $p_{\text{HAC}}{=}3.7{\times}10^{-4}$, block CI $[-0.639,-0.303]$) and 90d $\Delta\text{IRX}$ ($r{=}{+}0.584$, $p_{\text{HAC}}{=}1.1{\times}10^{-8}$), aligns mildly with overnight gap ($r{=}{+}0.147$, $p_{\text{HAC}}{=}0.037$), and has null 5d drift ($r{=}{+}0.066$, $p_{\text{HAC}}{=}0.159$). Notably, Greenbook--VIX ($r{=}{-}0.221$) is \textbf{non-significant under HAC} ($p_{\text{HAC}}{=}0.095$). Descriptively, Greenbooks use $2.3\times$ less hedging than Beige Books ($0.28\%$ vs.\ $0.64\%$, $p_{\text{HAC}}{=}2.5{\times}10^{-15}$). On retrieval (Figure~\ref{fig:retrieval}), \texttt{DualTrack-FT} triples Dev~1A MRR ($0.256$/Hybrid $0.284$ vs.\ Frozen $0.081$, BM25 $0.117$, $p{<}0.009$; R@10 $0.667$) and wins strictly frozen Test~1B (\textbf{P@3 $0.542$, nDCG@3 $0.544$} vs.\ Frozen $0.375$, $p{=}0.0026$; BM25 $0.383$, $p{=}0.0096$; matching BB-Swap BM25 $0.517$/$0.538$).
 
 \begin{table*}[t]
 \centering
@@ -123,25 +119,19 @@ Retr.\ vote (GB Frz / GB FT / BB-BM25) & .400 / .350 / .450 & .379 / .204 / \tex
 \bottomrule
 \end{tabular}%
 }
-\caption{Main held-out test comparison (2021--2025, $n{=}40$; 10\,bps round-trip cost, Sharpe $\times\sqrt{8}$, $r_f{=}0$; 10,000 paired event resamples, \texttt{seed=42}). $p_H$ / $p_{\text{BH}}$ apply Holm / BH across the 8-test LLM and 6-test supervised families. $^\ddagger$Secondary source-swap (borderline: $p_{\text{BH}}{=}0.049$, Holm $p_H{=}0.096$, Sharpe $< +0.169$). $^\dagger$\texttt{c2c} differs from target \texttt{o2o} windows.}
+\caption{Main pre-registered held-out \texttt{SPY} comparison (2021--2025, $n{=}40$; 10\,bps round-trip cost, Sharpe $\times\sqrt{8}$, $r_f{=}0$; 10k resamples, \texttt{seed=42}). $^\ddagger$Secondary source-swap (borderline: $p_{\text{BH}}{=}0.049$, Holm $p_H{=}0.096$, Sharpe $< +0.169$). $^\dagger$\texttt{c2c} differs from target \texttt{o2o}.}
 \label{tab:main}
 \end{table*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.71\textwidth]{figures/fig2_heldout_ci.pdf}
-  \caption{Held-out test (2021--2025, $n{=}40$) Accuracy, Macro-F1 ($\times$), and Net Sharpe (95\% CIs). Shaded bottom strip isolates non-pre-specified exploratory fades; every Sharpe 95\% CI spans zero.}
+  \includegraphics[width=0.62\textwidth]{figures/fig2_heldout_ci.pdf}
+  \caption{Held-out 2021--2025 ($n{=}40$) Accuracy, Macro-F1 ($\times$), and Net Sharpe (95\% CIs). Shaded strip isolates non-pre-specified exploratory fades; every Sharpe 95\% CI spans zero.}
   \label{fig:heldout}
 \end{figure*}
 
-\subsection{Primary Null, Secondary Source-Swap \& Windows}
-Table~\ref{tab:main} and Figure~\ref{fig:heldout} report held-out 2021--2025 results ($n{=}40$, mean 5d return $+0.26\%$, 60\% positive):
-
-\paragraph{Primary Greenbook Null.}
-Neither BM25 nor trained \texttt{DualTrack-FT} Greenbook RAG improves \texttt{Qwen2.5-7B} over No-RAG: \texttt{GB-RAG (FT)} scores Acc $0.250$, Macro-F1 $0.226$, and net Sharpe $-0.546$ vs.\ No-RAG $0.275/0.263/{-}0.520$ (paired $\Delta\text{Acc}{=}{-}0.025$ $[-0.125,+0.075]$, $p{=}0.751$; $\Delta\text{Sharpe}{=}{-}0.026$, $p{=}0.553$; $p_H{=}1.000$). With Sharpe SE $0.447$ (80\%-power MDE $1.25$), this represents \emph{no statistically significant evidence of improvement}, not proof of zero effect.
-
-\paragraph{Secondary Source-Swap (Borderline) \& Multi-Window Audit.}
-In our secondary Source-Swap ablation, zero-embargo \texttt{BeigeBook-RAG} raises \texttt{Qwen2.5-7B} Macro-F1 by $+0.162$ $[+0.023,+0.303]$ ($p{=}0.012$, $p_{\text{BH}}{=}0.049$) and Down recall $0.22 \rightarrow 0.67$, \textbf{but remains borderline}: Holm-adjusted FWER is non-significant ($p_H{=}0.096$) and net Sharpe ($-0.002$ $[-0.859,+0.972]$) still trails Always~Up ($+0.169$). Table~\ref{tab:windows} illustrates why multi-window reporting matters: on 20y (\texttt{train=96}), \texttt{Sup.+GB-RAG} appeared to beat \texttt{Text-Only} ($0.500$ vs.\ $0.400$), but expanding to 28y (\texttt{train=159}) reversed that rank ($0.325$ vs.\ $0.550$) while ungated leakage climbed $15.6\% \rightarrow 44.4\% \rightarrow 54.3\%$.
+\subsection{Primary SPY Null, Source-Swap \& Window Audit}
+Table~\ref{tab:main} and Figure~\ref{fig:heldout} report held-out 2021--2025 results ($n{=}40$, mean $+0.26\%$, 60\% positive): neither BM25 nor trained \texttt{DualTrack-FT} Greenbook RAG improves \texttt{Qwen2.5-7B} over No-RAG (\texttt{GB-RAG FT}: Acc $0.250$, Macro-F1 $0.226$, Sharpe $-0.546$ vs.\ No-RAG $0.275/0.263/{-}0.520$; paired $\Delta\text{Acc}{=}{-}0.025$ $[-0.125,+0.075]$, $p{=}0.751$; $\Delta\text{Sharpe}{=}{-}0.026$, $p{=}0.553$; $p_H{=}1.000$). At Sharpe SE $0.447$ (MDE $1.25$), this represents \emph{no statistically significant evidence of improvement}, not proof of zero effect. Secondary Source-Swap \texttt{BeigeBook-RAG} raises Macro-F1 by $+0.162$ $[+0.023,+0.303]$ ($p{=}0.012$, $p_{\text{BH}}{=}0.049$) and Down recall $0.22{\rightarrow}0.67$, but stays \textbf{borderline} (Holm $p_H{=}0.096$, Sharpe $-0.002 <$ Always~Up $+0.169$). Multi-window reporting (Table~\ref{tab:windows}) shows 20y \texttt{Sup.+GB-RAG} ($0.500$ vs.\ $0.400$) reversed on 28y ($0.325$ vs.\ $0.550$) while retrieval P@3 strengthened ($0.408{\rightarrow}0.542$).
 
 \begin{table}[t]
 \centering
@@ -161,12 +151,42 @@ LLM BB-Swap Acc / F1 / SR & n/a & --- & .425 / .425 / $-$.002$^\dagger$ \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Side-by-side window audit ($^*$Llama~3 $n{=}16$; $^\dagger$\texttt{Qwen2.5-7B} $n{=}40$). Expanding label-free exposed fragile 20y supervised gains while raising retrieval P@3 ($0.408 \rightarrow 0.542$).}
+\caption{Side-by-side window audit ($^*$Llama~3 $n{=}16$; $^\dagger$\texttt{Qwen2.5-7B} $n{=}40$). Label-free expansion exposed fragile 20y supervised gains while lifting retrieval P@3 ($0.408{\rightarrow}0.542$).}
 \label{tab:windows}
 \end{table}
 
-\subsection{Pre-Registered \texttt{v2.0}: 12 Districts, BoG \& 2026}
-Table~\ref{tab:v2} and Appendix Figure~\ref{fig:v2} summarize our pre-registered \texttt{v2.0} extension (3,696 total docs: 2,770/2,772 12-district Beige Book reports + 471 Board of Governors FOMC Statements/Minutes + 8 pristine 2026 Beige Books). Pre-test multivariate Ridge weights (1998--2020, $n{=}183$) reveal clear regional heterogeneity: financial/tech hubs \textbf{Boston} ($+13.7$\,bps/SD), \textbf{New York} ($+9.8$), and \textbf{San Francisco} ($+8.5$, strongest VIX co-movement $r{=}{-}0.601$) carry positive weights whereas \textbf{Philadelphia} ($-10.1$) and \textbf{Chicago} ($-7.3$) carry negative weights. Across the 16-year pre-test expanding walk-forward (2005--2020, $n{=}128$), adding NLP layers raises Net Sharpe monotonically from $-0.149$ (NatSum) $\rightarrow -0.018$ (+12-District) $\rightarrow +0.069$ (+BoG) $\rightarrow$ \textbf{$+0.306$} (Primary \texttt{v2.0}, Cum.\ $+20.5\%$, beating Always~Up on Acc $p{=}0.026$, F1 $p{<}0.001$, and Reversal on Sharpe $p_H{=}0.025$). Yet frozen evaluation exposes regime fragility: on second-stage 2021--2025 ($n{=}40$), \texttt{v2.0} falls to $-0.154$ ($p_H{=}1.000$ vs.\ Always~Up $+0.169$). On the \textbf{pristine 2026 down-market holdout} ($n{=}8$, mean $-0.68\%$, Always~Up Sharpe $-1.494$), \texttt{A3 (+BoG)} ($+0.049$), \texttt{Secondary LogReg} ($+0.069$, Acc $0.500$), and \texttt{Qwen2.5 District-BoG-RAG} ($+0.038$) outperform Always~Up and No-RAG ($-1.489$), but wide $n{=}8$ CIs span zero and combined 2021--2026 ($n{=}48$) remains null ($p_H{=}1.000$).
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig6_shadow_greenbook_lupi.pdf}
+  \caption{Paradigm shift (\texttt{v3.0} \textbf{Shadow Greenbook}: Greenbook as training-time teacher, 1,040/1,040 strict 5y embargo checks, 0 violations). (a)~Out-of-sample AUROC (95\% CI; $^{**}p_H{<}0.02$ vs.\ Pure Market): ShadowGB hits $0.909$ on Staff Slowdowns and $0.784$ on Labor Deterioration vs.\ Stale 5y GB RAG ($0.544/0.534$). (b)~Real-time Pure-NLP $\Delta\text{UNEMP}$ recovery ($r{=}{+}0.711$, $R^2{=}{+}0.467$, DM $p_H{=}0.018$) + live unseen 2021--2026 forecast. (c)~20y \texttt{SPY} drawdown ($N{=}160$): ShadowGB halves MDD ($-53.0\%{\rightarrow}{-}23.3\%$, Calmar $0.205{\rightarrow}0.350$).}
+  \label{fig:shadow}
+\end{figure*}
+
+\subsection{Paradigm Shift: Greenbook as Training-Time Teacher (\texttt{v3.0}) \& \texttt{v2.0} Districts}
+Inference-time Greenbook RAG fails for five reasons: 5y-old macro regimes, priced-in Beige Books, weak LLM direction ($0.250$), small $n{=}40$ (MDE $1.25$), and shorting against bull beta. \textbf{Repurposing Greenbooks as a training-time privileged teacher (\texttt{v3.0} Shadow Greenbook) eliminates inference staleness ($0$-day lag) and wins all 6 primary tests after Holm correction ($p_H{<}0.02$, $p_{\text{BH}}{\le}0.015$; Table~\ref{tab:shadow}, Figure~\ref{fig:shadow}, Appendix Figure~\ref{fig:roc}):} on \textbf{Staff Slowdown (\texttt{gRGDPF0}$<1.5\%$, $N{=}112$)}, Stale 5y GB RAG is near chance (AUROC $0.544$) and Pure Market hits $0.778$, whereas \textbf{ShadowGB Pure NLP} (0 market prices) achieves \textbf{$0.897$} ($p_H{=}0.018$) and \textbf{ShadowGB Full} hits \textbf{$0.909$} (Acc $0.875$, F1 $0.814$, $p{=}0.0056$, $p_H{=}0.017$); on \textbf{Staff Labor Deterioration (\texttt{UNEMPF0}$>$\texttt{UNEMPB1}, $N{=}120$)}, \textbf{ShadowGB Pure NLP} achieves \textbf{AUROC $0.784$, Acc $0.817$, F1 $0.766$} vs.\ Pure Market $0.675/0.533/0.527$ ($p{=}0.0022$, $p_H{=}0.009$) and Stale 5y GB $0.534$; on continuous $\Delta\text{UNEMP}$ ($N{=}112$ pre-COVID), \textbf{ShadowGB Pure NLP} achieves RMSE $0.212$, \textbf{$R^2{=}{+}0.467$, $r{=}{+}0.711$} vs.\ Pure Market $0.305/{-}0.105/{+}0.184$ (HAC DM $p{=}0.0091$, $p_H{=}0.018$; Blend $p_H{=}0.009$) and Stale $0.465/{-}1.572$ ($p{=}0.0021$); and on \texttt{gRGDPF0}, ShadowGB Blend cuts RMSE $3.101{\rightarrow}1.360$ ($R^2{=}{+}0.299$, $r{=}{+}0.701$ vs.\ Market $+0.514$; full $N{=}120$ incl.\ COVID: Joint leads at RMSE $5.765$, $R^2{=}{+}0.139$, $r{=}{+}0.516$).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{\texttt{v3.0} Model (Strict 5y Embargo)} & \textbf{Slow.\ AUC} & \textbf{Lab.\ AUC / F1} & \textbf{$\Delta$UNEMP $R^2$ / $r$} & \textbf{GDP $r$} & \textbf{$p_H$ (vs.\ Mkt)} \\
+\midrule
+Stale 5y GB (RAG Proxy) & .544 & .534 / .531 & $-$1.572 / $-$.166 & $-$.137 & --- \\
+Pure Market (12 Signals) & .778 & .675 / .527 & $-$0.105 / $+$.184 & $+$.514 & ctrl \\
+NatSum Only (1 Doc) & .829 & .771 / .713 & $+$0.411 / $+$.657 & $+$.681 & --- \\
+\textbf{ShadowGB Pure NLP} & \textbf{.897} & \textbf{.784} / \textbf{.766} & \textbf{$+$0.467} / \textbf{$+$.711} & $+$.629 & \textbf{.018 / .009 / .018} \\
+\textbf{ShadowGB Full / Blend} & \textbf{.909} & \textbf{.780} / .744 & $+$0.295 / $+$.600 & \textbf{$+$.701} & \textbf{.017 / .008 / .009} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\texttt{v3.0} Shadow Greenbook recovery (1,040/1,040 embargo checks, 0 violations; Slowdown $N{=}112$, Labor $N{=}120$, cont.\ $N{=}112$ pre-COVID). All 6 primary tests beat Pure Market after Holm correction ($p_H{<}0.02$).}
+\label{tab:shadow}
+\end{table}
+
+\paragraph{Honest Equity \& Policy Market-Efficiency Boundary (\texttt{v2.0} \& \texttt{v3.0}).}
+Even with $0.909$ AUROC Fed-Staff recovery, public markets absorb macro signals quickly: pre-release market rates already forecast Next-FOMC Hike/Hold/Cut at Acc $0.825$ ($N{=}160$) / $0.875$ ($n{=}40$) vs.\ NLP-augmented $0.787$/$0.775$. On 20y inter-meeting \texttt{SPY} ($N{=}160$, Figure~\ref{fig:shadow}c), parameter-free \textbf{ShadowGB Overlay (\texttt{SPY}/\texttt{SHY})} halves MDD (\textbf{$-53.0\%{\rightarrow}{-}23.3\%$}) and lifts Calmar $+71\%$ (\textbf{$0.205{\rightarrow}0.350$}, Sharpe $+0.736$ vs.\ Buy-and-Hold $+0.745$), yet trails 2021--2025 Sharpe ($+0.628$ vs.\ $+1.016$) because Figure~\ref{fig:shadow}b tracked the Fed Staff's 2022--2023 ``phantom recession'' during an AI bull rally. Likewise, pre-registered \texttt{v2.0} 12-district + BoG models (Table~\ref{tab:v2}, Appendix Figure~\ref{fig:v2}) lift 16y WF Sharpe ($-0.149{\rightarrow}{+}0.306$, $n{=}128$, beating Reversal $p_H{=}0.025$; Boston $+13.7$, NY $+9.8$, SF $+8.5$ vs.\ Philadelphia $-10.1$, Chicago $-7.3$), fall to $-0.154$ on 2021--2025 ($p_H{=}1.000$), and preserve capital directionally in pristine 2026 ($n{=}8$: Always~Up $-1.494$ vs.\ A3 $+0.049$, LogReg $+0.069$, Qwen \texttt{v2} $+0.038$; wide CIs span zero; pooled $n{=}48$ null, $p_H{=}1.000$).
 
 \begin{table}[t]
 \centering
@@ -187,7 +207,7 @@ Secondary \texttt{v2.0} LogReg & \textbf{.397} & +0.204 & .274 & $-$0.209 & \tex
 \bottomrule
 \end{tabular}%
 }
-\caption{Pre-registered \texttt{v2.0} multi-document progression (frozen strictly on 1998--2020; zero 2021--2026 tuning). Pre-test WF ($n{=}128$) improves monotonically, whereas 2021--2025 ($n{=}40$) and pooled 2021--2026 ($n{=}48$) show no significant excess Sharpe ($p_H{=}1.000$).}
+\caption{Pre-registered \texttt{v2.0} progression (frozen on 1998--2020; zero 2021--2026 tuning). Pre-test WF ($n{=}128$) improves monotonically; 2021--2025 ($n{=}40$) and pooled 2021--2026 ($n{=}48$) remain null ($p_H{=}1.000$); 2026 ($n{=}8$) is regime sensitivity only.}
 \label{tab:v2}
 \end{table}
 
@@ -209,13 +229,13 @@ DualTrack InfoGap-RAG & 87.5\% & 10.0\% & 0.0\% & 0.0\% & 0.0\% & 0.480 \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Three-layer rationale audit ($^*$automated heuristic, not semantic truth; $^\dagger$No-RAG 0\% is structural without context). Legacy 4y human 0--2 scores (1.84 vs.\ 1.19) used a \textbf{single rater (no inter-rater $\kappa$)}. Leakage: 0/663 gated vs.\ 363/669 (54.3\%) ungated.}
+\caption{Three-layer rationale audit ($^*$automated heuristic, not semantic truth; $^\dagger$No-RAG 0\% is structural). Legacy 4y 0--2 human ratings (1.84 vs.\ 1.19) used a \textbf{single rater (no $\kappa$)}. Leakage: 0/663 gated vs.\ 363/669 (54.3\%) ungated.}
 \label{tab:rationales}
 \end{table}
 
 \section{Qualitative \& Quantitative Analysis}
 \label{sec:qual}
-Table~\ref{tab:rationales} and Table~\ref{tab:audit} decouple attribution from prediction: retrieval improves L1 traceability ($87.5\%$--$97.5\%$ vs.\ structural $0\%$ for No-RAG) and enforces $0.0\%$ future dates, \emph{not} directional Sharpe. Three concrete cases confirm L1 ID existence is not semantic faithfulness: (1)~\textbf{Supported (\texttt{BB\_2024\_01\_17}, DualTrack RAG):} accurately cites \texttt{GB\_2013\_07\_31} ($-0.01\%$, Flat) and rate pressure on autos/real estate, yet predicts Flat on a $+2.86\%$ Up rally; (2)~\textbf{Prefix-Swap / Self-Attribution (\texttt{BB\_2024\_09\_04}, GB-FT; \texttt{BB\_2021\_06\_02}, BM25):} \texttt{Qwen2.5-7B} wrote \texttt{BB\_2016\_09\_21} when supplied \texttt{GB\_2016\_09\_21}, and attributed \texttt{GB\_2000\_02\_02}'s $+2.44\%$ return to query \texttt{BB\_2021\_06\_02}; and (3)~\textbf{Invented Date (\texttt{BB\_2022\_03\_02}, Legacy Llama~3 No-RAG):} fabricated \texttt{Greenbook doc\_id: 20190220} (\texttt{2019-02-20}) with zero context. Exploratory contrarian fades span zero across both 28y \texttt{Qwen2.5-7B} ($+0.383$ $[-0.557,+1.220]$ vs.\ No-RAG $+0.369$, $p{=}0.459$) and 4y \texttt{Llama~3} ($+0.708$ $[-0.672,+2.342]$; Appendix Table~\ref{tab:expl}).
+Tables~\ref{tab:rationales} and \ref{tab:audit} decouple attribution from prediction: retrieval lifts L1 traceability ($87.5\%$--$97.5\%$ vs.\ structural $0\%$ for No-RAG) with $0.0\%$ future dates, \emph{not} directional Sharpe. Three cases show L1 existence $\neq$ semantic faithfulness: (1)~\textbf{Supported (\texttt{BB\_2024\_01\_17}, DualTrack RAG):} cites \texttt{GB\_2013\_07\_31} ($-0.01\%$, Flat) accurately yet predicts Flat on a $+2.86\%$ Up rally; (2)~\textbf{Prefix-Swap / Self-Attribution (\texttt{BB\_2024\_09\_04}, GB-FT; \texttt{BB\_2021\_06\_02}, BM25):} \texttt{Qwen2.5-7B} wrote \texttt{BB\_2016\_09\_21} when supplied \texttt{GB\_2016\_09\_21}, and attributed \texttt{GB\_2000\_02\_02}'s $+2.44\%$ return to query \texttt{BB\_2021\_06\_02}; and (3)~\textbf{Invented Date (\texttt{BB\_2022\_03\_02}, Llama~3 No-RAG):} fabricated \texttt{Greenbook doc\_id: 20190220} (\texttt{2019-02-20}). Exploratory fades span zero across 28y \texttt{Qwen2.5-7B} ($+0.383$ vs.\ No-RAG $+0.369$, $p{=}0.459$) and 4y \texttt{Llama~3} ($+0.708$; Appendix Table~\ref{tab:expl}).
 
 \begin{table}[t]
 \centering
@@ -247,31 +267,32 @@ Sup.\ Text-Only & .48/.67/.56 & .00/.00/.00 & .63/.75/.69 & {\tiny [[10,0,5],[7,
 \end{table}
 
 \section{Limitations \& Responsible Use}
-Key caveats: (1)~\textbf{Power \& reuse:} At $n{=}40$ (MDE $1.25$) and pristine 2026 ($n{=}8$), small Sharpe effects cannot be excluded; post-null 28y expansion and second-stage \texttt{v2.0} evaluation on 2021--2025 are explicitly disclosed. (2)~\textbf{Embargo \& memory:} Five-year-embargoed Greenbooks predate 2020, and open LLMs may retain pre-2024 memory (constant across RAG vs.\ No-RAG). (3)~\textbf{Cloud \& annotations:} Actual GCP spend is $\$0.00$; legacy 4y 0--2 ratings used one rater (no $\kappa$); L1--L3 are automated traceability/heuristics, not full semantic entailment. (4)~\textbf{Costs \& access:} 10\,bps omits borrow fees; git-ignored raw archives reproduce via \texttt{scripts/fetch\_corpus.py} + SHA-256 manifests. Strictly academic evaluation.
+Key caveats: (1)~\textbf{Power \& reuse:} At $n{=}40$ (MDE $1.25$) and pristine 2026 ($n{=}8$), small Sharpe effects cannot be excluded; post-null expansion and second-stage \texttt{v2.0} evaluation are disclosed. (2)~\textbf{Embargo:} Official 2021--2026 Greenbooks remain confidential until 2027--2032, so live \texttt{v3.0} projections are prospectively verifiable; LLM pre-2024 memory is constant across RAG vs.\ No-RAG. (3)~\textbf{Cloud \& annotations:} Cloud-portable only---\textbf{actual GCP spend is $\$0.00$} (all results run locally on M1~Max); legacy 4y 0--2 ratings used one rater (no $\kappa$); L1--L3 are heuristics, not entailment. (4)~\textbf{Costs \& access:} 10\,bps omits borrow fees; raw archives reproduce via \texttt{scripts/fetch\_corpus.py} + SHA-256 manifests. Strictly academic.
 
 \section{Conclusion}
-Across 28--29 years of audited Fed archives (\texttt{v1.0.1} 447 docs; \texttt{v2.0} 3,696 docs through 2026), supported NLP findings separate cleanly from trading alpha. \textbf{Supported:} dual gating removes $54.3\%$ leakage ($0/663$ gated, 6 embargo slots unfilled), \texttt{DualTrackBiEncoder} improves cross-doc and frozen regime retrieval ($p{<}0.009$), HAC-hardened descriptive tests show Beige Book tone mirrors VIX ($p_{\text{HAC}}{=}3.7{\times}10^{-4}$) with $2.3\times$ more hedging than Greenbooks, RAG lifts traceability to $95.0\%$--$97.5\%$, and 12-district + BoG features lift 16y pre-test WF Sharpe ($-0.149 \rightarrow +0.306$). \textbf{Unsupported:} five-year-embargoed Greenbooks do not significantly improve 5d \texttt{SPY} direction or Sharpe, secondary BeigeBook-RAG Macro-F1 is borderline (Holm $p_H{=}0.096$, negative Sharpe), and no model yields significant 2021--2026 Sharpe alpha ($p_H{=}1.000$).
+Across 29 years of Fed archives (3,696 docs + 183 Philadelphia Fed Greenbooks), separating \emph{how} Greenbooks are used resolves our primary null. \textbf{Unsupported:} retrieving 5y-embargoed Greenbooks at inference does not significantly improve 5d \texttt{SPY} accuracy/Sharpe ($p_H{=}1.000$), secondary BeigeBook-RAG is borderline ($p_H{=}0.096$, negative Sharpe), and no model yields significant 2021--2026 equity Sharpe alpha. \textbf{Supported:} dual gating eliminates $54.3\%$ leaks ($0/663$ gated, 6 embargo slots unfilled), \texttt{DualTrackBiEncoder} wins retrieval ($p{<}0.009$), HAC event studies verify priced-in VIX co-movement ($p_{\text{HAC}}{=}3.7{\times}10^{-4}$), RAG lifts traceability to $95.0\%$--$97.5\%$, and repurposing Greenbooks as a \textbf{training-time teacher (\texttt{v3.0} Shadow Greenbook)} beats both stale RAG and all 12 market signals across 6/6 Holm-significant macro tests ($p_H{<}0.02$; Slowdown AUROC $0.909$, Labor Acc $0.817$, $\Delta\text{UNEMP}$ $R^2{=}{+}0.467$) while halving 20y \texttt{SPY} MDD ($-53.0\%{\rightarrow}{-}23.3\%$).
 
 \clearpage
 \section*{Acknowledgements \& Author Contributions}
-We thank the HKUST COMP 4221 instructors and TAs for proposal feedback emphasizing release-date gating, pre-specified relevance judgments, priced-in market analysis, and decoupled rationale auditing. \textbf{Matthew Cheng (Cheng Kam Fung)} built Federal Reserve and 12-district/FOMC ingestion (\texttt{scripts/fetch\_corpus.py}), the \texttt{v1.0.1} cleaning/validation pipeline, cloud-portable GCP infrastructure, \texttt{DualTrackBiEncoder} retrieval, leakage slot diagnostics, and the \texttt{2024-01-17} audit; \textbf{Huahui Wu} built non-LLM, supervised, and \texttt{v2.0} district-weighting models, HAC event-study/Info-Gap analyses, paired bootstrap inference with Holm/BH corrections, full-report numeric auditing (\texttt{scripts/audit\_report\_numbers.py}), and three-layer rationale checks; \textbf{Cyril Cheng (Cheng Tsz Yiu)} built LLM JSON prompting (\texttt{Llama~3} and \texttt{Qwen2.5-7B}), the Gradio demo, and initial single-rater rationale annotations.
+{\small We thank the HKUST COMP 4221 instructors and TAs for feedback on release-date gating, pre-specified relevance, priced-in markets, and decoupled rationale audits. \textbf{Matthew Cheng (Cheng Kam Fung)} built Fed/district/FOMC/Philly-Fed ingestion (\texttt{scripts/fetch\_corpus.py}), \texttt{v1.0.1} cleaning/validation, cloud-portable GCP blueprints, \texttt{DualTrackBiEncoder}, \texttt{v3.0} Shadow Greenbook LUPI, leakage slot diagnostics, and the \texttt{2024-01-17} audit; \textbf{Huahui Wu} built non-LLM, supervised, and \texttt{v2.0} models, HAC event-study/Info-Gap and DM tests, paired bootstraps with Holm/BH controls, the 300+-assertion report auditor (\texttt{scripts/audit\_report\_numbers.py}), and three-layer rationale audits; \textbf{Cyril Cheng (Cheng Tsz Yiu)} built LLM JSON prompting (\texttt{Llama~3}/\texttt{Qwen2.5-7B}), the Gradio demo, and initial single-rater rationale annotations.}
 
 \bibliography{custom}
 
 \clearpage
 \appendix
+\renewcommand{\arraystretch}{0.88}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.77\textwidth]{figures/fig5_district_weights_and_v2.pdf}
-  \caption{Pre-registered \texttt{v2.0} 12-district analysis. (a)~Learned pre-test multivariate Ridge weights (1998--2020, $n{=}183$, bps/SD): Core financial/tech hubs (Boston, NY, SF) lead positive weights while Chicago/Philadelphia are negative. (b)~Monotonic pre-test WF Sharpe gain ($-0.149 \rightarrow +0.306$, $n{=}128$) contrasted with honest second-stage 2021--2025 ($n{=}40$) and pristine 2026 ($n{=}8$) out-of-sample results.}
+  \includegraphics[width=0.92\textwidth]{figures/fig5_district_weights_and_v2.pdf}
+  \caption{Pre-registered \texttt{v2.0} 12-district analysis. (a)~Pre-test Ridge weights (1998--2020, $n{=}183$, bps/SD): Boston ($+13.7$), NY ($+9.8$), SF ($+8.5$) vs.\ Philadelphia ($-10.1$), Chicago ($-7.3$). (b)~Monotonic pre-test WF Sharpe ($-0.149{\rightarrow}{+}0.306$, $n{=}128$) vs.\ honest 2021--2025 ($n{=}40$) and pristine 2026 ($n{=}8$).}
   \label{fig:v2}
 \end{figure*}
 
-\section{Coverage Audit, Leakage Slot Accounting \& \texttt{v2.0} Progression}
+\section{Coverage Audit, Slot Accounting \& Audit Log}
 \label{app:data}
 
-Table~\ref{tab:coverage} logs our label-free 50-year archive audit locking \texttt{v1.0.1} (1998--2025) and \texttt{v2.0} (adding 2,770/2,772 12-district reports, 471 FOMC Statements/Minutes, and 8 pristine 2026 Beige Books). Table~\ref{tab:slots} accounts exactly for the 6-slot difference between gated ($0/663$) and ungated ($363/669$) full-corpus leakage. Figure~\ref{fig:v2} plots learned pre-test 12-district weights and \texttt{v2.0} progression.
+Table~\ref{tab:coverage} logs our label-free 50-year archive audit locking \texttt{v1.0.1}--\texttt{v3.0}. Table~\ref{tab:slots} accounts for the 6-slot difference between gated ($0/663$) and ungated ($363/669$) leakage. Table~\ref{tab:auditlog} records all label-free provenance, extraction, and scoring audit fixes (including zero-centering \texttt{v2.0} \texttt{ContSh}).
 
 \begin{table}[h]
 \centering
@@ -279,14 +300,14 @@ Table~\ref{tab:coverage} logs our label-free 50-year archive audit locking \text
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{llllc}
 \toprule
-\textbf{Era} & \textbf{GB/TB PDFs} & \textbf{Beige Books} & \textbf{Market / BoG} & \textbf{Usable?} \\
+\textbf{Era} & \textbf{GB/TB + Philly} & \textbf{Beige Books} & \textbf{Market / BoG} & \textbf{Usable?} \\
 \midrule
 1970--1992 & Scanned/OCR & HTTP 404 & No SPY ($<$1993) & No \\
 1993--1997 & Digital (40) & 404 / '96(2) / '97(8) & SPY+VIX+IRX & GB Pool Only \\
-1998--2017 & GB/TB (160) & HTML (159$^*$) & SPY+12Dist+FOMC & \textbf{Yes (Train)} \\
-2018--2020 & Tealbook (24) & HTML (24) & SPY+12Dist+FOMC & \textbf{Yes (Dev)} \\
+1998--2017 & GB/TB (160)+Ph. & HTML (159$^*$) & SPY+12Dist+FOMC & \textbf{Yes (Train)} \\
+2018--2020 & TB (24)+Ph. & HTML (24) & SPY+12Dist+FOMC & \textbf{Yes (Dev)} \\
 2021--2025 & Embargoed & HTML (40) & SPY+12Dist+FOMC & \textbf{Yes (Test)} \\
-2026 (\texttt{v2.0}) & Embargoed & HTML (8) & SPY+12Dist+FOMC & \textbf{Pristine Holdout} \\
+2026 (\texttt{v2}/\texttt{v3}) & Embargoed & HTML (8) & SPY+12Dist+FOMC & \textbf{Pristine Holdout} \\
 \bottomrule
 \end{tabular}%
 }
@@ -300,7 +321,7 @@ Table~\ref{tab:coverage} logs our label-free 50-year archive audit locking \text
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Query Subset (28y, $N{=}223$, $k{=}3$)} & \textbf{Queries} & \textbf{Elig.\ GB} & \textbf{Gated Slots} & \textbf{Unfilled} \\
+\textbf{Query Subset (28y, $N{=}223$, $k{=}3$)} & \textbf{Queries} & \textbf{Elig.\ GB} & \textbf{Gated} & \textbf{Unfilled} \\
 \midrule
 \texttt{BB\_1998\_01\_21} (1998-01-21) & 1 & 0 & 0 & 3 \\
 \texttt{BB\_1998\_03\_18} (1998-03-18) & 1 & 1 & 1 & 2 \\
@@ -311,7 +332,7 @@ All later queries (1998-06--2025-11) & 220 & 3--224 & 660 & 0 \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Exact eligible-slots-per-query accounting (Audit Item~5): post-1993 Greenbooks clear their 5-year embargo starting Feb 1998, leaving 6 unfilled gated slots ($663{+}6{=}669$).}
+\caption{Exact eligible-slots-per-query accounting (Audit Item~5): post-1993 Greenbooks clear the 5y embargo starting Feb 1998, leaving 6 unfilled slots ($663{+}6{=}669$).}
 \label{tab:slots}
 \end{table}
 
@@ -325,12 +346,12 @@ All later queries (1998-06--2025-11) & 220 & 3--224 & 660 & 0 \\
 \midrule
 C.1 Raw URL/date audit & 1998--2002 BB PDFs parsed FOMC & Prefer explicit \texttt{beigeYYYYMMDD} \\
  & meeting date on 40/40 rows & / HTML date (\texttt{v1.0.1}) \\
-C.2 Legacy HTML/PDF & Unclosed \texttt{<p>} tags; 80/85 TB & Direct-child parser; $0.91w$ crop \\
- & vertical tabs (\texttt{o l t u O}) at 568pt & $\rightarrow$ 0/447 artifacts (\texttt{v1.0.1}) \\
-C.3 FOMC Minutes (\texttt{v2.0}) & 39/47 modern Minutes grabbed & Per-\texttt{fomc-meeting} parser; assert \\
- & top-row 2026 release date & lag $\in[19\text{d},58\text{d}]$ (\texttt{v2.0}) \\
-C.4--C.6 Leak, HAC, Audit & 363/669 leaks; i.i.d.\ $p$ inflated & 0/663 gate; HAC lag=4; 265-cell \\
- & by macro autocorrelation & verifier (\texttt{audit\_report\_numbers.py}) \\
+C.2 Legacy HTML/PDF & Unclosed \texttt{<p>}; 80/85 TB margin & Direct-child parser; $0.91w$ crop \\
+ & tabs (\texttt{o l t u O}) at 568pt & $\rightarrow$ 0/447 artifacts (\texttt{v1.0.1}) \\
+C.3 FOMC Minutes \& \texttt{v2} & 39/47 Minutes grabbed 2026 row; & Per-meeting parser (lag $[19,58]\text{d}$); \\
+ & \texttt{ContSh} had $-0.25$ short bias & zero-centered \texttt{ContSh} (\texttt{v2.0}) \\
+C.4--C.6 Leak, HAC, \texttt{v3} & 363/669 leaks; i.i.d.\ $p$ inflated; & 0/663 gate; HAC lag=4; 1,040/1,040 \\
+ & stale 5y RAG fails on SPY & LUPI embargo checks (\texttt{v3.0}) \\
 \bottomrule
 \end{tabular}%
 }
@@ -338,14 +359,21 @@ C.4--C.6 Leak, HAC, Audit & 363/669 leaks; i.i.d.\ $p$ inflated & 0/663 gate; HA
 \label{tab:auditlog}
 \end{table}
 
-\paragraph{Data Dictionary Summary (\texttt{v1.0.1} + \texttt{v2.0}).}
-Machine-readable specs live in \path{data/data_dictionary.yaml} and \path{data/DATA_DICTIONARY.md}. Core fields validated loudly by \path{src/validate_data.py}: \texttt{doc\_id}, \texttt{source}, \texttt{meeting\_date}, \texttt{public\_release\_date}, \texttt{outcome\_start}, \texttt{outcome\_end}, \texttt{text} (100\% sentence-terminated), \texttt{label}, \texttt{forward\_return}, \texttt{hist\_return\_*}, \texttt{split}, SHA-256 hashes, \texttt{extraction\_method}, \texttt{cleaning\_version}, \texttt{source\_url}, and \texttt{coverage\_era}. \texttt{v2.0} adds 12-district scores and release-lag-verified FOMC Board scores in \path{data/processed/v2/}.
+{\raggedright\paragraph{Data Dictionary Summary (\texttt{v1.0.1}--\texttt{v3.0}).}
+Specs live in \path{data/data_dictionary.yaml} and \path{data/DATA_DICTIONARY.md}; validated by \path{src/validate_data.py}: \texttt{doc\_id}, \texttt{source}, \texttt{meeting\_date}, \texttt{public\_release\_date}, \texttt{outcome\_start}, \texttt{outcome\_end}, \texttt{text}, \texttt{label}, \texttt{forward\_return}, \texttt{hist\_return\_*}, \texttt{split}, SHA-256 hashes, \texttt{extraction\_method}, \texttt{cleaning\_version}, \texttt{source\_url}, \texttt{coverage\_era}, plus 12-district/BoG/Philly-Fed panels in \path{data/processed/{v2,v3}/}.\par}
 
-\section{Cloud Compute, Reproducibility \& Exploratory Tables}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig7_shadow_gb_roc_and_districts.pdf}
+  \caption{Supplementary \texttt{v3.0} Shadow Greenbook diagnostics (strict 5y embargo). (a)~Exact OOS ROC curves for Staff Slowdown (\texttt{gRGDPF0}$<1.5\%$, $N{=}112$): ShadowGB Full ($0.909$) and Pure NLP ($0.897$) dominate Pure Market ($0.778$) and Stale 5y GB RAG ($0.544$). (b)~12-district macro-lexicon contrast (1998--2020): San Francisco ($+26.3$), Kansas City ($+21.9$), and Chicago ($+21.5$) show the sharpest growth-lexicon drops during staff slowdowns.}
+  \label{fig:roc}
+\end{figure*}
+
+\section{Cloud Portability, ROC Diagnostics \& Exploratory Tables}
 \label{app:cloud}
 
-\paragraph{Cloud Migration, Cost \& External Reproduction.}
-Our containerized Vertex~AI blueprint (\texttt{cloud/}) targets Spot NVIDIA~L4/T4 GPUs with deterministic GCS URIs and Secret Manager credentials; \texttt{RUN\_ENV=cloud} enforces \texttt{cuda}$\rightarrow$\texttt{cpu} (zero MPS/Ollama). Actual GCP spend is \textbf{$\$0.00$} (no local \texttt{gcloud}); estimated Spot GCP cost is \textbf{$\$0.48$}/run (budget cap $\$20$/mo). Because raw Fed PDFs/HTML are git-ignored, external reviewers reproduce the full corpus via \texttt{python} \path{scripts/fetch_corpus.py} (verifying SHA-256 hashes against \path{reproducibility_manifest_cloud.json}) and verify all tests + 265 report checks via \texttt{RUN\_ENV=cloud bash run\_all.sh}.
+\paragraph{Cloud Portability, Cost \& External Reproduction.}
+Our Vertex~AI blueprint (\texttt{cloud/}) targets Spot NVIDIA~L4/T4 GPUs with GCS URIs; \texttt{RUN\_ENV=cloud} enforces \texttt{cuda}$\rightarrow$\texttt{cpu} (zero MPS/Ollama). \textbf{Live GCP was not executed (actual spend $\$0.00$; estimated Spot $\$0.48$/run)}; all reported numbers ran locally on Apple M1~Max. External reviewers reproduce git-ignored Fed/Philly-Fed archives via \texttt{python} \path{scripts/fetch_corpus.py} and verify all 23 tests + 300+ report checks via \texttt{RUN\_ENV=cloud bash run\_all.sh}.
 
 \begin{table}[h]
 \centering
@@ -359,8 +387,8 @@ Python / PyTorch / Transformers & \texttt{3.12.3} / \texttt{2.15.0} / \texttt{5.
 Sentence-Trans.\ / FAISS / yfinance & \texttt{6.3.0} / \texttt{1.16.0} / \texttt{1.8.0} \\
 \texttt{all-MiniLM-L6-v2} / \texttt{ProsusAI/finbert} & \texttt{1110a243...} / \texttt{0bc2ac10...} \\
 \texttt{Qwen2.5-7B} (local GGUF SHA-256) & \texttt{845dbda0ea48ed74...a0b697e} (temp 0, seed 42) \\
-Frozen \texttt{v1.0.1} CSV / \texttt{v2.0} Corpus & \texttt{25c66931...} (447) / 2,770 dist + 471 FOMC \\
-Fetch \& Full-Audit Scripts & \texttt{scripts/\{fetch\_corpus,audit\_report\_numbers\}.py} \\
+Frozen \texttt{v1.0.1} / \texttt{v2.0} / \texttt{v3.0} Data & \texttt{25c66931...} (447) / 3,696 Fed / 183 Philly GBs \\
+GCP Compute Status & Cloud-portable only; \textbf{actual GCP spend $\$0.00$} \\
 Code Repository (Public GitHub) & \url{https://github.com/matthewkfc/GreenBook-FinRAG} \\
 Video Presentation & \texttt{VIDEO\_LINK\_PLACEHOLDER} (blocking TODO) \\
 \bottomrule
@@ -371,7 +399,7 @@ Video Presentation & \texttt{VIDEO\_LINK\_PLACEHOLDER} (blocking TODO) \\
 \end{table}
 
 \paragraph{Controlled Prompt \& 0--2 Semantic Faithfulness Rubric.}
-All \texttt{Qwen2.5-7B} conditions share identical ternary label definitions (\texttt{Up > +1\%}, \texttt{Down < -1\%}, \texttt{Flat} otherwise over $T{+}1\rightarrow T{+}6$ Open), observable pre-query macro context, and Beige Book text; RAG prompts append time-gated excerpts with \texttt{doc\_id}, release/outcome dates, and realized returns. Strict 0--2 human rubric (for future dual-rater studies): \textbf{2 (Supported)} cites $\ge 1$ retrieved ID accurately with all claims entailed by supplied text/metadata; \textbf{1 (Partial)} cites valid facts without date fabrication but omits an ID or has a minor prefix slip; \textbf{0 (Unsupported)} fabricates IDs/dates/returns or contradicts cited text.
+All \texttt{Qwen2.5-7B} conditions share identical ternary rules (\texttt{Up > +1\%}, \texttt{Down < -1\%}, \texttt{Flat} otherwise over $T{+}1{\rightarrow}T{+}6$ Open), observable pre-query context, and Beige Book text; RAG prompts append time-gated excerpts with \texttt{doc\_id}, release/outcome dates, and returns. Strict 0--2 rubric (for future dual-rater studies): \textbf{2 (Supported)} cites $\ge 1$ retrieved ID accurately with entailed claims; \textbf{1 (Partial)} cites valid facts without invented dates but omits an ID or swaps prefix; \textbf{0 (Unsupported)} fabricates IDs/dates/returns or contradicts text.
 
 \begin{table}[h]
 \centering

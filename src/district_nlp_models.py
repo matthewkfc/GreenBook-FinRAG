@@ -1129,8 +1129,9 @@ def run_v2_district_experiments() -> Dict[str, Any]:
                     preds = _apply_return_thresholds(raw["score"], params["th_up"], params["th_down"])
                 return preds, raw["score"]
             preds = _apply_downside_filter(raw["p_down"], raw["p_pos"], params["tau_short"], params["tau_cash"], params["tau_long"])
-            # Continuous proxy score = p_pos - 0.5 - p_down
-            return preds, raw["p_pos"] - 0.5 - raw["p_down"]
+            # Zero-centered continuous proxy score: (p_pos - 0.5) - (p_down - tau_cash)
+            # Fixes earlier asymmetric permanent short bias (p_pos - 0.5 - p_down had mean -0.25)
+            return preds, (raw["p_pos"] - 0.5) - (raw["p_down"] - float(params["tau_cash"]))
 
         if kind == "ensemble_er":
             s_list = []
@@ -1150,7 +1151,7 @@ def run_v2_district_experiments() -> Dict[str, Any]:
                 pp_l.append(r_m["p_pos"])
             b_pd, b_pp = np.mean(np.column_stack(pd_l), axis=1), np.mean(np.column_stack(pp_l), axis=1)
             preds = _apply_downside_filter(b_pd, b_pp, params["tau_short"], params["tau_cash"], params["tau_long"])
-            return preds, b_pp - 0.5 - b_pd
+            return preds, (b_pp - 0.5) - (b_pd - float(params["tau_cash"]))
 
         raise ValueError(f"Unsupported frozen kind: {kind}")
 

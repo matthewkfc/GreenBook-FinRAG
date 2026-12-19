@@ -1,884 +1,884 @@
 doc_id,public_release_date,split,system,prediction,raw_score,gold_label,forward_return
-BB_2005_01_19,2005-01-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.431512,Flat,-0.005937
-BB_2005_03_09,2005-03-09,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.111635,Down,-0.015594
-BB_2005_04_20,2005-04-20,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.162822,Flat,0.004181
-BB_2005_06_15,2005-06-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.341305,Flat,0.006192
-BB_2005_07_27,2005-07-27,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.420474,Flat,0.002178
-BB_2005_09_07,2005-09-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.335498,Flat,-0.000566
-BB_2005_10_19,2005-10-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.238177,Flat,-0.002427
-BB_2005_11_30,2005-11-30,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.244203,Flat,0.001587
-BB_2006_01_18,2006-01-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.389978,Flat,-0.006868
-BB_2006_03_15,2006-03-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.39397,Flat,-0.001771
-BB_2006_04_26,2006-04-26,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.264741,Flat,0.009084
-BB_2006_06_14,2006-06-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.424223,Up,0.012524
-BB_2006_07_26,2006-07-26,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.225816,Flat,-0.000314
-BB_2006_09_06,2006-09-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.192212,Up,0.014609
-BB_2006_10_12,2006-10-12,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.399405,Flat,0.004994
-BB_2006_11_29,2006-11-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.156841,Up,0.011321
-BB_2007_01_17,2007-01-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.229514,Flat,0.00482
-BB_2007_03_07,2007-03-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.115775,Down,-0.011171
-BB_2007_04_25,2007-04-25,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.071511,Flat,0.003212
-BB_2007_06_13,2007-06-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.066482,Flat,-0.002162
-BB_2007_07_25,2007-07-25,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.069351,Down,-0.022838
-BB_2007_09_05,2007-09-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.262373,Flat,0.004055
-BB_2007_10_17,2007-10-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.276316,Down,-0.01173
-BB_2007_11_28,2007-11-28,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.404695,Up,0.013709
-BB_2008_01_16,2008-01-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.29844,Flat,-0.009433
-BB_2008_03_05,2008-03-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.314101,Down,-0.025342
-BB_2008_04_16,2008-04-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.187397,Up,0.015145
-BB_2008_06_11,2008-06-11,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.494835,Flat,-0.003343
-BB_2008_07_23,2008-07-23,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.299966,Flat,-0.007324
-BB_2008_09_03,2008-09-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.36336,Down,-0.038198
-BB_2008_10_15,2008-10-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.198788,Down,-0.010954
-BB_2008_12_03,2008-12-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.474154,Up,0.040437
-BB_2009_01_14,2009-01-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.485419,Down,-0.038279
-BB_2009_03_04,2009-03-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.50049,Up,0.035948
-BB_2009_04_15,2009-04-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.332937,Down,-0.014197
-BB_2009_06_10,2009-06-10,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.383055,Down,-0.030556
-BB_2009_07_29,2009-07-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.393485,Up,0.020641
-BB_2009_09_09,2009-09-09,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.448279,Up,0.032466
-BB_2009_10_21,2009-10-21,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.302486,Down,-0.027729
-BB_2009_12_02,2009-12-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.308723,Flat,-0.00762
-BB_2010_01_13,2010-01-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.130604,Down,-0.028736
-BB_2010_03_03,2010-03-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.515516,Up,0.020009
-BB_2010_04_14,2010-04-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.186603,Flat,-0.009753
-BB_2010_06_09,2010-06-09,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.28714,Up,0.040979
-BB_2010_07_28,2010-07-28,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.191555,Flat,0.006546
-BB_2010_09_08,2010-09-08,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.221376,Flat,0.009673
-BB_2010_10_20,2010-10-20,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.263753,Flat,0.005574
-BB_2010_12_01,2010-12-01,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.171024,Up,0.022855
-BB_2011_01_12,2011-01-12,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.137189,Flat,0.001944
-BB_2011_03_02,2011-03-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.178768,Down,-0.010574
-BB_2011_04_13,2011-04-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.044257,Up,0.023642
-BB_2011_06_08,2011-06-08,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.326872,Down,-0.01328
-BB_2011_07_27,2011-07-27,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.094008,Down,-0.04732
-BB_2011_09_07,2011-09-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.472773,Flat,0.009032
-BB_2011_10_19,2011-10-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.275574,Up,0.051059
-BB_2011_11_30,2011-11-30,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.197826,Flat,0.00841
-BB_2012_01_11,2012-01-11,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.186944,Up,0.012889
-BB_2012_02_29,2012-02-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.071956,Flat,-0.005754
-BB_2012_04_11,2012-04-11,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.271718,Up,0.010938
-BB_2012_06_06,2012-06-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.232165,Flat,-0.008467
-BB_2012_07_18,2012-07-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.288221,Down,-0.012786
-BB_2012_08_29,2012-08-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.049765,Up,0.022073
-BB_2012_10_10,2012-10-10,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.266222,Up,0.010673
-BB_2012_11_28,2012-11-28,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.29774,Flat,-0.004367
-BB_2013_01_16,2013-01-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.171301,Up,0.01476
-BB_2013_03_06,2013-03-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.368723,Up,0.010407
-BB_2013_04_17,2013-04-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.117566,Up,0.019115
-BB_2013_06_05,2013-06-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.134658,Flat,0.002853
-BB_2013_07_17,2013-07-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.154744,Flat,-0.000534
-BB_2013_09_04,2013-09-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.142916,Up,0.021043
-BB_2013_10_16,2013-10-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.270697,Up,0.020715
-BB_2013_12_04,2013-12-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.207608,Flat,-0.004291
-BB_2014_01_15,2014-01-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.265469,Down,-0.014543
-BB_2014_03_05,2014-03-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.013268,Flat,-0.001966
-BB_2014_04_16,2014-04-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.28597,Flat,0.007209
-BB_2014_06_04,2014-06-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.156447,Flat,0.006618
-BB_2014_07_16,2014-07-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.131892,Flat,0.0075
-BB_2014_09_03,2014-09-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.049058,Flat,-0.007817
-BB_2014_10_15,2014-10-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.144705,Up,0.063148
-BB_2014_12_03,2014-12-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.04963,Down,-0.017635
-BB_2015_01_14,2015-01-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.28342,Up,0.020632
-BB_2015_03_04,2015-03-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.153946,Down,-0.025449
-BB_2015_04_15,2015-04-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.276482,Flat,0.000571
-BB_2015_06_03,2015-06-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.154958,Flat,0.001943
-BB_2015_07_15,2015-07-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.258767,Flat,-0.001605
-BB_2015_09_02,2015-09-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.095601,Flat,-0.004484
-BB_2015_10_14,2015-10-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.047097,Up,0.014494
-BB_2015_12_02,2015-12-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.412138,Down,-0.016329
-BB_2016_01_13,2016-01-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.306767,Flat,0.001214
-BB_2016_03_02,2016-03-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.188114,Flat,0.005886
-BB_2016_04_13,2016-04-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.384213,Flat,0.009852
-BB_2016_06_01,2016-06-01,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.021735,Flat,0.00815
-BB_2016_07_13,2016-07-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.320815,Flat,0.002588
-BB_2016_09_07,2016-09-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.243129,Down,-0.02589
-BB_2016_10_19,2016-10-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.334148,Flat,0.00332
-BB_2016_11_30,2016-11-30,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.06735,Up,0.017397
-BB_2017_01_18,2017-01-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.160759,Up,0.011286
-BB_2017_03_01,2017-03-01,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.039658,Down,-0.011939
-BB_2017_04_19,2017-04-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.145617,Up,0.019731
-BB_2017_05_31,2017-05-31,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.154984,Flat,0.007439
-BB_2017_07_12,2017-07-12,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.250077,Up,0.013359
-BB_2017_09_06,2017-09-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.048951,Up,0.010313
-BB_2017_10_18,2017-10-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.144719,Flat,0.004552
-BB_2017_11_29,2017-11-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,-0.078984,Flat,0.001176
-BB_2018_01_17,2018-01-17,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.067647,Up,0.016745
-BB_2018_03_07,2018-03-07,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,-0.097121,Flat,0.008518
-BB_2018_04_18,2018-04-18,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,-0.036253,Down,-0.018024
-BB_2018_05_30,2018-05-30,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,-0.035688,Up,0.021312
-BB_2018_07_18,2018-07-18,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.085642,Up,0.01031
-BB_2018_09_12,2018-09-12,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.07968,Flat,0.007991
-BB_2018_10_24,2018-10-24,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.077699,Up,0.015783
-BB_2018_12_05,2018-12-05,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.04206,Flat,0.002256
-BB_2019_01_16,2019-01-16,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.180562,Up,0.021538
-BB_2019_03_06,2019-03-06,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.077819,Up,0.0164
-BB_2019_04_17,2019-04-17,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.075175,Flat,0.006894
-BB_2019_06_05,2019-06-05,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.16669,Up,0.021568
-BB_2019_07_17,2019-07-17,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,0.009492,Up,0.012619
-BB_2019_09_04,2019-09-04,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,-0.007302,Up,0.015027
-BB_2019_10_16,2019-10-16,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.252735,Flat,0.004105
-BB_2019_11_27,2019-11-27,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.185186,Flat,-0.00235
-BB_2020_01_15,2020-01-15,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.144419,Flat,0.008311
-BB_2020_03_04,2020-03-04,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.038981,Down,-0.160601
-BB_2020_04_15,2020-04-15,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Down,-0.416252,Flat,0.0048
-BB_2020_05_27,2020-05-27,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.214574,Up,0.021205
-BB_2020_07_15,2020-07-15,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.288137,Up,0.020889
-BB_2020_09_02,2020-09-02,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.089932,Down,-0.056341
-BB_2020_10_21,2020-10-21,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.050931,Down,-0.046798
-BB_2020_12_02,2020-12-02,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.258238,Flat,-0.003573
-BB_2021_01_13,2021-01-13,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.276289,Flat,0.004361
-BB_2021_03_03,2021-03-03,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.221238,Up,0.028881
-BB_2021_04_14,2021-04-14,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.070402,Flat,0.005196
-BB_2021_06_02,2021-06-02,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.0912,Up,0.012229
-BB_2021_07_14,2021-07-14,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.191437,Flat,-0.000161
-BB_2021_09_08,2021-09-08,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.179375,Flat,-0.0075
-BB_2021_10_20,2021-10-20,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.007341,Flat,0.008168
-BB_2021_12_01,2021-12-01,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.125183,Up,0.038648
-BB_2022_01_12,2022-01-12,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.136346,Down,-0.056397
-BB_2022_03_02,2022-03-02,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.075962,Down,-0.040752
-BB_2022_04_20,2022-04-20,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.025696,Down,-0.058523
-BB_2022_06_01,2022-06-01,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.331757,Flat,-0.000195
-BB_2022_07_13,2022-07-13,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.027502,Up,0.055004
-BB_2022_09_07,2022-09-07,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.138539,Flat,-0.006146
-BB_2022_10_19,2022-10-19,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.196019,Up,0.040866
-BB_2022_11_30,2022-11-30,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.22611,Down,-0.033344
-BB_2023_01_18,2023-01-18,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.233942,Up,0.035366
-BB_2023_03_08,2023-03-08,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.060566,Down,-0.032321
-BB_2023_04_19,2023-04-19,test_2021_2025,A1_NatSum_Only (Frozen Arch),Down,-0.413727,Down,-0.010238
-BB_2023_05_31,2023-05-31,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.283582,Up,0.020402
-BB_2023_07_12,2023-07-12,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.210468,Up,0.013999
-BB_2023_09_06,2023-09-06,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.091864,Up,0.013451
-BB_2023_10_18,2023-10-18,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.037738,Down,-0.033647
-BB_2023_11_29,2023-11-29,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.263186,Flat,0.003139
-BB_2024_01_17,2024-01-17,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.246598,Up,0.028628
-BB_2024_03_06,2024-03-06,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.133694,Flat,0.007464
-BB_2024_04_17,2024-04-17,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.102766,Flat,-0.005578
-BB_2024_05_29,2024-05-29,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.053246,Up,0.019942
-BB_2024_07_17,2024-07-17,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.120208,Down,-0.030725
-BB_2024_09_04,2024-09-04,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.087692,Flat,0.007479
-BB_2024_10_23,2024-10-23,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.234935,Flat,-0.007621
-BB_2024_12_04,2024-12-04,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.013153,Flat,-0.001777
-BB_2025_01_15,2025-01-15,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.010349,Up,0.026322
-BB_2025_03_05,2025-03-05,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.090145,Down,-0.029523
-BB_2025_04_23,2025-04-23,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.078142,Up,0.044064
-BB_2025_06_04,2025-06-04,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.248953,Flat,0.003982
-BB_2025_07_16,2025-07-16,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.13964,Up,0.016336
-BB_2025_09_03,2025-09-03,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.168757,Up,0.015145
-BB_2025_10_15,2025-10-15,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.038603,Flat,0.001949
-BB_2025_11_26,2025-11-26,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,-0.150951,Flat,0.006771
-BB_2026_01_14,2026-01-14,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,-0.14899,Flat,-0.009243
-BB_2026_03_04,2026-03-04,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.010938,Down,-0.01601
-BB_2026_04_15,2026-04-15,pristine_2026,A1_NatSum_Only (Frozen Arch),Flat,-0.139355,Up,0.012039
-BB_2026_06_03,2026-06-03,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.023278,Down,-0.031033
-BB_2026_07_15,2026-07-15,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,-0.0728,Down,-0.017788
-BB_2026_09_02,2026-09-02,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,-0.148186,Flat,-0.004141
-BB_2026_10_14,2026-10-14,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,-0.174555,Flat,0.000157
-BB_2026_11_25,2026-11-25,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,-0.093718,Up,0.011366
-BB_2005_01_19,2005-01-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.154841,Flat,-0.005937
-BB_2005_03_09,2005-03-09,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.016308,Down,-0.015594
-BB_2005_04_20,2005-04-20,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.229552,Flat,0.004181
-BB_2005_06_15,2005-06-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.145259,Flat,0.006192
-BB_2005_07_27,2005-07-27,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.264643,Flat,0.002178
-BB_2005_09_07,2005-09-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.118762,Flat,-0.000566
-BB_2005_10_19,2005-10-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.231915,Flat,-0.002427
-BB_2005_11_30,2005-11-30,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.273594,Flat,0.001587
-BB_2006_01_18,2006-01-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.024189,Flat,-0.006868
-BB_2006_03_15,2006-03-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.248841,Flat,-0.001771
-BB_2006_04_26,2006-04-26,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.060439,Flat,0.009084
-BB_2006_06_14,2006-06-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.213925,Up,0.012524
-BB_2006_07_26,2006-07-26,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.177297,Flat,-0.000314
-BB_2006_09_06,2006-09-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.265018,Up,0.014609
-BB_2006_10_12,2006-10-12,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.279082,Flat,0.004994
-BB_2006_11_29,2006-11-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.123628,Up,0.011321
-BB_2007_01_17,2007-01-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.276974,Flat,0.00482
-BB_2007_03_07,2007-03-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.108676,Down,-0.011171
-BB_2007_04_25,2007-04-25,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.058127,Flat,0.003212
-BB_2007_06_13,2007-06-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.032629,Flat,-0.002162
-BB_2007_07_25,2007-07-25,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.172586,Down,-0.022838
-BB_2007_09_05,2007-09-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.334135,Flat,0.004055
-BB_2007_10_17,2007-10-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.463458,Down,-0.01173
-BB_2007_11_28,2007-11-28,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.381788,Up,0.013709
-BB_2008_01_16,2008-01-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.431824,Flat,-0.009433
-BB_2008_03_05,2008-03-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.272358,Down,-0.025342
-BB_2008_04_16,2008-04-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.453017,Up,0.015145
-BB_2008_06_11,2008-06-11,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.52727,Flat,-0.003343
-BB_2008_07_23,2008-07-23,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.473292,Flat,-0.007324
-BB_2008_09_03,2008-09-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.448465,Down,-0.038198
-BB_2008_10_15,2008-10-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.385685,Down,-0.010954
-BB_2008_12_03,2008-12-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.604038,Up,0.040437
-BB_2009_01_14,2009-01-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.561969,Down,-0.038279
-BB_2009_03_04,2009-03-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.620904,Up,0.035948
-BB_2009_04_15,2009-04-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.672817,Down,-0.014197
-BB_2009_06_10,2009-06-10,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.628309,Down,-0.030556
-BB_2009_07_29,2009-07-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.709961,Up,0.020641
-BB_2009_09_09,2009-09-09,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.618353,Up,0.032466
-BB_2009_10_21,2009-10-21,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.690482,Down,-0.027729
-BB_2009_12_02,2009-12-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.551105,Flat,-0.00762
-BB_2010_01_13,2010-01-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.438095,Down,-0.028736
-BB_2010_03_03,2010-03-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.470263,Up,0.020009
-BB_2010_04_14,2010-04-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.267651,Flat,-0.009753
-BB_2010_06_09,2010-06-09,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.200363,Up,0.040979
-BB_2010_07_28,2010-07-28,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.34441,Flat,0.006546
-BB_2010_09_08,2010-09-08,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.392209,Flat,0.009673
-BB_2010_10_20,2010-10-20,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.355624,Flat,0.005574
-BB_2010_12_01,2010-12-01,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.120854,Up,0.022855
-BB_2011_01_12,2011-01-12,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.012116,Flat,0.001944
-BB_2011_03_02,2011-03-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.109896,Down,-0.010574
-BB_2011_04_13,2011-04-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.001813,Up,0.023642
-BB_2011_06_08,2011-06-08,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.103698,Down,-0.01328
-BB_2011_07_27,2011-07-27,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.244067,Down,-0.04732
-BB_2011_09_07,2011-09-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.535147,Flat,0.009032
-BB_2011_10_19,2011-10-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.46534,Up,0.051059
-BB_2011_11_30,2011-11-30,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.330327,Flat,0.00841
-BB_2012_01_11,2012-01-11,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.270609,Up,0.012889
-BB_2012_02_29,2012-02-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.011877,Flat,-0.005754
-BB_2012_04_11,2012-04-11,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.042649,Up,0.010938
-BB_2012_06_06,2012-06-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.102728,Flat,-0.008467
-BB_2012_07_18,2012-07-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.138002,Down,-0.012786
-BB_2012_08_29,2012-08-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.250595,Up,0.022073
-BB_2012_10_10,2012-10-10,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.075518,Up,0.010673
-BB_2012_11_28,2012-11-28,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.112835,Flat,-0.004367
-BB_2013_01_16,2013-01-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.047095,Up,0.01476
-BB_2013_03_06,2013-03-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.163217,Up,0.010407
-BB_2013_04_17,2013-04-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.055323,Up,0.019115
-BB_2013_06_05,2013-06-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.129738,Flat,0.002853
-BB_2013_07_17,2013-07-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.171427,Flat,-0.000534
-BB_2013_09_04,2013-09-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.002614,Up,0.021043
-BB_2013_10_16,2013-10-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.090484,Up,0.020715
-BB_2013_12_04,2013-12-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.18757,Flat,-0.004291
-BB_2014_01_15,2014-01-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.117893,Down,-0.014543
-BB_2014_03_05,2014-03-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.008061,Flat,-0.001966
-BB_2014_04_16,2014-04-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.172833,Flat,0.007209
-BB_2014_06_04,2014-06-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.139027,Flat,0.006618
-BB_2014_07_16,2014-07-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.056211,Flat,0.0075
-BB_2014_09_03,2014-09-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.001196,Flat,-0.007817
-BB_2014_10_15,2014-10-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.084849,Up,0.063148
-BB_2014_12_03,2014-12-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.075586,Down,-0.017635
-BB_2015_01_14,2015-01-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.107486,Up,0.020632
-BB_2015_03_04,2015-03-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.07219,Down,-0.025449
-BB_2015_04_15,2015-04-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.208762,Flat,0.000571
-BB_2015_06_03,2015-06-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.194578,Flat,0.001943
-BB_2015_07_15,2015-07-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.075437,Flat,-0.001605
-BB_2015_09_02,2015-09-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.083025,Flat,-0.004484
-BB_2015_10_14,2015-10-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.045584,Up,0.014494
-BB_2015_12_02,2015-12-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.078124,Down,-0.016329
-BB_2016_01_13,2016-01-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.257138,Flat,0.001214
-BB_2016_03_02,2016-03-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.178561,Flat,0.005886
-BB_2016_04_13,2016-04-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.275425,Flat,0.009852
-BB_2016_06_01,2016-06-01,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.044692,Flat,0.00815
-BB_2016_07_13,2016-07-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.031924,Flat,0.002588
-BB_2016_09_07,2016-09-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.252315,Down,-0.02589
-BB_2016_10_19,2016-10-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.075882,Flat,0.00332
-BB_2016_11_30,2016-11-30,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.037831,Up,0.017397
-BB_2017_01_18,2017-01-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.163115,Up,0.011286
-BB_2017_03_01,2017-03-01,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.02725,Down,-0.011939
-BB_2017_04_19,2017-04-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.198793,Up,0.019731
-BB_2017_05_31,2017-05-31,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.174783,Flat,0.007439
-BB_2017_07_12,2017-07-12,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.155625,Up,0.013359
-BB_2017_09_06,2017-09-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.11753,Up,0.010313
-BB_2017_10_18,2017-10-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.034282,Flat,0.004552
-BB_2017_11_29,2017-11-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,-0.002685,Flat,0.001176
-BB_2018_01_17,2018-01-17,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.027698,Up,0.016745
-BB_2018_03_07,2018-03-07,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,-0.007865,Flat,0.008518
-BB_2018_04_18,2018-04-18,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,-0.074509,Down,-0.018024
-BB_2018_05_30,2018-05-30,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.00191,Up,0.021312
-BB_2018_07_18,2018-07-18,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.073311,Up,0.01031
-BB_2018_09_12,2018-09-12,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,-0.051323,Flat,0.007991
-BB_2018_10_24,2018-10-24,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.13394,Up,0.015783
-BB_2018_12_05,2018-12-05,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.030688,Flat,0.002256
-BB_2019_01_16,2019-01-16,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,-0.005599,Up,0.021538
-BB_2019_03_06,2019-03-06,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,-0.00887,Up,0.0164
-BB_2019_04_17,2019-04-17,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,-0.007131,Flat,0.006894
-BB_2019_06_05,2019-06-05,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.145491,Up,0.021568
-BB_2019_07_17,2019-07-17,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.052633,Up,0.012619
-BB_2019_09_04,2019-09-04,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,-0.159816,Up,0.015027
-BB_2019_10_16,2019-10-16,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.010696,Flat,0.004105
-BB_2019_11_27,2019-11-27,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.075693,Flat,-0.00235
-BB_2020_01_15,2020-01-15,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.020302,Flat,0.008311
-BB_2020_03_04,2020-03-04,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.091985,Down,-0.160601
-BB_2020_04_15,2020-04-15,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Down,-0.400212,Flat,0.0048
-BB_2020_05_27,2020-05-27,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Down,-0.437017,Up,0.021205
-BB_2020_07_15,2020-07-15,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,-0.261959,Up,0.020889
-BB_2020_09_02,2020-09-02,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,-0.230343,Down,-0.056341
-BB_2020_10_21,2020-10-21,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,-0.0093,Down,-0.046798
-BB_2020_12_02,2020-12-02,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,-0.153693,Flat,-0.003573
-BB_2021_01_13,2021-01-13,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.063249,Flat,0.004361
-BB_2021_03_03,2021-03-03,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.093367,Up,0.028881
-BB_2021_04_14,2021-04-14,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.099713,Flat,0.005196
-BB_2021_06_02,2021-06-02,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.031847,Up,0.012229
-BB_2021_07_14,2021-07-14,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.144432,Flat,-0.000161
-BB_2021_09_08,2021-09-08,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.004663,Flat,-0.0075
-BB_2021_10_20,2021-10-20,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.10088,Flat,0.008168
-BB_2021_12_01,2021-12-01,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.02295,Up,0.038648
-BB_2022_01_12,2022-01-12,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.08922,Down,-0.056397
-BB_2022_03_02,2022-03-02,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.064982,Down,-0.040752
-BB_2022_04_20,2022-04-20,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.039271,Down,-0.058523
-BB_2022_06_01,2022-06-01,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.149103,Flat,-0.000195
-BB_2022_07_13,2022-07-13,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.104022,Up,0.055004
-BB_2022_09_07,2022-09-07,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.204753,Flat,-0.006146
-BB_2022_10_19,2022-10-19,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.077744,Up,0.040866
-BB_2022_11_30,2022-11-30,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.21344,Down,-0.033344
-BB_2023_01_18,2023-01-18,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.161423,Up,0.035366
-BB_2023_03_08,2023-03-08,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.151392,Down,-0.032321
-BB_2023_04_19,2023-04-19,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.12716,Down,-0.010238
-BB_2023_05_31,2023-05-31,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.207885,Up,0.020402
-BB_2023_07_12,2023-07-12,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.292281,Up,0.013999
-BB_2023_09_06,2023-09-06,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.192543,Up,0.013451
-BB_2023_10_18,2023-10-18,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.127324,Down,-0.033647
-BB_2023_11_29,2023-11-29,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.334244,Flat,0.003139
-BB_2024_01_17,2024-01-17,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.263302,Up,0.028628
-BB_2024_03_06,2024-03-06,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.064769,Flat,0.007464
-BB_2024_04_17,2024-04-17,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.157992,Flat,-0.005578
-BB_2024_05_29,2024-05-29,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.068449,Up,0.019942
-BB_2024_07_17,2024-07-17,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.170525,Down,-0.030725
-BB_2024_09_04,2024-09-04,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.186594,Flat,0.007479
-BB_2024_10_23,2024-10-23,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.127664,Flat,-0.007621
-BB_2024_12_04,2024-12-04,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.042028,Flat,-0.001777
-BB_2025_01_15,2025-01-15,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.078272,Up,0.026322
-BB_2025_03_05,2025-03-05,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.113276,Down,-0.029523
-BB_2025_04_23,2025-04-23,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.259805,Up,0.044064
-BB_2025_06_04,2025-06-04,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.18395,Flat,0.003982
-BB_2025_07_16,2025-07-16,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,-0.061407,Up,0.016336
-BB_2025_09_03,2025-09-03,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.169342,Up,0.015145
-BB_2025_10_15,2025-10-15,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.032969,Flat,0.001949
-BB_2025_11_26,2025-11-26,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.229661,Flat,0.006771
-BB_2026_01_14,2026-01-14,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,-0.035244,Flat,-0.009243
-BB_2026_03_04,2026-03-04,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,-0.136446,Down,-0.01601
-BB_2026_04_15,2026-04-15,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,-0.078881,Up,0.012039
-BB_2026_06_03,2026-06-03,pristine_2026,A2_12District_Weighted (Frozen Arch),Flat,-0.149324,Down,-0.031033
-BB_2026_07_15,2026-07-15,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.011746,Down,-0.017788
-BB_2026_09_02,2026-09-02,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,-0.124621,Flat,-0.004141
-BB_2026_10_14,2026-10-14,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,-0.113521,Flat,0.000157
-BB_2026_11_25,2026-11-25,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,-0.108315,Up,0.011366
-BB_2005_01_19,2005-01-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.204275,Flat,-0.005937
-BB_2005_03_09,2005-03-09,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.111314,Down,-0.015594
-BB_2005_04_20,2005-04-20,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.29403,Flat,0.004181
-BB_2005_06_15,2005-06-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.108193,Flat,0.006192
-BB_2005_07_27,2005-07-27,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.241305,Flat,0.002178
-BB_2005_09_07,2005-09-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.035393,Flat,-0.000566
-BB_2005_10_19,2005-10-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.270472,Flat,-0.002427
-BB_2005_11_30,2005-11-30,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.267878,Flat,0.001587
-BB_2006_01_18,2006-01-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.080595,Flat,-0.006868
-BB_2006_03_15,2006-03-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.101566,Flat,-0.001771
-BB_2006_04_26,2006-04-26,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.075448,Flat,0.009084
-BB_2006_06_14,2006-06-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.110644,Up,0.012524
-BB_2006_07_26,2006-07-26,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.270937,Flat,-0.000314
-BB_2006_09_06,2006-09-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.315635,Up,0.014609
-BB_2006_10_12,2006-10-12,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.193512,Flat,0.004994
-BB_2006_11_29,2006-11-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.171513,Up,0.011321
-BB_2007_01_17,2007-01-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.179066,Flat,0.00482
-BB_2007_03_07,2007-03-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.110489,Down,-0.011171
-BB_2007_04_25,2007-04-25,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.165138,Flat,0.003212
-BB_2007_06_13,2007-06-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.073284,Flat,-0.002162
-BB_2007_07_25,2007-07-25,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.206583,Down,-0.022838
-BB_2007_09_05,2007-09-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.394989,Flat,0.004055
-BB_2007_10_17,2007-10-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.310496,Down,-0.01173
-BB_2007_11_28,2007-11-28,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.227647,Up,0.013709
-BB_2008_01_16,2008-01-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.207217,Flat,-0.009433
-BB_2008_03_05,2008-03-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.317385,Down,-0.025342
-BB_2008_04_16,2008-04-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.328962,Up,0.015145
-BB_2008_06_11,2008-06-11,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.344668,Flat,-0.003343
-BB_2008_07_23,2008-07-23,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.456197,Flat,-0.007324
-BB_2008_09_03,2008-09-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.406978,Down,-0.038198
-BB_2008_10_15,2008-10-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.352019,Down,-0.010954
-BB_2008_12_03,2008-12-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.636095,Up,0.040437
-BB_2009_01_14,2009-01-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.519339,Down,-0.038279
-BB_2009_03_04,2009-03-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.566726,Up,0.035948
-BB_2009_04_15,2009-04-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.593088,Down,-0.014197
-BB_2009_06_10,2009-06-10,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.603196,Down,-0.030556
-BB_2009_07_29,2009-07-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.813902,Up,0.020641
-BB_2009_09_09,2009-09-09,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.533148,Up,0.032466
-BB_2009_10_21,2009-10-21,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.688034,Down,-0.027729
-BB_2009_12_02,2009-12-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.449772,Flat,-0.00762
-BB_2010_01_13,2010-01-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.478547,Down,-0.028736
-BB_2010_03_03,2010-03-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.372067,Up,0.020009
-BB_2010_04_14,2010-04-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.312964,Flat,-0.009753
-BB_2010_06_09,2010-06-09,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.253756,Up,0.040979
-BB_2010_07_28,2010-07-28,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.232753,Flat,0.006546
-BB_2010_09_08,2010-09-08,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.246416,Flat,0.009673
-BB_2010_10_20,2010-10-20,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.302336,Flat,0.005574
-BB_2010_12_01,2010-12-01,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.014456,Up,0.022855
-BB_2011_01_12,2011-01-12,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.003032,Flat,0.001944
-BB_2011_03_02,2011-03-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.079794,Down,-0.010574
-BB_2011_04_13,2011-04-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.036799,Up,0.023642
-BB_2011_06_08,2011-06-08,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.151203,Down,-0.01328
-BB_2011_07_27,2011-07-27,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.116887,Down,-0.04732
-BB_2011_09_07,2011-09-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.382388,Flat,0.009032
-BB_2011_10_19,2011-10-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.352536,Up,0.051059
-BB_2011_11_30,2011-11-30,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.146268,Flat,0.00841
-BB_2012_01_11,2012-01-11,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.124697,Up,0.012889
-BB_2012_02_29,2012-02-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.011015,Flat,-0.005754
-BB_2012_04_11,2012-04-11,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.10057,Up,0.010938
-BB_2012_06_06,2012-06-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.000963,Flat,-0.008467
-BB_2012_07_18,2012-07-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.089068,Down,-0.012786
-BB_2012_08_29,2012-08-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.184204,Up,0.022073
-BB_2012_10_10,2012-10-10,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.124512,Up,0.010673
-BB_2012_11_28,2012-11-28,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.100953,Flat,-0.004367
-BB_2013_01_16,2013-01-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.021758,Up,0.01476
-BB_2013_03_06,2013-03-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.096222,Up,0.010407
-BB_2013_04_17,2013-04-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.092475,Up,0.019115
-BB_2013_06_05,2013-06-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.036162,Flat,0.002853
-BB_2013_07_17,2013-07-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.086191,Flat,-0.000534
-BB_2013_09_04,2013-09-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.01335,Up,0.021043
-BB_2013_10_16,2013-10-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.004795,Up,0.020715
-BB_2013_12_04,2013-12-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.150797,Flat,-0.004291
-BB_2014_01_15,2014-01-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.220084,Down,-0.014543
-BB_2014_03_05,2014-03-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.075722,Flat,-0.001966
-BB_2014_04_16,2014-04-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.101007,Flat,0.007209
-BB_2014_06_04,2014-06-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.109214,Flat,0.006618
-BB_2014_07_16,2014-07-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.047672,Flat,0.0075
-BB_2014_09_03,2014-09-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.019013,Flat,-0.007817
-BB_2014_10_15,2014-10-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.05059,Up,0.063148
-BB_2014_12_03,2014-12-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.031354,Down,-0.017635
-BB_2015_01_14,2015-01-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.086442,Up,0.020632
-BB_2015_03_04,2015-03-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.046458,Down,-0.025449
-BB_2015_04_15,2015-04-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.151981,Flat,0.000571
-BB_2015_06_03,2015-06-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.190574,Flat,0.001943
-BB_2015_07_15,2015-07-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.045982,Flat,-0.001605
-BB_2015_09_02,2015-09-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.071803,Flat,-0.004484
-BB_2015_10_14,2015-10-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.04272,Up,0.014494
-BB_2015_12_02,2015-12-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.070135,Down,-0.016329
-BB_2016_01_13,2016-01-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.233533,Flat,0.001214
-BB_2016_03_02,2016-03-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.111421,Flat,0.005886
-BB_2016_04_13,2016-04-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.316265,Flat,0.009852
-BB_2016_06_01,2016-06-01,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.036706,Flat,0.00815
-BB_2016_07_13,2016-07-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.024197,Flat,0.002588
-BB_2016_09_07,2016-09-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.248036,Down,-0.02589
-BB_2016_10_19,2016-10-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.122977,Flat,0.00332
-BB_2016_11_30,2016-11-30,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.004638,Up,0.017397
-BB_2017_01_18,2017-01-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.094021,Up,0.011286
-BB_2017_03_01,2017-03-01,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.000585,Down,-0.011939
-BB_2017_04_19,2017-04-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.225109,Up,0.019731
-BB_2017_05_31,2017-05-31,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.146485,Flat,0.007439
-BB_2017_07_12,2017-07-12,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.121075,Up,0.013359
-BB_2017_09_06,2017-09-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.027054,Up,0.010313
-BB_2017_10_18,2017-10-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,-0.080763,Flat,0.004552
-BB_2017_11_29,2017-11-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.047302,Flat,0.001176
-BB_2018_01_17,2018-01-17,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.085243,Up,0.016745
-BB_2018_03_07,2018-03-07,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.034674,Flat,0.008518
-BB_2018_04_18,2018-04-18,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,-0.010526,Down,-0.018024
-BB_2018_05_30,2018-05-30,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,-0.021991,Up,0.021312
-BB_2018_07_18,2018-07-18,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.071027,Up,0.01031
-BB_2018_09_12,2018-09-12,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.008437,Flat,0.007991
-BB_2018_10_24,2018-10-24,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.186939,Up,0.015783
-BB_2018_12_05,2018-12-05,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.100736,Flat,0.002256
-BB_2019_01_16,2019-01-16,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.109139,Up,0.021538
-BB_2019_03_06,2019-03-06,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.02531,Up,0.0164
-BB_2019_04_17,2019-04-17,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.028361,Flat,0.006894
-BB_2019_06_05,2019-06-05,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.163889,Up,0.021568
-BB_2019_07_17,2019-07-17,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.084417,Up,0.012619
-BB_2019_09_04,2019-09-04,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,-0.003695,Up,0.015027
-BB_2019_10_16,2019-10-16,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,-0.060932,Flat,0.004105
-BB_2019_11_27,2019-11-27,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.219288,Flat,-0.00235
-BB_2020_01_15,2020-01-15,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.103911,Flat,0.008311
-BB_2020_03_04,2020-03-04,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,-0.024778,Down,-0.160601
-BB_2020_04_15,2020-04-15,dev_2018_2020,A3_12District_BoG (Frozen Arch),Down,-0.551588,Flat,0.0048
-BB_2020_05_27,2020-05-27,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,-0.359278,Up,0.021205
-BB_2020_07_15,2020-07-15,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,-0.195938,Up,0.020889
-BB_2020_09_02,2020-09-02,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,-0.145208,Down,-0.056341
-BB_2020_10_21,2020-10-21,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,-0.005838,Down,-0.046798
-BB_2020_12_02,2020-12-02,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,-0.17725,Flat,-0.003573
-BB_2021_01_13,2021-01-13,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.04859,Flat,0.004361
-BB_2021_03_03,2021-03-03,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.008254,Up,0.028881
-BB_2021_04_14,2021-04-14,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.05152,Flat,0.005196
-BB_2021_06_02,2021-06-02,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.030997,Up,0.012229
-BB_2021_07_14,2021-07-14,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.129819,Flat,-0.000161
-BB_2021_09_08,2021-09-08,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.108378,Flat,-0.0075
-BB_2021_10_20,2021-10-20,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.011364,Flat,0.008168
-BB_2021_12_01,2021-12-01,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.010088,Up,0.038648
-BB_2022_01_12,2022-01-12,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.026802,Down,-0.056397
-BB_2022_03_02,2022-03-02,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.031305,Down,-0.040752
-BB_2022_04_20,2022-04-20,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.007933,Down,-0.058523
-BB_2022_06_01,2022-06-01,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.052585,Flat,-0.000195
-BB_2022_07_13,2022-07-13,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.13678,Up,0.055004
-BB_2022_09_07,2022-09-07,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.187402,Flat,-0.006146
-BB_2022_10_19,2022-10-19,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.012063,Up,0.040866
-BB_2022_11_30,2022-11-30,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.09973,Down,-0.033344
-BB_2023_01_18,2023-01-18,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.183603,Up,0.035366
-BB_2023_03_08,2023-03-08,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.130657,Down,-0.032321
-BB_2023_04_19,2023-04-19,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.123716,Down,-0.010238
-BB_2023_05_31,2023-05-31,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.252705,Up,0.020402
-BB_2023_07_12,2023-07-12,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.31252,Up,0.013999
-BB_2023_09_06,2023-09-06,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.226249,Up,0.013451
-BB_2023_10_18,2023-10-18,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.130942,Down,-0.033647
-BB_2023_11_29,2023-11-29,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.333677,Flat,0.003139
-BB_2024_01_17,2024-01-17,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.282424,Up,0.028628
-BB_2024_03_06,2024-03-06,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.043471,Flat,0.007464
-BB_2024_04_17,2024-04-17,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.106311,Flat,-0.005578
-BB_2024_05_29,2024-05-29,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.124037,Up,0.019942
-BB_2024_07_17,2024-07-17,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.244197,Down,-0.030725
-BB_2024_09_04,2024-09-04,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.241826,Flat,0.007479
-BB_2024_10_23,2024-10-23,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.243258,Flat,-0.007621
-BB_2024_12_04,2024-12-04,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.100034,Flat,-0.001777
-BB_2025_01_15,2025-01-15,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,-0.183932,Up,0.026322
-BB_2025_03_05,2025-03-05,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.215229,Down,-0.029523
-BB_2025_04_23,2025-04-23,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.323327,Up,0.044064
-BB_2025_06_04,2025-06-04,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.279336,Flat,0.003982
-BB_2025_07_16,2025-07-16,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.150433,Up,0.016336
-BB_2025_09_03,2025-09-03,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.287175,Up,0.015145
-BB_2025_10_15,2025-10-15,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.107823,Flat,0.001949
-BB_2025_11_26,2025-11-26,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.225086,Flat,0.006771
-BB_2026_01_14,2026-01-14,pristine_2026,A3_12District_BoG (Frozen Arch),Up,-0.151735,Flat,-0.009243
-BB_2026_03_04,2026-03-04,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.215512,Down,-0.01601
-BB_2026_04_15,2026-04-15,pristine_2026,A3_12District_BoG (Frozen Arch),Up,-0.088096,Up,0.012039
-BB_2026_06_03,2026-06-03,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.268238,Down,-0.031033
-BB_2026_07_15,2026-07-15,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.22259,Down,-0.017788
-BB_2026_09_02,2026-09-02,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.242187,Flat,-0.004141
-BB_2026_10_14,2026-10-14,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.393279,Flat,0.000157
-BB_2026_11_25,2026-11-25,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.227112,Up,0.011366
-BB_2005_01_19,2005-01-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.292281,Flat,-0.005937
-BB_2005_03_09,2005-03-09,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.102049,Down,-0.015594
-BB_2005_04_20,2005-04-20,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.314486,Flat,0.004181
-BB_2005_06_15,2005-06-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.108636,Flat,0.006192
-BB_2005_07_27,2005-07-27,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.419349,Flat,0.002178
-BB_2005_09_07,2005-09-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.256949,Flat,-0.000566
-BB_2005_10_19,2005-10-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.193968,Flat,-0.002427
-BB_2005_11_30,2005-11-30,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.294128,Flat,0.001587
-BB_2006_01_18,2006-01-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.138767,Flat,-0.006868
-BB_2006_03_15,2006-03-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.23711,Flat,-0.001771
-BB_2006_04_26,2006-04-26,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.199931,Flat,0.009084
-BB_2006_06_14,2006-06-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.149133,Up,0.012524
-BB_2006_07_26,2006-07-26,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.215936,Flat,-0.000314
-BB_2006_09_06,2006-09-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.326342,Up,0.014609
-BB_2006_10_12,2006-10-12,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.16572,Flat,0.004994
-BB_2006_11_29,2006-11-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.155505,Up,0.011321
-BB_2007_01_17,2007-01-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.172813,Flat,0.00482
-BB_2007_03_07,2007-03-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.031243,Down,-0.011171
-BB_2007_04_25,2007-04-25,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.135342,Flat,0.003212
-BB_2007_06_13,2007-06-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.032568,Flat,-0.002162
-BB_2007_07_25,2007-07-25,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.17175,Down,-0.022838
-BB_2007_09_05,2007-09-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.303159,Flat,0.004055
-BB_2007_10_17,2007-10-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.220031,Down,-0.01173
-BB_2007_11_28,2007-11-28,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.330211,Up,0.013709
-BB_2008_01_16,2008-01-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.395924,Flat,-0.009433
-BB_2008_03_05,2008-03-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.313882,Down,-0.025342
-BB_2008_04_16,2008-04-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.338155,Up,0.015145
-BB_2008_06_11,2008-06-11,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.384638,Flat,-0.003343
-BB_2008_07_23,2008-07-23,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.437692,Flat,-0.007324
-BB_2008_09_03,2008-09-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.325767,Down,-0.038198
-BB_2008_10_15,2008-10-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.373882,Down,-0.010954
-BB_2008_12_03,2008-12-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.581885,Up,0.040437
-BB_2009_01_14,2009-01-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.597139,Down,-0.038279
-BB_2009_03_04,2009-03-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.552821,Up,0.035948
-BB_2009_04_15,2009-04-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.498112,Down,-0.014197
-BB_2009_06_10,2009-06-10,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.563482,Down,-0.030556
-BB_2009_07_29,2009-07-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.754374,Up,0.020641
-BB_2009_09_09,2009-09-09,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.399393,Up,0.032466
-BB_2009_10_21,2009-10-21,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.5945,Down,-0.027729
-BB_2009_12_02,2009-12-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.470643,Flat,-0.00762
-BB_2010_01_13,2010-01-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.399736,Down,-0.028736
-BB_2010_03_03,2010-03-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.417696,Up,0.020009
-BB_2010_04_14,2010-04-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.224992,Flat,-0.009753
-BB_2010_06_09,2010-06-09,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.374768,Up,0.040979
-BB_2010_07_28,2010-07-28,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.403198,Flat,0.006546
-BB_2010_09_08,2010-09-08,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.276864,Flat,0.009673
-BB_2010_10_20,2010-10-20,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.215479,Flat,0.005574
-BB_2010_12_01,2010-12-01,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.068134,Up,0.022855
-BB_2011_01_12,2011-01-12,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.001848,Flat,0.001944
-BB_2011_03_02,2011-03-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.098417,Down,-0.010574
-BB_2011_04_13,2011-04-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.024175,Up,0.023642
-BB_2011_06_08,2011-06-08,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.082018,Down,-0.01328
-BB_2011_07_27,2011-07-27,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.186523,Down,-0.04732
-BB_2011_09_07,2011-09-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.312428,Flat,0.009032
-BB_2011_10_19,2011-10-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.217525,Up,0.051059
-BB_2011_11_30,2011-11-30,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.144005,Flat,0.00841
-BB_2012_01_11,2012-01-11,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.071802,Up,0.012889
-BB_2012_02_29,2012-02-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.019482,Flat,-0.005754
-BB_2012_04_11,2012-04-11,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.116551,Up,0.010938
-BB_2012_06_06,2012-06-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.004846,Flat,-0.008467
-BB_2012_07_18,2012-07-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.157031,Down,-0.012786
-BB_2012_08_29,2012-08-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.16767,Up,0.022073
-BB_2012_10_10,2012-10-10,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.121485,Up,0.010673
-BB_2012_11_28,2012-11-28,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.235985,Flat,-0.004367
-BB_2013_01_16,2013-01-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.080252,Up,0.01476
-BB_2013_03_06,2013-03-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.096533,Up,0.010407
-BB_2013_04_17,2013-04-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.027613,Up,0.019115
-BB_2013_06_05,2013-06-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.028563,Flat,0.002853
-BB_2013_07_17,2013-07-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.083378,Flat,-0.000534
-BB_2013_09_04,2013-09-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.006841,Up,0.021043
-BB_2013_10_16,2013-10-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.091868,Up,0.020715
-BB_2013_12_04,2013-12-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.134961,Flat,-0.004291
-BB_2014_01_15,2014-01-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.079574,Down,-0.014543
-BB_2014_03_05,2014-03-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.047709,Flat,-0.001966
-BB_2014_04_16,2014-04-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.099761,Flat,0.007209
-BB_2014_06_04,2014-06-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.130688,Flat,0.006618
-BB_2014_07_16,2014-07-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.023858,Flat,0.0075
-BB_2014_09_03,2014-09-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.095461,Flat,-0.007817
-BB_2014_10_15,2014-10-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.027349,Up,0.063148
-BB_2014_12_03,2014-12-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.103225,Down,-0.017635
-BB_2015_01_14,2015-01-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.204076,Up,0.020632
-BB_2015_03_04,2015-03-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.198902,Down,-0.025449
-BB_2015_04_15,2015-04-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.297544,Flat,0.000571
-BB_2015_06_03,2015-06-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.168023,Flat,0.001943
-BB_2015_07_15,2015-07-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.094352,Flat,-0.001605
-BB_2015_09_02,2015-09-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.165948,Flat,-0.004484
-BB_2015_10_14,2015-10-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.014282,Up,0.014494
-BB_2015_12_02,2015-12-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.073727,Down,-0.016329
-BB_2016_01_13,2016-01-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.222021,Flat,0.001214
-BB_2016_03_02,2016-03-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.195656,Flat,0.005886
-BB_2016_04_13,2016-04-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.11116,Flat,0.009852
-BB_2016_06_01,2016-06-01,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.030641,Flat,0.00815
-BB_2016_07_13,2016-07-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.033673,Flat,0.002588
-BB_2016_09_07,2016-09-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.289694,Down,-0.02589
-BB_2016_10_19,2016-10-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.056559,Flat,0.00332
-BB_2016_11_30,2016-11-30,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.001291,Up,0.017397
-BB_2017_01_18,2017-01-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.039437,Up,0.011286
-BB_2017_03_01,2017-03-01,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.060893,Down,-0.011939
-BB_2017_04_19,2017-04-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.240807,Up,0.019731
-BB_2017_05_31,2017-05-31,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.107397,Flat,0.007439
-BB_2017_07_12,2017-07-12,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.003381,Up,0.013359
-BB_2017_09_06,2017-09-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.04975,Up,0.010313
-BB_2017_10_18,2017-10-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.010445,Flat,0.004552
-BB_2017_11_29,2017-11-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,-0.012102,Flat,0.001176
-BB_2018_01_17,2018-01-17,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.028899,Up,0.016745
-BB_2018_03_07,2018-03-07,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.029994,Flat,0.008518
-BB_2018_04_18,2018-04-18,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.022204,Down,-0.018024
-BB_2018_05_30,2018-05-30,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,-0.175962,Up,0.021312
-BB_2018_07_18,2018-07-18,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.036127,Up,0.01031
-BB_2018_09_12,2018-09-12,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.115962,Flat,0.007991
-BB_2018_10_24,2018-10-24,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.053882,Up,0.015783
-BB_2018_12_05,2018-12-05,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,-0.067822,Flat,0.002256
-BB_2019_01_16,2019-01-16,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.060119,Up,0.021538
-BB_2019_03_06,2019-03-06,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,-0.084432,Up,0.0164
-BB_2019_04_17,2019-04-17,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.062403,Flat,0.006894
-BB_2019_06_05,2019-06-05,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.152303,Up,0.021568
-BB_2019_07_17,2019-07-17,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.011169,Up,0.012619
-BB_2019_09_04,2019-09-04,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.042087,Up,0.015027
-BB_2019_10_16,2019-10-16,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,-0.145312,Flat,0.004105
-BB_2019_11_27,2019-11-27,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.213374,Flat,-0.00235
-BB_2020_01_15,2020-01-15,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.061322,Flat,0.008311
-BB_2020_03_04,2020-03-04,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,-0.093961,Down,-0.160601
-BB_2020_04_15,2020-04-15,dev_2018_2020,Primary_v2_District_BoG_RAG,Down,-0.548207,Flat,0.0048
-BB_2020_05_27,2020-05-27,dev_2018_2020,Primary_v2_District_BoG_RAG,Down,-0.382751,Up,0.021205
-BB_2020_07_15,2020-07-15,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,-0.202273,Up,0.020889
-BB_2020_09_02,2020-09-02,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,-0.228599,Down,-0.056341
-BB_2020_10_21,2020-10-21,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,-0.0124,Down,-0.046798
-BB_2020_12_02,2020-12-02,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,-0.217981,Flat,-0.003573
-BB_2021_01_13,2021-01-13,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.103976,Flat,0.004361
-BB_2021_03_03,2021-03-03,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.022403,Up,0.028881
-BB_2021_04_14,2021-04-14,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.007789,Flat,0.005196
-BB_2021_06_02,2021-06-02,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.023156,Up,0.012229
-BB_2021_07_14,2021-07-14,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.167981,Flat,-0.000161
-BB_2021_09_08,2021-09-08,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.101728,Flat,-0.0075
-BB_2021_10_20,2021-10-20,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.008173,Flat,0.008168
-BB_2021_12_01,2021-12-01,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.110322,Up,0.038648
-BB_2022_01_12,2022-01-12,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.028541,Down,-0.056397
-BB_2022_03_02,2022-03-02,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.060124,Down,-0.040752
-BB_2022_04_20,2022-04-20,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.042971,Down,-0.058523
-BB_2022_06_01,2022-06-01,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.062441,Flat,-0.000195
-BB_2022_07_13,2022-07-13,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.089805,Up,0.055004
-BB_2022_09_07,2022-09-07,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.13637,Flat,-0.006146
-BB_2022_10_19,2022-10-19,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.117034,Up,0.040866
-BB_2022_11_30,2022-11-30,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.207699,Down,-0.033344
-BB_2023_01_18,2023-01-18,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.148799,Up,0.035366
-BB_2023_03_08,2023-03-08,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.077031,Down,-0.032321
-BB_2023_04_19,2023-04-19,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.120982,Down,-0.010238
-BB_2023_05_31,2023-05-31,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.274588,Up,0.020402
-BB_2023_07_12,2023-07-12,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.223875,Up,0.013999
-BB_2023_09_06,2023-09-06,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.187251,Up,0.013451
-BB_2023_10_18,2023-10-18,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.018109,Down,-0.033647
-BB_2023_11_29,2023-11-29,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.356859,Flat,0.003139
-BB_2024_01_17,2024-01-17,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.249104,Up,0.028628
-BB_2024_03_06,2024-03-06,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.037807,Flat,0.007464
-BB_2024_04_17,2024-04-17,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.089542,Flat,-0.005578
-BB_2024_05_29,2024-05-29,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.065281,Up,0.019942
-BB_2024_07_17,2024-07-17,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.093556,Down,-0.030725
-BB_2024_09_04,2024-09-04,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.330607,Flat,0.007479
-BB_2024_10_23,2024-10-23,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.183669,Flat,-0.007621
-BB_2024_12_04,2024-12-04,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.119909,Flat,-0.001777
-BB_2025_01_15,2025-01-15,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.17408,Up,0.026322
-BB_2025_03_05,2025-03-05,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.153413,Down,-0.029523
-BB_2025_04_23,2025-04-23,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.214592,Up,0.044064
-BB_2025_06_04,2025-06-04,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.310812,Flat,0.003982
-BB_2025_07_16,2025-07-16,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.294435,Up,0.016336
-BB_2025_09_03,2025-09-03,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.199637,Up,0.015145
-BB_2025_10_15,2025-10-15,test_2021_2025,Primary_v2_District_BoG_RAG,Up,-0.10757,Flat,0.001949
-BB_2025_11_26,2025-11-26,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.200642,Flat,0.006771
-BB_2026_01_14,2026-01-14,pristine_2026,Primary_v2_District_BoG_RAG,Up,-0.081105,Flat,-0.009243
-BB_2026_03_04,2026-03-04,pristine_2026,Primary_v2_District_BoG_RAG,Up,-0.063777,Down,-0.01601
-BB_2026_04_15,2026-04-15,pristine_2026,Primary_v2_District_BoG_RAG,Up,-0.068464,Up,0.012039
-BB_2026_06_03,2026-06-03,pristine_2026,Primary_v2_District_BoG_RAG,Up,-0.143899,Down,-0.031033
-BB_2026_07_15,2026-07-15,pristine_2026,Primary_v2_District_BoG_RAG,Up,-0.17091,Down,-0.017788
-BB_2026_09_02,2026-09-02,pristine_2026,Primary_v2_District_BoG_RAG,Up,-0.207592,Flat,-0.004141
-BB_2026_10_14,2026-10-14,pristine_2026,Primary_v2_District_BoG_RAG,Flat,-0.267713,Flat,0.000157
-BB_2026_11_25,2026-11-25,pristine_2026,Primary_v2_District_BoG_RAG,Up,-0.121931,Up,0.011366
-BB_2005_01_19,2005-01-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.184444,Flat,-0.005937
-BB_2005_03_09,2005-03-09,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.083154,Down,-0.015594
-BB_2005_04_20,2005-04-20,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.233798,Flat,0.004181
-BB_2005_06_15,2005-06-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.178754,Flat,0.006192
-BB_2005_07_27,2005-07-27,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.285598,Flat,0.002178
-BB_2005_09_07,2005-09-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.113877,Flat,-0.000566
-BB_2005_10_19,2005-10-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.2739,Flat,-0.002427
-BB_2005_11_30,2005-11-30,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.1784,Flat,0.001587
-BB_2006_01_18,2006-01-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.062467,Flat,-0.006868
-BB_2006_03_15,2006-03-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.153643,Flat,-0.001771
-BB_2006_04_26,2006-04-26,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.116854,Flat,0.009084
-BB_2006_06_14,2006-06-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.147349,Up,0.012524
-BB_2006_07_26,2006-07-26,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.099453,Flat,-0.000314
-BB_2006_09_06,2006-09-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.197955,Up,0.014609
-BB_2006_10_12,2006-10-12,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.177751,Flat,0.004994
-BB_2006_11_29,2006-11-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.160826,Up,0.011321
-BB_2007_01_17,2007-01-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.224752,Flat,0.00482
-BB_2007_03_07,2007-03-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.081738,Down,-0.011171
-BB_2007_04_25,2007-04-25,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.044531,Flat,0.003212
-BB_2007_06_13,2007-06-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.019972,Flat,-0.002162
-BB_2007_07_25,2007-07-25,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.192369,Down,-0.022838
-BB_2007_09_05,2007-09-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.384879,Flat,0.004055
-BB_2007_10_17,2007-10-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.120217,Down,-0.01173
-BB_2007_11_28,2007-11-28,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.326622,Up,0.013709
-BB_2008_01_16,2008-01-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.26464,Flat,-0.009433
-BB_2008_03_05,2008-03-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.317119,Down,-0.025342
-BB_2008_04_16,2008-04-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.296433,Up,0.015145
-BB_2008_06_11,2008-06-11,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.371722,Flat,-0.003343
-BB_2008_07_23,2008-07-23,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.364271,Flat,-0.007324
-BB_2008_09_03,2008-09-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.422248,Down,-0.038198
-BB_2008_10_15,2008-10-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.386545,Down,-0.010954
-BB_2008_12_03,2008-12-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.570612,Up,0.040437
-BB_2009_01_14,2009-01-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.583206,Down,-0.038279
-BB_2009_03_04,2009-03-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.645684,Up,0.035948
-BB_2009_04_15,2009-04-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.462872,Down,-0.014197
-BB_2009_06_10,2009-06-10,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.547364,Down,-0.030556
-BB_2009_07_29,2009-07-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.686976,Up,0.020641
-BB_2009_09_09,2009-09-09,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.460671,Up,0.032466
-BB_2009_10_21,2009-10-21,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.533733,Down,-0.027729
-BB_2009_12_02,2009-12-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.456031,Flat,-0.00762
-BB_2010_01_13,2010-01-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.337573,Down,-0.028736
-BB_2010_03_03,2010-03-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.466219,Up,0.020009
-BB_2010_04_14,2010-04-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.242258,Flat,-0.009753
-BB_2010_06_09,2010-06-09,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.464249,Up,0.040979
-BB_2010_07_28,2010-07-28,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.287318,Flat,0.006546
-BB_2010_09_08,2010-09-08,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.268167,Flat,0.009673
-BB_2010_10_20,2010-10-20,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.170464,Flat,0.005574
-BB_2010_12_01,2010-12-01,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.03671,Up,0.022855
-BB_2011_01_12,2011-01-12,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.013544,Flat,0.001944
-BB_2011_03_02,2011-03-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.153802,Down,-0.010574
-BB_2011_04_13,2011-04-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.045258,Up,0.023642
-BB_2011_06_08,2011-06-08,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.106004,Down,-0.01328
-BB_2011_07_27,2011-07-27,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.273677,Down,-0.04732
-BB_2011_09_07,2011-09-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.420887,Flat,0.009032
-BB_2011_10_19,2011-10-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.276885,Up,0.051059
-BB_2011_11_30,2011-11-30,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.1362,Flat,0.00841
-BB_2012_01_11,2012-01-11,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.12243,Up,0.012889
-BB_2012_02_29,2012-02-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.041137,Flat,-0.005754
-BB_2012_04_11,2012-04-11,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.136273,Up,0.010938
-BB_2012_06_06,2012-06-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.052696,Flat,-0.008467
-BB_2012_07_18,2012-07-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.096156,Down,-0.012786
-BB_2012_08_29,2012-08-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.015235,Up,0.022073
-BB_2012_10_10,2012-10-10,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.220688,Up,0.010673
-BB_2012_11_28,2012-11-28,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.297074,Flat,-0.004367
-BB_2013_01_16,2013-01-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.111432,Up,0.01476
-BB_2013_03_06,2013-03-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.115576,Up,0.010407
-BB_2013_04_17,2013-04-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.19521,Up,0.019115
-BB_2013_06_05,2013-06-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.128207,Flat,0.002853
-BB_2013_07_17,2013-07-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.079262,Flat,-0.000534
-BB_2013_09_04,2013-09-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.076344,Up,0.021043
-BB_2013_10_16,2013-10-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.017147,Up,0.020715
-BB_2013_12_04,2013-12-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.115627,Flat,-0.004291
-BB_2014_01_15,2014-01-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.016588,Down,-0.014543
-BB_2014_03_05,2014-03-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.005387,Flat,-0.001966
-BB_2014_04_16,2014-04-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.183277,Flat,0.007209
-BB_2014_06_04,2014-06-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.072615,Flat,0.006618
-BB_2014_07_16,2014-07-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.03417,Flat,0.0075
-BB_2014_09_03,2014-09-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.00246,Flat,-0.007817
-BB_2014_10_15,2014-10-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.044356,Up,0.063148
-BB_2014_12_03,2014-12-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.111403,Down,-0.017635
-BB_2015_01_14,2015-01-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.157981,Up,0.020632
-BB_2015_03_04,2015-03-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.132496,Down,-0.025449
-BB_2015_04_15,2015-04-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.300865,Flat,0.000571
-BB_2015_06_03,2015-06-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.213036,Flat,0.001943
-BB_2015_07_15,2015-07-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.101922,Flat,-0.001605
-BB_2015_09_02,2015-09-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.135056,Flat,-0.004484
-BB_2015_10_14,2015-10-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.069287,Up,0.014494
-BB_2015_12_02,2015-12-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.069146,Down,-0.016329
-BB_2016_01_13,2016-01-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.212879,Flat,0.001214
-BB_2016_03_02,2016-03-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.225225,Flat,0.005886
-BB_2016_04_13,2016-04-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.088872,Flat,0.009852
-BB_2016_06_01,2016-06-01,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.104333,Flat,0.00815
-BB_2016_07_13,2016-07-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.012039,Flat,0.002588
-BB_2016_09_07,2016-09-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.203453,Down,-0.02589
-BB_2016_10_19,2016-10-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.1274,Flat,0.00332
-BB_2016_11_30,2016-11-30,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.003149,Up,0.017397
-BB_2017_01_18,2017-01-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.06365,Up,0.011286
-BB_2017_03_01,2017-03-01,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.048292,Down,-0.011939
-BB_2017_04_19,2017-04-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.159398,Up,0.019731
-BB_2017_05_31,2017-05-31,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.098138,Flat,0.007439
-BB_2017_07_12,2017-07-12,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.007726,Up,0.013359
-BB_2017_09_06,2017-09-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,-0.031389,Up,0.010313
-BB_2017_10_18,2017-10-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.082755,Flat,0.004552
-BB_2017_11_29,2017-11-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.067743,Flat,0.001176
-BB_2018_01_17,2018-01-17,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.01472,Up,0.016745
-BB_2018_03_07,2018-03-07,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.006622,Flat,0.008518
-BB_2018_04_18,2018-04-18,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.000686,Down,-0.018024
-BB_2018_05_30,2018-05-30,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.149056,Up,0.021312
-BB_2018_07_18,2018-07-18,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.038112,Up,0.01031
-BB_2018_09_12,2018-09-12,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.172646,Flat,0.007991
-BB_2018_10_24,2018-10-24,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.022508,Up,0.015783
-BB_2018_12_05,2018-12-05,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.054445,Flat,0.002256
-BB_2019_01_16,2019-01-16,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.004868,Up,0.021538
-BB_2019_03_06,2019-03-06,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.014653,Up,0.0164
-BB_2019_04_17,2019-04-17,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.080183,Flat,0.006894
-BB_2019_06_05,2019-06-05,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.134594,Up,0.021568
-BB_2019_07_17,2019-07-17,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.060836,Up,0.012619
-BB_2019_09_04,2019-09-04,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.047812,Up,0.015027
-BB_2019_10_16,2019-10-16,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,-0.131356,Flat,0.004105
-BB_2019_11_27,2019-11-27,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.194897,Flat,-0.00235
-BB_2020_01_15,2020-01-15,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.02338,Flat,0.008311
-BB_2020_03_04,2020-03-04,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.148727,Down,-0.160601
-BB_2020_04_15,2020-04-15,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Down,-0.538487,Flat,0.0048
-BB_2020_05_27,2020-05-27,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,-0.396823,Up,0.021205
-BB_2020_07_15,2020-07-15,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,-0.235835,Up,0.020889
-BB_2020_09_02,2020-09-02,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,-0.222351,Down,-0.056341
-BB_2020_10_21,2020-10-21,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.02699,Down,-0.046798
-BB_2020_12_02,2020-12-02,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,-0.148279,Flat,-0.003573
-BB_2021_01_13,2021-01-13,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.079746,Flat,0.004361
-BB_2021_03_03,2021-03-03,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.08717,Up,0.028881
-BB_2021_04_14,2021-04-14,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.007227,Flat,0.005196
-BB_2021_06_02,2021-06-02,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.046269,Up,0.012229
-BB_2021_07_14,2021-07-14,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.155195,Flat,-0.000161
-BB_2021_09_08,2021-09-08,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.063457,Flat,-0.0075
-BB_2021_10_20,2021-10-20,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.010173,Flat,0.008168
-BB_2021_12_01,2021-12-01,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.163683,Up,0.038648
-BB_2022_01_12,2022-01-12,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.007652,Down,-0.056397
-BB_2022_03_02,2022-03-02,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.16169,Down,-0.040752
-BB_2022_04_20,2022-04-20,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.031163,Down,-0.058523
-BB_2022_06_01,2022-06-01,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.147724,Flat,-0.000195
-BB_2022_07_13,2022-07-13,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.206854,Up,0.055004
-BB_2022_09_07,2022-09-07,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.242201,Flat,-0.006146
-BB_2022_10_19,2022-10-19,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.082267,Up,0.040866
-BB_2022_11_30,2022-11-30,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.242304,Down,-0.033344
-BB_2023_01_18,2023-01-18,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.062933,Up,0.035366
-BB_2023_03_08,2023-03-08,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.095294,Down,-0.032321
-BB_2023_04_19,2023-04-19,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.150069,Down,-0.010238
-BB_2023_05_31,2023-05-31,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.214538,Up,0.020402
-BB_2023_07_12,2023-07-12,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.131407,Up,0.013999
-BB_2023_09_06,2023-09-06,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.129993,Up,0.013451
-BB_2023_10_18,2023-10-18,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.040208,Down,-0.033647
-BB_2023_11_29,2023-11-29,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.235825,Flat,0.003139
-BB_2024_01_17,2024-01-17,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.211785,Up,0.028628
-BB_2024_03_06,2024-03-06,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.002965,Flat,0.007464
-BB_2024_04_17,2024-04-17,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.137161,Flat,-0.005578
-BB_2024_05_29,2024-05-29,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.049735,Up,0.019942
-BB_2024_07_17,2024-07-17,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.000633,Down,-0.030725
-BB_2024_09_04,2024-09-04,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.229843,Flat,0.007479
-BB_2024_10_23,2024-10-23,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.277395,Flat,-0.007621
-BB_2024_12_04,2024-12-04,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.061973,Flat,-0.001777
-BB_2025_01_15,2025-01-15,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.248307,Up,0.026322
-BB_2025_03_05,2025-03-05,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.128114,Down,-0.029523
-BB_2025_04_23,2025-04-23,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.294481,Up,0.044064
-BB_2025_06_04,2025-06-04,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.232556,Flat,0.003982
-BB_2025_07_16,2025-07-16,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.236857,Up,0.016336
-BB_2025_09_03,2025-09-03,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.178108,Up,0.015145
-BB_2025_10_15,2025-10-15,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.146306,Flat,0.001949
-BB_2025_11_26,2025-11-26,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,-0.143793,Flat,0.006771
-BB_2026_01_14,2026-01-14,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,-0.065748,Flat,-0.009243
-BB_2026_03_04,2026-03-04,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,-0.071714,Down,-0.01601
-BB_2026_04_15,2026-04-15,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,-0.017673,Up,0.012039
-BB_2026_06_03,2026-06-03,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,-0.085138,Down,-0.031033
-BB_2026_07_15,2026-07-15,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,-0.152434,Down,-0.017788
-BB_2026_09_02,2026-09-02,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,-0.174939,Flat,-0.004141
-BB_2026_10_14,2026-10-14,pristine_2026,A4_WithMacro_District_BoG_RAG,Flat,-0.317267,Flat,0.000157
-BB_2026_11_25,2026-11-25,pristine_2026,A4_WithMacro_District_BoG_RAG,Flat,-0.269096,Up,0.011366
+BB_2005_01_19,2005-01-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.181512,Flat,-0.005937
+BB_2005_03_09,2005-03-09,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.138365,Down,-0.015594
+BB_2005_04_20,2005-04-20,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.087178,Flat,0.004181
+BB_2005_06_15,2005-06-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.091305,Flat,0.006192
+BB_2005_07_27,2005-07-27,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.170474,Flat,0.002178
+BB_2005_09_07,2005-09-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.085498,Flat,-0.000566
+BB_2005_10_19,2005-10-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.011823,Flat,-0.002427
+BB_2005_11_30,2005-11-30,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.005797,Flat,0.001587
+BB_2006_01_18,2006-01-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.139978,Flat,-0.006868
+BB_2006_03_15,2006-03-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.14397,Flat,-0.001771
+BB_2006_04_26,2006-04-26,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.014741,Flat,0.009084
+BB_2006_06_14,2006-06-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.174223,Up,0.012524
+BB_2006_07_26,2006-07-26,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.024184,Flat,-0.000314
+BB_2006_09_06,2006-09-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.057788,Up,0.014609
+BB_2006_10_12,2006-10-12,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.149405,Flat,0.004994
+BB_2006_11_29,2006-11-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.093159,Up,0.011321
+BB_2007_01_17,2007-01-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.020486,Flat,0.00482
+BB_2007_03_07,2007-03-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.134225,Down,-0.011171
+BB_2007_04_25,2007-04-25,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.178489,Flat,0.003212
+BB_2007_06_13,2007-06-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.183518,Flat,-0.002162
+BB_2007_07_25,2007-07-25,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.180649,Down,-0.022838
+BB_2007_09_05,2007-09-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.012373,Flat,0.004055
+BB_2007_10_17,2007-10-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.026316,Down,-0.01173
+BB_2007_11_28,2007-11-28,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.154695,Up,0.013709
+BB_2008_01_16,2008-01-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.04844,Flat,-0.009433
+BB_2008_03_05,2008-03-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.064101,Down,-0.025342
+BB_2008_04_16,2008-04-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.062603,Up,0.015145
+BB_2008_06_11,2008-06-11,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.244835,Flat,-0.003343
+BB_2008_07_23,2008-07-23,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.049966,Flat,-0.007324
+BB_2008_09_03,2008-09-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.11336,Down,-0.038198
+BB_2008_10_15,2008-10-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.051212,Down,-0.010954
+BB_2008_12_03,2008-12-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.224154,Up,0.040437
+BB_2009_01_14,2009-01-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.235419,Down,-0.038279
+BB_2009_03_04,2009-03-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.25049,Up,0.035948
+BB_2009_04_15,2009-04-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.082937,Down,-0.014197
+BB_2009_06_10,2009-06-10,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.133055,Down,-0.030556
+BB_2009_07_29,2009-07-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.143485,Up,0.020641
+BB_2009_09_09,2009-09-09,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.198279,Up,0.032466
+BB_2009_10_21,2009-10-21,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.052486,Down,-0.027729
+BB_2009_12_02,2009-12-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.058723,Flat,-0.00762
+BB_2010_01_13,2010-01-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.119396,Down,-0.028736
+BB_2010_03_03,2010-03-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.265516,Up,0.020009
+BB_2010_04_14,2010-04-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.063397,Flat,-0.009753
+BB_2010_06_09,2010-06-09,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.03714,Up,0.040979
+BB_2010_07_28,2010-07-28,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.058445,Flat,0.006546
+BB_2010_09_08,2010-09-08,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.028624,Flat,0.009673
+BB_2010_10_20,2010-10-20,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.013753,Flat,0.005574
+BB_2010_12_01,2010-12-01,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.078976,Up,0.022855
+BB_2011_01_12,2011-01-12,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.112811,Flat,0.001944
+BB_2011_03_02,2011-03-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.071232,Down,-0.010574
+BB_2011_04_13,2011-04-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.205743,Up,0.023642
+BB_2011_06_08,2011-06-08,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.076872,Down,-0.01328
+BB_2011_07_27,2011-07-27,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.155992,Down,-0.04732
+BB_2011_09_07,2011-09-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.222773,Flat,0.009032
+BB_2011_10_19,2011-10-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.025574,Up,0.051059
+BB_2011_11_30,2011-11-30,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.052174,Flat,0.00841
+BB_2012_01_11,2012-01-11,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.063056,Up,0.012889
+BB_2012_02_29,2012-02-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.178044,Flat,-0.005754
+BB_2012_04_11,2012-04-11,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.021718,Up,0.010938
+BB_2012_06_06,2012-06-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.017835,Flat,-0.008467
+BB_2012_07_18,2012-07-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.038221,Down,-0.012786
+BB_2012_08_29,2012-08-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.200235,Up,0.022073
+BB_2012_10_10,2012-10-10,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.016222,Up,0.010673
+BB_2012_11_28,2012-11-28,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.04774,Flat,-0.004367
+BB_2013_01_16,2013-01-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.078699,Up,0.01476
+BB_2013_03_06,2013-03-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.118723,Up,0.010407
+BB_2013_04_17,2013-04-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.132434,Up,0.019115
+BB_2013_06_05,2013-06-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.115342,Flat,0.002853
+BB_2013_07_17,2013-07-17,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.095256,Flat,-0.000534
+BB_2013_09_04,2013-09-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.107084,Up,0.021043
+BB_2013_10_16,2013-10-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.020697,Up,0.020715
+BB_2013_12_04,2013-12-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.042392,Flat,-0.004291
+BB_2014_01_15,2014-01-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.015469,Down,-0.014543
+BB_2014_03_05,2014-03-05,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.263268,Flat,-0.001966
+BB_2014_04_16,2014-04-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.03597,Flat,0.007209
+BB_2014_06_04,2014-06-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.093553,Flat,0.006618
+BB_2014_07_16,2014-07-16,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.118108,Flat,0.0075
+BB_2014_09_03,2014-09-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.200942,Flat,-0.007817
+BB_2014_10_15,2014-10-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.105295,Up,0.063148
+BB_2014_12_03,2014-12-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.20037,Down,-0.017635
+BB_2015_01_14,2015-01-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.03342,Up,0.020632
+BB_2015_03_04,2015-03-04,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.096054,Down,-0.025449
+BB_2015_04_15,2015-04-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.026482,Flat,0.000571
+BB_2015_06_03,2015-06-03,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.095042,Flat,0.001943
+BB_2015_07_15,2015-07-15,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.008767,Flat,-0.001605
+BB_2015_09_02,2015-09-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.154399,Flat,-0.004484
+BB_2015_10_14,2015-10-14,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.297097,Up,0.014494
+BB_2015_12_02,2015-12-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Down,-0.162138,Down,-0.016329
+BB_2016_01_13,2016-01-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.056767,Flat,0.001214
+BB_2016_03_02,2016-03-02,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.061886,Flat,0.005886
+BB_2016_04_13,2016-04-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.134213,Flat,0.009852
+BB_2016_06_01,2016-06-01,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.271735,Flat,0.00815
+BB_2016_07_13,2016-07-13,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.070815,Flat,0.002588
+BB_2016_09_07,2016-09-07,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,0.006871,Down,-0.02589
+BB_2016_10_19,2016-10-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-0.084148,Flat,0.00332
+BB_2016_11_30,2016-11-30,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.18265,Up,0.017397
+BB_2017_01_18,2017-01-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.089241,Up,0.011286
+BB_2017_03_01,2017-03-01,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.289658,Down,-0.011939
+BB_2017_04_19,2017-04-19,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.104383,Up,0.019731
+BB_2017_05_31,2017-05-31,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.095016,Flat,0.007439
+BB_2017_07_12,2017-07-12,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Flat,-7.7e-05,Up,0.013359
+BB_2017_09_06,2017-09-06,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.201049,Up,0.010313
+BB_2017_10_18,2017-10-18,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.105281,Flat,0.004552
+BB_2017_11_29,2017-11-29,wf_2005_2017,A1_NatSum_Only (Frozen Arch),Up,0.171016,Flat,0.001176
+BB_2018_01_17,2018-01-17,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.317647,Up,0.016745
+BB_2018_03_07,2018-03-07,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.152879,Flat,0.008518
+BB_2018_04_18,2018-04-18,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.213747,Down,-0.018024
+BB_2018_05_30,2018-05-30,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.214312,Up,0.021312
+BB_2018_07_18,2018-07-18,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.335642,Up,0.01031
+BB_2018_09_12,2018-09-12,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.32968,Flat,0.007991
+BB_2018_10_24,2018-10-24,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.327699,Up,0.015783
+BB_2018_12_05,2018-12-05,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.29206,Flat,0.002256
+BB_2019_01_16,2019-01-16,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,0.069438,Up,0.021538
+BB_2019_03_06,2019-03-06,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.327819,Up,0.0164
+BB_2019_04_17,2019-04-17,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.325175,Flat,0.006894
+BB_2019_06_05,2019-06-05,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.41669,Up,0.021568
+BB_2019_07_17,2019-07-17,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,0.259492,Up,0.012619
+BB_2019_09_04,2019-09-04,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.242698,Up,0.015027
+BB_2019_10_16,2019-10-16,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.002735,Flat,0.004105
+BB_2019_11_27,2019-11-27,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.435186,Flat,-0.00235
+BB_2020_01_15,2020-01-15,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.394419,Flat,0.008311
+BB_2020_03_04,2020-03-04,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.288981,Down,-0.160601
+BB_2020_04_15,2020-04-15,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Down,-0.166252,Flat,0.0048
+BB_2020_05_27,2020-05-27,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,0.035426,Up,0.021205
+BB_2020_07_15,2020-07-15,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.038137,Up,0.020889
+BB_2020_09_02,2020-09-02,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,0.160068,Down,-0.056341
+BB_2020_10_21,2020-10-21,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Up,0.300931,Down,-0.046798
+BB_2020_12_02,2020-12-02,dev_2018_2020,A1_NatSum_Only (Frozen Arch),Flat,-0.008238,Flat,-0.003573
+BB_2021_01_13,2021-01-13,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.026289,Flat,0.004361
+BB_2021_03_03,2021-03-03,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.028762,Up,0.028881
+BB_2021_04_14,2021-04-14,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.179598,Flat,0.005196
+BB_2021_06_02,2021-06-02,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.3412,Up,0.012229
+BB_2021_07_14,2021-07-14,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.441437,Flat,-0.000161
+BB_2021_09_08,2021-09-08,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.070625,Flat,-0.0075
+BB_2021_10_20,2021-10-20,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.242659,Flat,0.008168
+BB_2021_12_01,2021-12-01,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.375183,Up,0.038648
+BB_2022_01_12,2022-01-12,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.386346,Down,-0.056397
+BB_2022_03_02,2022-03-02,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.325962,Down,-0.040752
+BB_2022_04_20,2022-04-20,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.224304,Down,-0.058523
+BB_2022_06_01,2022-06-01,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.081757,Flat,-0.000195
+BB_2022_07_13,2022-07-13,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.222498,Up,0.055004
+BB_2022_09_07,2022-09-07,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.111461,Flat,-0.006146
+BB_2022_10_19,2022-10-19,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.053981,Up,0.040866
+BB_2022_11_30,2022-11-30,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.02389,Down,-0.033344
+BB_2023_01_18,2023-01-18,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.016058,Up,0.035366
+BB_2023_03_08,2023-03-08,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.189434,Down,-0.032321
+BB_2023_04_19,2023-04-19,test_2021_2025,A1_NatSum_Only (Frozen Arch),Down,-0.163727,Down,-0.010238
+BB_2023_05_31,2023-05-31,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.033582,Up,0.020402
+BB_2023_07_12,2023-07-12,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.039532,Up,0.013999
+BB_2023_09_06,2023-09-06,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.158136,Up,0.013451
+BB_2023_10_18,2023-10-18,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.212262,Down,-0.033647
+BB_2023_11_29,2023-11-29,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,-0.013186,Flat,0.003139
+BB_2024_01_17,2024-01-17,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.003402,Up,0.028628
+BB_2024_03_06,2024-03-06,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.116306,Flat,0.007464
+BB_2024_04_17,2024-04-17,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.147234,Flat,-0.005578
+BB_2024_05_29,2024-05-29,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.303246,Up,0.019942
+BB_2024_07_17,2024-07-17,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.129792,Down,-0.030725
+BB_2024_09_04,2024-09-04,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.162308,Flat,0.007479
+BB_2024_10_23,2024-10-23,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.015065,Flat,-0.007621
+BB_2024_12_04,2024-12-04,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.236847,Flat,-0.001777
+BB_2025_01_15,2025-01-15,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.239651,Up,0.026322
+BB_2025_03_05,2025-03-05,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.159855,Down,-0.029523
+BB_2025_04_23,2025-04-23,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.171858,Up,0.044064
+BB_2025_06_04,2025-06-04,test_2021_2025,A1_NatSum_Only (Frozen Arch),Flat,0.001047,Flat,0.003982
+BB_2025_07_16,2025-07-16,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.11036,Up,0.016336
+BB_2025_09_03,2025-09-03,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.081243,Up,0.015145
+BB_2025_10_15,2025-10-15,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.211397,Flat,0.001949
+BB_2025_11_26,2025-11-26,test_2021_2025,A1_NatSum_Only (Frozen Arch),Up,0.099049,Flat,0.006771
+BB_2026_01_14,2026-01-14,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.10101,Flat,-0.009243
+BB_2026_03_04,2026-03-04,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.260938,Down,-0.01601
+BB_2026_04_15,2026-04-15,pristine_2026,A1_NatSum_Only (Frozen Arch),Flat,0.110645,Up,0.012039
+BB_2026_06_03,2026-06-03,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.273278,Down,-0.031033
+BB_2026_07_15,2026-07-15,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.1772,Down,-0.017788
+BB_2026_09_02,2026-09-02,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.101814,Flat,-0.004141
+BB_2026_10_14,2026-10-14,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.075445,Flat,0.000157
+BB_2026_11_25,2026-11-25,pristine_2026,A1_NatSum_Only (Frozen Arch),Up,0.156282,Up,0.011366
+BB_2005_01_19,2005-01-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.095159,Flat,-0.005937
+BB_2005_03_09,2005-03-09,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.266308,Down,-0.015594
+BB_2005_04_20,2005-04-20,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.020448,Flat,0.004181
+BB_2005_06_15,2005-06-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.104741,Flat,0.006192
+BB_2005_07_27,2005-07-27,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.014643,Flat,0.002178
+BB_2005_09_07,2005-09-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.131238,Flat,-0.000566
+BB_2005_10_19,2005-10-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.018085,Flat,-0.002427
+BB_2005_11_30,2005-11-30,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.023594,Flat,0.001587
+BB_2006_01_18,2006-01-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.225811,Flat,-0.006868
+BB_2006_03_15,2006-03-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.001159,Flat,-0.001771
+BB_2006_04_26,2006-04-26,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.189561,Flat,0.009084
+BB_2006_06_14,2006-06-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.036075,Up,0.012524
+BB_2006_07_26,2006-07-26,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.072703,Flat,-0.000314
+BB_2006_09_06,2006-09-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.015018,Up,0.014609
+BB_2006_10_12,2006-10-12,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.029082,Flat,0.004994
+BB_2006_11_29,2006-11-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.126372,Up,0.011321
+BB_2007_01_17,2007-01-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.026974,Flat,0.00482
+BB_2007_03_07,2007-03-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.141324,Down,-0.011171
+BB_2007_04_25,2007-04-25,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.191873,Flat,0.003212
+BB_2007_06_13,2007-06-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.217371,Flat,-0.002162
+BB_2007_07_25,2007-07-25,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.077414,Down,-0.022838
+BB_2007_09_05,2007-09-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.084135,Flat,0.004055
+BB_2007_10_17,2007-10-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.213458,Down,-0.01173
+BB_2007_11_28,2007-11-28,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.131788,Up,0.013709
+BB_2008_01_16,2008-01-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.181824,Flat,-0.009433
+BB_2008_03_05,2008-03-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.022358,Down,-0.025342
+BB_2008_04_16,2008-04-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.203017,Up,0.015145
+BB_2008_06_11,2008-06-11,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.27727,Flat,-0.003343
+BB_2008_07_23,2008-07-23,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.223292,Flat,-0.007324
+BB_2008_09_03,2008-09-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.198465,Down,-0.038198
+BB_2008_10_15,2008-10-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.135685,Down,-0.010954
+BB_2008_12_03,2008-12-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.354038,Up,0.040437
+BB_2009_01_14,2009-01-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.311969,Down,-0.038279
+BB_2009_03_04,2009-03-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.370904,Up,0.035948
+BB_2009_04_15,2009-04-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.422817,Down,-0.014197
+BB_2009_06_10,2009-06-10,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.378309,Down,-0.030556
+BB_2009_07_29,2009-07-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.459961,Up,0.020641
+BB_2009_09_09,2009-09-09,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.368353,Up,0.032466
+BB_2009_10_21,2009-10-21,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.440482,Down,-0.027729
+BB_2009_12_02,2009-12-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.301105,Flat,-0.00762
+BB_2010_01_13,2010-01-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.188095,Down,-0.028736
+BB_2010_03_03,2010-03-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.220263,Up,0.020009
+BB_2010_04_14,2010-04-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.017651,Flat,-0.009753
+BB_2010_06_09,2010-06-09,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.049637,Up,0.040979
+BB_2010_07_28,2010-07-28,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.09441,Flat,0.006546
+BB_2010_09_08,2010-09-08,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.142209,Flat,0.009673
+BB_2010_10_20,2010-10-20,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.105624,Flat,0.005574
+BB_2010_12_01,2010-12-01,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.129146,Up,0.022855
+BB_2011_01_12,2011-01-12,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.262116,Flat,0.001944
+BB_2011_03_02,2011-03-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.140104,Down,-0.010574
+BB_2011_04_13,2011-04-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.248187,Up,0.023642
+BB_2011_06_08,2011-06-08,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.146302,Down,-0.01328
+BB_2011_07_27,2011-07-27,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.005933,Down,-0.04732
+BB_2011_09_07,2011-09-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.285147,Flat,0.009032
+BB_2011_10_19,2011-10-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Down,-0.21534,Up,0.051059
+BB_2011_11_30,2011-11-30,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.080327,Flat,0.00841
+BB_2012_01_11,2012-01-11,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.020609,Up,0.012889
+BB_2012_02_29,2012-02-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.238123,Flat,-0.005754
+BB_2012_04_11,2012-04-11,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.207351,Up,0.010938
+BB_2012_06_06,2012-06-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.147272,Flat,-0.008467
+BB_2012_07_18,2012-07-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.111998,Down,-0.012786
+BB_2012_08_29,2012-08-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.000595,Up,0.022073
+BB_2012_10_10,2012-10-10,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.174482,Up,0.010673
+BB_2012_11_28,2012-11-28,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.137165,Flat,-0.004367
+BB_2013_01_16,2013-01-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.202905,Up,0.01476
+BB_2013_03_06,2013-03-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.086783,Up,0.010407
+BB_2013_04_17,2013-04-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.194677,Up,0.019115
+BB_2013_06_05,2013-06-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.120262,Flat,0.002853
+BB_2013_07_17,2013-07-17,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.078573,Flat,-0.000534
+BB_2013_09_04,2013-09-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.252614,Up,0.021043
+BB_2013_10_16,2013-10-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.159516,Up,0.020715
+BB_2013_12_04,2013-12-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.06243,Flat,-0.004291
+BB_2014_01_15,2014-01-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.132107,Down,-0.014543
+BB_2014_03_05,2014-03-05,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.241939,Flat,-0.001966
+BB_2014_04_16,2014-04-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.077167,Flat,0.007209
+BB_2014_06_04,2014-06-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.110973,Flat,0.006618
+BB_2014_07_16,2014-07-16,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.306211,Flat,0.0075
+BB_2014_09_03,2014-09-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.251196,Flat,-0.007817
+BB_2014_10_15,2014-10-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.334849,Up,0.063148
+BB_2014_12_03,2014-12-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.325586,Down,-0.017635
+BB_2015_01_14,2015-01-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.142514,Up,0.020632
+BB_2015_03_04,2015-03-04,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.17781,Down,-0.025449
+BB_2015_04_15,2015-04-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.041238,Flat,0.000571
+BB_2015_06_03,2015-06-03,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.055422,Flat,0.001943
+BB_2015_07_15,2015-07-15,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.325437,Flat,-0.001605
+BB_2015_09_02,2015-09-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.166975,Flat,-0.004484
+BB_2015_10_14,2015-10-14,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.204416,Up,0.014494
+BB_2015_12_02,2015-12-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.171876,Down,-0.016329
+BB_2016_01_13,2016-01-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.007138,Flat,0.001214
+BB_2016_03_02,2016-03-02,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.071439,Flat,0.005886
+BB_2016_04_13,2016-04-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.025425,Flat,0.009852
+BB_2016_06_01,2016-06-01,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.294692,Flat,0.00815
+BB_2016_07_13,2016-07-13,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.218076,Flat,0.002588
+BB_2016_09_07,2016-09-07,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,-0.002315,Down,-0.02589
+BB_2016_10_19,2016-10-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.174118,Flat,0.00332
+BB_2016_11_30,2016-11-30,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.287831,Up,0.017397
+BB_2017_01_18,2017-01-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.086885,Up,0.011286
+BB_2017_03_01,2017-03-01,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.22275,Down,-0.011939
+BB_2017_04_19,2017-04-19,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.051207,Up,0.019731
+BB_2017_05_31,2017-05-31,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.075217,Flat,0.007439
+BB_2017_07_12,2017-07-12,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Flat,0.094375,Up,0.013359
+BB_2017_09_06,2017-09-06,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.13247,Up,0.010313
+BB_2017_10_18,2017-10-18,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.215718,Flat,0.004552
+BB_2017_11_29,2017-11-29,wf_2005_2017,A2_12District_Weighted (Frozen Arch),Up,0.247315,Flat,0.001176
+BB_2018_01_17,2018-01-17,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.277698,Up,0.016745
+BB_2018_03_07,2018-03-07,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.242135,Flat,0.008518
+BB_2018_04_18,2018-04-18,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,0.175491,Down,-0.018024
+BB_2018_05_30,2018-05-30,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.25191,Up,0.021312
+BB_2018_07_18,2018-07-18,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.323311,Up,0.01031
+BB_2018_09_12,2018-09-12,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.198677,Flat,0.007991
+BB_2018_10_24,2018-10-24,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.38394,Up,0.015783
+BB_2018_12_05,2018-12-05,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.280688,Flat,0.002256
+BB_2019_01_16,2019-01-16,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.244401,Up,0.021538
+BB_2019_03_06,2019-03-06,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.24113,Up,0.0164
+BB_2019_04_17,2019-04-17,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.242869,Flat,0.006894
+BB_2019_06_05,2019-06-05,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.395491,Up,0.021568
+BB_2019_07_17,2019-07-17,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.302633,Up,0.012619
+BB_2019_09_04,2019-09-04,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,0.090184,Up,0.015027
+BB_2019_10_16,2019-10-16,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.260696,Flat,0.004105
+BB_2019_11_27,2019-11-27,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.325693,Flat,-0.00235
+BB_2020_01_15,2020-01-15,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.270302,Flat,0.008311
+BB_2020_03_04,2020-03-04,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.341985,Down,-0.160601
+BB_2020_04_15,2020-04-15,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Down,-0.150212,Flat,0.0048
+BB_2020_05_27,2020-05-27,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Down,-0.187017,Up,0.021205
+BB_2020_07_15,2020-07-15,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,-0.011959,Up,0.020889
+BB_2020_09_02,2020-09-02,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,0.019657,Down,-0.056341
+BB_2020_10_21,2020-10-21,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Up,0.2407,Down,-0.046798
+BB_2020_12_02,2020-12-02,dev_2018_2020,A2_12District_Weighted (Frozen Arch),Flat,0.096307,Flat,-0.003573
+BB_2021_01_13,2021-01-13,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.186751,Flat,0.004361
+BB_2021_03_03,2021-03-03,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.156633,Up,0.028881
+BB_2021_04_14,2021-04-14,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.349713,Flat,0.005196
+BB_2021_06_02,2021-06-02,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.218153,Up,0.012229
+BB_2021_07_14,2021-07-14,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.394432,Flat,-0.000161
+BB_2021_09_08,2021-09-08,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.245337,Flat,-0.0075
+BB_2021_10_20,2021-10-20,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.35088,Flat,0.008168
+BB_2021_12_01,2021-12-01,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.22705,Up,0.038648
+BB_2022_01_12,2022-01-12,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.33922,Down,-0.056397
+BB_2022_03_02,2022-03-02,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.314982,Down,-0.040752
+BB_2022_04_20,2022-04-20,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.289271,Down,-0.058523
+BB_2022_06_01,2022-06-01,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.100897,Flat,-0.000195
+BB_2022_07_13,2022-07-13,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.145978,Up,0.055004
+BB_2022_09_07,2022-09-07,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.045247,Flat,-0.006146
+BB_2022_10_19,2022-10-19,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.172256,Up,0.040866
+BB_2022_11_30,2022-11-30,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.03656,Down,-0.033344
+BB_2023_01_18,2023-01-18,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.088577,Up,0.035366
+BB_2023_03_08,2023-03-08,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.098608,Down,-0.032321
+BB_2023_04_19,2023-04-19,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.12284,Down,-0.010238
+BB_2023_05_31,2023-05-31,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.042115,Up,0.020402
+BB_2023_07_12,2023-07-12,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.042281,Up,0.013999
+BB_2023_09_06,2023-09-06,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.057457,Up,0.013451
+BB_2023_10_18,2023-10-18,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.122676,Down,-0.033647
+BB_2023_11_29,2023-11-29,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.084244,Flat,0.003139
+BB_2024_01_17,2024-01-17,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.013302,Up,0.028628
+BB_2024_03_06,2024-03-06,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.185231,Flat,0.007464
+BB_2024_04_17,2024-04-17,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.092008,Flat,-0.005578
+BB_2024_05_29,2024-05-29,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.181551,Up,0.019942
+BB_2024_07_17,2024-07-17,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.079475,Down,-0.030725
+BB_2024_09_04,2024-09-04,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.063406,Flat,0.007479
+BB_2024_10_23,2024-10-23,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.122336,Flat,-0.007621
+BB_2024_12_04,2024-12-04,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.207972,Flat,-0.001777
+BB_2025_01_15,2025-01-15,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.171728,Up,0.026322
+BB_2025_03_05,2025-03-05,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.136724,Down,-0.029523
+BB_2025_04_23,2025-04-23,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,-0.009805,Up,0.044064
+BB_2025_06_04,2025-06-04,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.06605,Flat,0.003982
+BB_2025_07_16,2025-07-16,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.188593,Up,0.016336
+BB_2025_09_03,2025-09-03,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.080658,Up,0.015145
+BB_2025_10_15,2025-10-15,test_2021_2025,A2_12District_Weighted (Frozen Arch),Up,0.282969,Flat,0.001949
+BB_2025_11_26,2025-11-26,test_2021_2025,A2_12District_Weighted (Frozen Arch),Flat,0.020339,Flat,0.006771
+BB_2026_01_14,2026-01-14,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.214756,Flat,-0.009243
+BB_2026_03_04,2026-03-04,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.113554,Down,-0.01601
+BB_2026_04_15,2026-04-15,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.171119,Up,0.012039
+BB_2026_06_03,2026-06-03,pristine_2026,A2_12District_Weighted (Frozen Arch),Flat,0.100676,Down,-0.031033
+BB_2026_07_15,2026-07-15,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.261746,Down,-0.017788
+BB_2026_09_02,2026-09-02,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.125379,Flat,-0.004141
+BB_2026_10_14,2026-10-14,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.136479,Flat,0.000157
+BB_2026_11_25,2026-11-25,pristine_2026,A2_12District_Weighted (Frozen Arch),Up,0.141685,Up,0.011366
+BB_2005_01_19,2005-01-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.045725,Flat,-0.005937
+BB_2005_03_09,2005-03-09,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.138686,Down,-0.015594
+BB_2005_04_20,2005-04-20,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.04403,Flat,0.004181
+BB_2005_06_15,2005-06-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.141807,Flat,0.006192
+BB_2005_07_27,2005-07-27,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.008695,Flat,0.002178
+BB_2005_09_07,2005-09-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.214607,Flat,-0.000566
+BB_2005_10_19,2005-10-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.020472,Flat,-0.002427
+BB_2005_11_30,2005-11-30,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.017878,Flat,0.001587
+BB_2006_01_18,2006-01-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.169405,Flat,-0.006868
+BB_2006_03_15,2006-03-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.148434,Flat,-0.001771
+BB_2006_04_26,2006-04-26,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.174552,Flat,0.009084
+BB_2006_06_14,2006-06-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.139356,Up,0.012524
+BB_2006_07_26,2006-07-26,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.020937,Flat,-0.000314
+BB_2006_09_06,2006-09-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.065635,Up,0.014609
+BB_2006_10_12,2006-10-12,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.056488,Flat,0.004994
+BB_2006_11_29,2006-11-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.078487,Up,0.011321
+BB_2007_01_17,2007-01-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.070934,Flat,0.00482
+BB_2007_03_07,2007-03-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.139511,Down,-0.011171
+BB_2007_04_25,2007-04-25,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.084862,Flat,0.003212
+BB_2007_06_13,2007-06-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.323284,Flat,-0.002162
+BB_2007_07_25,2007-07-25,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.043417,Down,-0.022838
+BB_2007_09_05,2007-09-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.144989,Flat,0.004055
+BB_2007_10_17,2007-10-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.060496,Down,-0.01173
+BB_2007_11_28,2007-11-28,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.022353,Up,0.013709
+BB_2008_01_16,2008-01-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.042783,Flat,-0.009433
+BB_2008_03_05,2008-03-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.067385,Down,-0.025342
+BB_2008_04_16,2008-04-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.078962,Up,0.015145
+BB_2008_06_11,2008-06-11,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.094668,Flat,-0.003343
+BB_2008_07_23,2008-07-23,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.206197,Flat,-0.007324
+BB_2008_09_03,2008-09-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.156978,Down,-0.038198
+BB_2008_10_15,2008-10-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.102019,Down,-0.010954
+BB_2008_12_03,2008-12-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.386095,Up,0.040437
+BB_2009_01_14,2009-01-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.269339,Down,-0.038279
+BB_2009_03_04,2009-03-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.316726,Up,0.035948
+BB_2009_04_15,2009-04-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.343088,Down,-0.014197
+BB_2009_06_10,2009-06-10,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.353196,Down,-0.030556
+BB_2009_07_29,2009-07-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.563902,Up,0.020641
+BB_2009_09_09,2009-09-09,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.283148,Up,0.032466
+BB_2009_10_21,2009-10-21,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.438034,Down,-0.027729
+BB_2009_12_02,2009-12-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.199772,Flat,-0.00762
+BB_2010_01_13,2010-01-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Down,-0.228547,Down,-0.028736
+BB_2010_03_03,2010-03-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.122067,Up,0.020009
+BB_2010_04_14,2010-04-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.062964,Flat,-0.009753
+BB_2010_06_09,2010-06-09,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.003756,Up,0.040979
+BB_2010_07_28,2010-07-28,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.017247,Flat,0.006546
+BB_2010_09_08,2010-09-08,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.003584,Flat,0.009673
+BB_2010_10_20,2010-10-20,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.052336,Flat,0.005574
+BB_2010_12_01,2010-12-01,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.235544,Up,0.022855
+BB_2011_01_12,2011-01-12,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.246968,Flat,0.001944
+BB_2011_03_02,2011-03-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.170206,Down,-0.010574
+BB_2011_04_13,2011-04-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.286799,Up,0.023642
+BB_2011_06_08,2011-06-08,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.098797,Down,-0.01328
+BB_2011_07_27,2011-07-27,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.133113,Down,-0.04732
+BB_2011_09_07,2011-09-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.132388,Flat,0.009032
+BB_2011_10_19,2011-10-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.102536,Up,0.051059
+BB_2011_11_30,2011-11-30,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.103732,Flat,0.00841
+BB_2012_01_11,2012-01-11,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.125303,Up,0.012889
+BB_2012_02_29,2012-02-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.261015,Flat,-0.005754
+BB_2012_04_11,2012-04-11,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.14943,Up,0.010938
+BB_2012_06_06,2012-06-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.250963,Flat,-0.008467
+BB_2012_07_18,2012-07-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.160932,Down,-0.012786
+BB_2012_08_29,2012-08-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.065796,Up,0.022073
+BB_2012_10_10,2012-10-10,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.125488,Up,0.010673
+BB_2012_11_28,2012-11-28,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.149047,Flat,-0.004367
+BB_2013_01_16,2013-01-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.228242,Up,0.01476
+BB_2013_03_06,2013-03-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.153778,Up,0.010407
+BB_2013_04_17,2013-04-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.157525,Up,0.019115
+BB_2013_06_05,2013-06-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.213838,Flat,0.002853
+BB_2013_07_17,2013-07-17,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.163809,Flat,-0.000534
+BB_2013_09_04,2013-09-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.23665,Up,0.021043
+BB_2013_10_16,2013-10-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.245205,Up,0.020715
+BB_2013_12_04,2013-12-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.099203,Flat,-0.004291
+BB_2014_01_15,2014-01-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.029916,Down,-0.014543
+BB_2014_03_05,2014-03-05,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.174278,Flat,-0.001966
+BB_2014_04_16,2014-04-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.148993,Flat,0.007209
+BB_2014_06_04,2014-06-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.140786,Flat,0.006618
+BB_2014_07_16,2014-07-16,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.297672,Flat,0.0075
+BB_2014_09_03,2014-09-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.230987,Flat,-0.007817
+BB_2014_10_15,2014-10-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.19941,Up,0.063148
+BB_2014_12_03,2014-12-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.281354,Down,-0.017635
+BB_2015_01_14,2015-01-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.163558,Up,0.020632
+BB_2015_03_04,2015-03-04,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.203542,Down,-0.025449
+BB_2015_04_15,2015-04-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.098019,Flat,0.000571
+BB_2015_06_03,2015-06-03,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.059426,Flat,0.001943
+BB_2015_07_15,2015-07-15,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.295982,Flat,-0.001605
+BB_2015_09_02,2015-09-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.178197,Flat,-0.004484
+BB_2015_10_14,2015-10-14,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.20728,Up,0.014494
+BB_2015_12_02,2015-12-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.179865,Down,-0.016329
+BB_2016_01_13,2016-01-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.016467,Flat,0.001214
+BB_2016_03_02,2016-03-02,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.138579,Flat,0.005886
+BB_2016_04_13,2016-04-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,-0.066265,Flat,0.009852
+BB_2016_06_01,2016-06-01,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.286706,Flat,0.00815
+BB_2016_07_13,2016-07-13,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.225803,Flat,0.002588
+BB_2016_09_07,2016-09-07,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.001964,Down,-0.02589
+BB_2016_10_19,2016-10-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.127023,Flat,0.00332
+BB_2016_11_30,2016-11-30,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.245362,Up,0.017397
+BB_2017_01_18,2017-01-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.155979,Up,0.011286
+BB_2017_03_01,2017-03-01,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.249415,Down,-0.011939
+BB_2017_04_19,2017-04-19,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.024891,Up,0.019731
+BB_2017_05_31,2017-05-31,wf_2005_2017,A3_12District_BoG (Frozen Arch),Flat,0.103515,Flat,0.007439
+BB_2017_07_12,2017-07-12,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.128925,Up,0.013359
+BB_2017_09_06,2017-09-06,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.222946,Up,0.010313
+BB_2017_10_18,2017-10-18,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.169237,Flat,0.004552
+BB_2017_11_29,2017-11-29,wf_2005_2017,A3_12District_BoG (Frozen Arch),Up,0.297302,Flat,0.001176
+BB_2018_01_17,2018-01-17,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.335243,Up,0.016745
+BB_2018_03_07,2018-03-07,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.284674,Flat,0.008518
+BB_2018_04_18,2018-04-18,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.239474,Down,-0.018024
+BB_2018_05_30,2018-05-30,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.228009,Up,0.021312
+BB_2018_07_18,2018-07-18,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.321027,Up,0.01031
+BB_2018_09_12,2018-09-12,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.258437,Flat,0.007991
+BB_2018_10_24,2018-10-24,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.436939,Up,0.015783
+BB_2018_12_05,2018-12-05,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.350736,Flat,0.002256
+BB_2019_01_16,2019-01-16,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.359139,Up,0.021538
+BB_2019_03_06,2019-03-06,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.27531,Up,0.0164
+BB_2019_04_17,2019-04-17,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.278361,Flat,0.006894
+BB_2019_06_05,2019-06-05,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.413889,Up,0.021568
+BB_2019_07_17,2019-07-17,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.334417,Up,0.012619
+BB_2019_09_04,2019-09-04,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.246305,Up,0.015027
+BB_2019_10_16,2019-10-16,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.189068,Flat,0.004105
+BB_2019_11_27,2019-11-27,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.469288,Flat,-0.00235
+BB_2020_01_15,2020-01-15,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.353911,Flat,0.008311
+BB_2020_03_04,2020-03-04,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.225222,Down,-0.160601
+BB_2020_04_15,2020-04-15,dev_2018_2020,A3_12District_BoG (Frozen Arch),Down,-0.301588,Flat,0.0048
+BB_2020_05_27,2020-05-27,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,-0.109278,Up,0.021205
+BB_2020_07_15,2020-07-15,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,0.054062,Up,0.020889
+BB_2020_09_02,2020-09-02,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,0.104792,Down,-0.056341
+BB_2020_10_21,2020-10-21,dev_2018_2020,A3_12District_BoG (Frozen Arch),Up,0.244162,Down,-0.046798
+BB_2020_12_02,2020-12-02,dev_2018_2020,A3_12District_BoG (Frozen Arch),Flat,0.07275,Flat,-0.003573
+BB_2021_01_13,2021-01-13,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.20141,Flat,0.004361
+BB_2021_03_03,2021-03-03,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.241746,Up,0.028881
+BB_2021_04_14,2021-04-14,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.30152,Flat,0.005196
+BB_2021_06_02,2021-06-02,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.219003,Up,0.012229
+BB_2021_07_14,2021-07-14,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.379819,Flat,-0.000161
+BB_2021_09_08,2021-09-08,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.141622,Flat,-0.0075
+BB_2021_10_20,2021-10-20,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.261364,Flat,0.008168
+BB_2021_12_01,2021-12-01,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.260088,Up,0.038648
+BB_2022_01_12,2022-01-12,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.223198,Down,-0.056397
+BB_2022_03_02,2022-03-02,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.281305,Down,-0.040752
+BB_2022_04_20,2022-04-20,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.257933,Down,-0.058523
+BB_2022_06_01,2022-06-01,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.197415,Flat,-0.000195
+BB_2022_07_13,2022-07-13,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.11322,Up,0.055004
+BB_2022_09_07,2022-09-07,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.062598,Flat,-0.006146
+BB_2022_10_19,2022-10-19,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.237937,Up,0.040866
+BB_2022_11_30,2022-11-30,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.15027,Down,-0.033344
+BB_2023_01_18,2023-01-18,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.066397,Up,0.035366
+BB_2023_03_08,2023-03-08,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.119343,Down,-0.032321
+BB_2023_04_19,2023-04-19,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.126284,Down,-0.010238
+BB_2023_05_31,2023-05-31,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.002705,Up,0.020402
+BB_2023_07_12,2023-07-12,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.06252,Up,0.013999
+BB_2023_09_06,2023-09-06,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.023751,Up,0.013451
+BB_2023_10_18,2023-10-18,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.119058,Down,-0.033647
+BB_2023_11_29,2023-11-29,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.083677,Flat,0.003139
+BB_2024_01_17,2024-01-17,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.032424,Up,0.028628
+BB_2024_03_06,2024-03-06,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.206529,Flat,0.007464
+BB_2024_04_17,2024-04-17,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.143689,Flat,-0.005578
+BB_2024_05_29,2024-05-29,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.125963,Up,0.019942
+BB_2024_07_17,2024-07-17,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.005803,Down,-0.030725
+BB_2024_09_04,2024-09-04,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.008174,Flat,0.007479
+BB_2024_10_23,2024-10-23,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.006742,Flat,-0.007621
+BB_2024_12_04,2024-12-04,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.149966,Flat,-0.001777
+BB_2025_01_15,2025-01-15,test_2021_2025,A3_12District_BoG (Frozen Arch),Up,0.066068,Up,0.026322
+BB_2025_03_05,2025-03-05,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.034771,Down,-0.029523
+BB_2025_04_23,2025-04-23,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.073327,Up,0.044064
+BB_2025_06_04,2025-06-04,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.029336,Flat,0.003982
+BB_2025_07_16,2025-07-16,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.099567,Up,0.016336
+BB_2025_09_03,2025-09-03,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,-0.037175,Up,0.015145
+BB_2025_10_15,2025-10-15,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.142177,Flat,0.001949
+BB_2025_11_26,2025-11-26,test_2021_2025,A3_12District_BoG (Frozen Arch),Flat,0.024914,Flat,0.006771
+BB_2026_01_14,2026-01-14,pristine_2026,A3_12District_BoG (Frozen Arch),Up,0.098265,Flat,-0.009243
+BB_2026_03_04,2026-03-04,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,0.034488,Down,-0.01601
+BB_2026_04_15,2026-04-15,pristine_2026,A3_12District_BoG (Frozen Arch),Up,0.161904,Up,0.012039
+BB_2026_06_03,2026-06-03,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.018238,Down,-0.031033
+BB_2026_07_15,2026-07-15,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,0.02741,Down,-0.017788
+BB_2026_09_02,2026-09-02,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,0.007813,Flat,-0.004141
+BB_2026_10_14,2026-10-14,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,-0.143279,Flat,0.000157
+BB_2026_11_25,2026-11-25,pristine_2026,A3_12District_BoG (Frozen Arch),Flat,0.022888,Up,0.011366
+BB_2005_01_19,2005-01-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.042281,Flat,-0.005937
+BB_2005_03_09,2005-03-09,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.147951,Down,-0.015594
+BB_2005_04_20,2005-04-20,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.064486,Flat,0.004181
+BB_2005_06_15,2005-06-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.141364,Flat,0.006192
+BB_2005_07_27,2005-07-27,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.169349,Flat,0.002178
+BB_2005_09_07,2005-09-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.006949,Flat,-0.000566
+BB_2005_10_19,2005-10-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.056032,Flat,-0.002427
+BB_2005_11_30,2005-11-30,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.044128,Flat,0.001587
+BB_2006_01_18,2006-01-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.111233,Flat,-0.006868
+BB_2006_03_15,2006-03-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.01289,Flat,-0.001771
+BB_2006_04_26,2006-04-26,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.050069,Flat,0.009084
+BB_2006_06_14,2006-06-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.100867,Up,0.012524
+BB_2006_07_26,2006-07-26,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.034064,Flat,-0.000314
+BB_2006_09_06,2006-09-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.076342,Up,0.014609
+BB_2006_10_12,2006-10-12,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.08428,Flat,0.004994
+BB_2006_11_29,2006-11-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.094495,Up,0.011321
+BB_2007_01_17,2007-01-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.077187,Flat,0.00482
+BB_2007_03_07,2007-03-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.218757,Down,-0.011171
+BB_2007_04_25,2007-04-25,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.114658,Flat,0.003212
+BB_2007_06_13,2007-06-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.282568,Flat,-0.002162
+BB_2007_07_25,2007-07-25,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.07825,Down,-0.022838
+BB_2007_09_05,2007-09-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.053159,Flat,0.004055
+BB_2007_10_17,2007-10-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.029969,Down,-0.01173
+BB_2007_11_28,2007-11-28,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.080211,Up,0.013709
+BB_2008_01_16,2008-01-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.145924,Flat,-0.009433
+BB_2008_03_05,2008-03-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.063882,Down,-0.025342
+BB_2008_04_16,2008-04-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.088155,Up,0.015145
+BB_2008_06_11,2008-06-11,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.134638,Flat,-0.003343
+BB_2008_07_23,2008-07-23,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.187692,Flat,-0.007324
+BB_2008_09_03,2008-09-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.075767,Down,-0.038198
+BB_2008_10_15,2008-10-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.123882,Down,-0.010954
+BB_2008_12_03,2008-12-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.331885,Up,0.040437
+BB_2009_01_14,2009-01-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.347139,Down,-0.038279
+BB_2009_03_04,2009-03-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.302821,Up,0.035948
+BB_2009_04_15,2009-04-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.248112,Down,-0.014197
+BB_2009_06_10,2009-06-10,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.313482,Down,-0.030556
+BB_2009_07_29,2009-07-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.504374,Up,0.020641
+BB_2009_09_09,2009-09-09,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.149393,Up,0.032466
+BB_2009_10_21,2009-10-21,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.3445,Down,-0.027729
+BB_2009_12_02,2009-12-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Down,-0.220643,Flat,-0.00762
+BB_2010_01_13,2010-01-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.149736,Down,-0.028736
+BB_2010_03_03,2010-03-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.167696,Up,0.020009
+BB_2010_04_14,2010-04-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.025008,Flat,-0.009753
+BB_2010_06_09,2010-06-09,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.124768,Up,0.040979
+BB_2010_07_28,2010-07-28,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.153198,Flat,0.006546
+BB_2010_09_08,2010-09-08,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.026864,Flat,0.009673
+BB_2010_10_20,2010-10-20,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.034521,Flat,0.005574
+BB_2010_12_01,2010-12-01,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.181866,Up,0.022855
+BB_2011_01_12,2011-01-12,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.248152,Flat,0.001944
+BB_2011_03_02,2011-03-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.151583,Down,-0.010574
+BB_2011_04_13,2011-04-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.225825,Up,0.023642
+BB_2011_06_08,2011-06-08,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.167982,Down,-0.01328
+BB_2011_07_27,2011-07-27,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.063477,Down,-0.04732
+BB_2011_09_07,2011-09-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.062428,Flat,0.009032
+BB_2011_10_19,2011-10-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.032475,Up,0.051059
+BB_2011_11_30,2011-11-30,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.105995,Flat,0.00841
+BB_2012_01_11,2012-01-11,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.178198,Up,0.012889
+BB_2012_02_29,2012-02-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.269482,Flat,-0.005754
+BB_2012_04_11,2012-04-11,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.133449,Up,0.010938
+BB_2012_06_06,2012-06-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.254846,Flat,-0.008467
+BB_2012_07_18,2012-07-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.092969,Down,-0.012786
+BB_2012_08_29,2012-08-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.08233,Up,0.022073
+BB_2012_10_10,2012-10-10,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.128515,Up,0.010673
+BB_2012_11_28,2012-11-28,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.014015,Flat,-0.004367
+BB_2013_01_16,2013-01-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.169748,Up,0.01476
+BB_2013_03_06,2013-03-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.153467,Up,0.010407
+BB_2013_04_17,2013-04-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.222387,Up,0.019115
+BB_2013_06_05,2013-06-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.221437,Flat,0.002853
+BB_2013_07_17,2013-07-17,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.166622,Flat,-0.000534
+BB_2013_09_04,2013-09-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.243159,Up,0.021043
+BB_2013_10_16,2013-10-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.158132,Up,0.020715
+BB_2013_12_04,2013-12-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.115039,Flat,-0.004291
+BB_2014_01_15,2014-01-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.170426,Down,-0.014543
+BB_2014_03_05,2014-03-05,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.202291,Flat,-0.001966
+BB_2014_04_16,2014-04-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.150239,Flat,0.007209
+BB_2014_06_04,2014-06-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.119312,Flat,0.006618
+BB_2014_07_16,2014-07-16,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.226142,Flat,0.0075
+BB_2014_09_03,2014-09-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.154539,Flat,-0.007817
+BB_2014_10_15,2014-10-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.277349,Up,0.063148
+BB_2014_12_03,2014-12-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.146775,Down,-0.017635
+BB_2015_01_14,2015-01-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.045924,Up,0.020632
+BB_2015_03_04,2015-03-04,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.051098,Down,-0.025449
+BB_2015_04_15,2015-04-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.047544,Flat,0.000571
+BB_2015_06_03,2015-06-03,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.081977,Flat,0.001943
+BB_2015_07_15,2015-07-15,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.155648,Flat,-0.001605
+BB_2015_09_02,2015-09-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.084052,Flat,-0.004484
+BB_2015_10_14,2015-10-14,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.264282,Up,0.014494
+BB_2015_12_02,2015-12-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.176273,Down,-0.016329
+BB_2016_01_13,2016-01-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.027979,Flat,0.001214
+BB_2016_03_02,2016-03-02,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.054344,Flat,0.005886
+BB_2016_04_13,2016-04-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.13884,Flat,0.009852
+BB_2016_06_01,2016-06-01,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.280641,Flat,0.00815
+BB_2016_07_13,2016-07-13,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.216327,Flat,0.002588
+BB_2016_09_07,2016-09-07,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,-0.039694,Down,-0.02589
+BB_2016_10_19,2016-10-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.193441,Flat,0.00332
+BB_2016_11_30,2016-11-30,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.251291,Up,0.017397
+BB_2017_01_18,2017-01-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.210563,Up,0.011286
+BB_2017_03_01,2017-03-01,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.310893,Down,-0.011939
+BB_2017_04_19,2017-04-19,wf_2005_2017,Primary_v2_District_BoG_RAG,Flat,0.009193,Up,0.019731
+BB_2017_05_31,2017-05-31,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.142603,Flat,0.007439
+BB_2017_07_12,2017-07-12,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.246619,Up,0.013359
+BB_2017_09_06,2017-09-06,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.20025,Up,0.010313
+BB_2017_10_18,2017-10-18,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.239555,Flat,0.004552
+BB_2017_11_29,2017-11-29,wf_2005_2017,Primary_v2_District_BoG_RAG,Up,0.237898,Flat,0.001176
+BB_2018_01_17,2018-01-17,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.278899,Up,0.016745
+BB_2018_03_07,2018-03-07,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.279994,Flat,0.008518
+BB_2018_04_18,2018-04-18,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.272204,Down,-0.018024
+BB_2018_05_30,2018-05-30,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,0.074038,Up,0.021312
+BB_2018_07_18,2018-07-18,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.286127,Up,0.01031
+BB_2018_09_12,2018-09-12,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.365962,Flat,0.007991
+BB_2018_10_24,2018-10-24,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.303882,Up,0.015783
+BB_2018_12_05,2018-12-05,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.182178,Flat,0.002256
+BB_2019_01_16,2019-01-16,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.310119,Up,0.021538
+BB_2019_03_06,2019-03-06,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,0.165568,Up,0.0164
+BB_2019_04_17,2019-04-17,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.312403,Flat,0.006894
+BB_2019_06_05,2019-06-05,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.402303,Up,0.021568
+BB_2019_07_17,2019-07-17,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.261169,Up,0.012619
+BB_2019_09_04,2019-09-04,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.292087,Up,0.015027
+BB_2019_10_16,2019-10-16,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,0.104688,Flat,0.004105
+BB_2019_11_27,2019-11-27,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.463374,Flat,-0.00235
+BB_2020_01_15,2020-01-15,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.311322,Flat,0.008311
+BB_2020_03_04,2020-03-04,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,0.156039,Down,-0.160601
+BB_2020_04_15,2020-04-15,dev_2018_2020,Primary_v2_District_BoG_RAG,Down,-0.298207,Flat,0.0048
+BB_2020_05_27,2020-05-27,dev_2018_2020,Primary_v2_District_BoG_RAG,Down,-0.132751,Up,0.021205
+BB_2020_07_15,2020-07-15,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,0.047727,Up,0.020889
+BB_2020_09_02,2020-09-02,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,0.021401,Down,-0.056341
+BB_2020_10_21,2020-10-21,dev_2018_2020,Primary_v2_District_BoG_RAG,Up,0.2376,Down,-0.046798
+BB_2020_12_02,2020-12-02,dev_2018_2020,Primary_v2_District_BoG_RAG,Flat,0.032019,Flat,-0.003573
+BB_2021_01_13,2021-01-13,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.146024,Flat,0.004361
+BB_2021_03_03,2021-03-03,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.272403,Up,0.028881
+BB_2021_04_14,2021-04-14,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.257789,Flat,0.005196
+BB_2021_06_02,2021-06-02,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.273156,Up,0.012229
+BB_2021_07_14,2021-07-14,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.417981,Flat,-0.000161
+BB_2021_09_08,2021-09-08,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.148272,Flat,-0.0075
+BB_2021_10_20,2021-10-20,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.241827,Flat,0.008168
+BB_2021_12_01,2021-12-01,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.139678,Up,0.038648
+BB_2022_01_12,2022-01-12,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.278541,Down,-0.056397
+BB_2022_03_02,2022-03-02,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.189876,Down,-0.040752
+BB_2022_04_20,2022-04-20,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.292971,Down,-0.058523
+BB_2022_06_01,2022-06-01,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.187559,Flat,-0.000195
+BB_2022_07_13,2022-07-13,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.160195,Up,0.055004
+BB_2022_09_07,2022-09-07,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.11363,Flat,-0.006146
+BB_2022_10_19,2022-10-19,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.132966,Up,0.040866
+BB_2022_11_30,2022-11-30,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,0.042301,Down,-0.033344
+BB_2023_01_18,2023-01-18,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.101201,Up,0.035366
+BB_2023_03_08,2023-03-08,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.172969,Down,-0.032321
+BB_2023_04_19,2023-04-19,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.129018,Down,-0.010238
+BB_2023_05_31,2023-05-31,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.024588,Up,0.020402
+BB_2023_07_12,2023-07-12,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,0.026125,Up,0.013999
+BB_2023_09_06,2023-09-06,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.062749,Up,0.013451
+BB_2023_10_18,2023-10-18,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.231891,Down,-0.033647
+BB_2023_11_29,2023-11-29,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.106859,Flat,0.003139
+BB_2024_01_17,2024-01-17,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,0.000896,Up,0.028628
+BB_2024_03_06,2024-03-06,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.212193,Flat,0.007464
+BB_2024_04_17,2024-04-17,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.160458,Flat,-0.005578
+BB_2024_05_29,2024-05-29,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.184719,Up,0.019942
+BB_2024_07_17,2024-07-17,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.156444,Down,-0.030725
+BB_2024_09_04,2024-09-04,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.080607,Flat,0.007479
+BB_2024_10_23,2024-10-23,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.066331,Flat,-0.007621
+BB_2024_12_04,2024-12-04,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.130091,Flat,-0.001777
+BB_2025_01_15,2025-01-15,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.07592,Up,0.026322
+BB_2025_03_05,2025-03-05,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.096587,Down,-0.029523
+BB_2025_04_23,2025-04-23,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,0.035408,Up,0.044064
+BB_2025_06_04,2025-06-04,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.060812,Flat,0.003982
+BB_2025_07_16,2025-07-16,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,-0.044435,Up,0.016336
+BB_2025_09_03,2025-09-03,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,0.050363,Up,0.015145
+BB_2025_10_15,2025-10-15,test_2021_2025,Primary_v2_District_BoG_RAG,Up,0.14243,Flat,0.001949
+BB_2025_11_26,2025-11-26,test_2021_2025,Primary_v2_District_BoG_RAG,Flat,0.049358,Flat,0.006771
+BB_2026_01_14,2026-01-14,pristine_2026,Primary_v2_District_BoG_RAG,Up,0.168895,Flat,-0.009243
+BB_2026_03_04,2026-03-04,pristine_2026,Primary_v2_District_BoG_RAG,Up,0.186223,Down,-0.01601
+BB_2026_04_15,2026-04-15,pristine_2026,Primary_v2_District_BoG_RAG,Up,0.181536,Up,0.012039
+BB_2026_06_03,2026-06-03,pristine_2026,Primary_v2_District_BoG_RAG,Up,0.106101,Down,-0.031033
+BB_2026_07_15,2026-07-15,pristine_2026,Primary_v2_District_BoG_RAG,Up,0.07909,Down,-0.017788
+BB_2026_09_02,2026-09-02,pristine_2026,Primary_v2_District_BoG_RAG,Up,0.042408,Flat,-0.004141
+BB_2026_10_14,2026-10-14,pristine_2026,Primary_v2_District_BoG_RAG,Flat,-0.017713,Flat,0.000157
+BB_2026_11_25,2026-11-25,pristine_2026,Primary_v2_District_BoG_RAG,Up,0.128069,Up,0.011366
+BB_2005_01_19,2005-01-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.065556,Flat,-0.005937
+BB_2005_03_09,2005-03-09,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.166846,Down,-0.015594
+BB_2005_04_20,2005-04-20,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.016202,Flat,0.004181
+BB_2005_06_15,2005-06-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.071246,Flat,0.006192
+BB_2005_07_27,2005-07-27,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.035598,Flat,0.002178
+BB_2005_09_07,2005-09-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.136123,Flat,-0.000566
+BB_2005_10_19,2005-10-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.0239,Flat,-0.002427
+BB_2005_11_30,2005-11-30,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.0716,Flat,0.001587
+BB_2006_01_18,2006-01-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.187533,Flat,-0.006868
+BB_2006_03_15,2006-03-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.096357,Flat,-0.001771
+BB_2006_04_26,2006-04-26,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.133146,Flat,0.009084
+BB_2006_06_14,2006-06-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.102651,Up,0.012524
+BB_2006_07_26,2006-07-26,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.150547,Flat,-0.000314
+BB_2006_09_06,2006-09-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.052045,Up,0.014609
+BB_2006_10_12,2006-10-12,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.072249,Flat,0.004994
+BB_2006_11_29,2006-11-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.089174,Up,0.011321
+BB_2007_01_17,2007-01-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.025248,Flat,0.00482
+BB_2007_03_07,2007-03-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.168262,Down,-0.011171
+BB_2007_04_25,2007-04-25,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.205469,Flat,0.003212
+BB_2007_06_13,2007-06-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.230028,Flat,-0.002162
+BB_2007_07_25,2007-07-25,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.057631,Down,-0.022838
+BB_2007_09_05,2007-09-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.134879,Flat,0.004055
+BB_2007_10_17,2007-10-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.129783,Down,-0.01173
+BB_2007_11_28,2007-11-28,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.076622,Up,0.013709
+BB_2008_01_16,2008-01-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.01464,Flat,-0.009433
+BB_2008_03_05,2008-03-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.067119,Down,-0.025342
+BB_2008_04_16,2008-04-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.046433,Up,0.015145
+BB_2008_06_11,2008-06-11,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.121722,Flat,-0.003343
+BB_2008_07_23,2008-07-23,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.114271,Flat,-0.007324
+BB_2008_09_03,2008-09-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.172248,Down,-0.038198
+BB_2008_10_15,2008-10-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.136545,Down,-0.010954
+BB_2008_12_03,2008-12-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.320612,Up,0.040437
+BB_2009_01_14,2009-01-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.333206,Down,-0.038279
+BB_2009_03_04,2009-03-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.395684,Up,0.035948
+BB_2009_04_15,2009-04-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.212872,Down,-0.014197
+BB_2009_06_10,2009-06-10,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.297364,Down,-0.030556
+BB_2009_07_29,2009-07-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.436976,Up,0.020641
+BB_2009_09_09,2009-09-09,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.210671,Up,0.032466
+BB_2009_10_21,2009-10-21,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.283733,Down,-0.027729
+BB_2009_12_02,2009-12-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.206031,Flat,-0.00762
+BB_2010_01_13,2010-01-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.087573,Down,-0.028736
+BB_2010_03_03,2010-03-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.216219,Up,0.020009
+BB_2010_04_14,2010-04-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.007742,Flat,-0.009753
+BB_2010_06_09,2010-06-09,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.214249,Up,0.040979
+BB_2010_07_28,2010-07-28,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.037318,Flat,0.006546
+BB_2010_09_08,2010-09-08,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.018167,Flat,0.009673
+BB_2010_10_20,2010-10-20,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.079536,Flat,0.005574
+BB_2010_12_01,2010-12-01,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.21329,Up,0.022855
+BB_2011_01_12,2011-01-12,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.263544,Flat,0.001944
+BB_2011_03_02,2011-03-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.096198,Down,-0.010574
+BB_2011_04_13,2011-04-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.204742,Up,0.023642
+BB_2011_06_08,2011-06-08,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.143996,Down,-0.01328
+BB_2011_07_27,2011-07-27,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.023677,Down,-0.04732
+BB_2011_09_07,2011-09-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Down,-0.170887,Flat,0.009032
+BB_2011_10_19,2011-10-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.026885,Up,0.051059
+BB_2011_11_30,2011-11-30,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.1138,Flat,0.00841
+BB_2012_01_11,2012-01-11,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.12757,Up,0.012889
+BB_2012_02_29,2012-02-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.208863,Flat,-0.005754
+BB_2012_04_11,2012-04-11,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.113727,Up,0.010938
+BB_2012_06_06,2012-06-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.197304,Flat,-0.008467
+BB_2012_07_18,2012-07-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.153844,Down,-0.012786
+BB_2012_08_29,2012-08-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.234765,Up,0.022073
+BB_2012_10_10,2012-10-10,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.029312,Up,0.010673
+BB_2012_11_28,2012-11-28,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.047074,Flat,-0.004367
+BB_2013_01_16,2013-01-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.138568,Up,0.01476
+BB_2013_03_06,2013-03-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.134424,Up,0.010407
+BB_2013_04_17,2013-04-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.05479,Up,0.019115
+BB_2013_06_05,2013-06-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.121793,Flat,0.002853
+BB_2013_07_17,2013-07-17,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.170738,Flat,-0.000534
+BB_2013_09_04,2013-09-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.173656,Up,0.021043
+BB_2013_10_16,2013-10-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.232853,Up,0.020715
+BB_2013_12_04,2013-12-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.134373,Flat,-0.004291
+BB_2014_01_15,2014-01-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.233412,Down,-0.014543
+BB_2014_03_05,2014-03-05,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.255387,Flat,-0.001966
+BB_2014_04_16,2014-04-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.066723,Flat,0.007209
+BB_2014_06_04,2014-06-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.177385,Flat,0.006618
+BB_2014_07_16,2014-07-16,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.21583,Flat,0.0075
+BB_2014_09_03,2014-09-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.25246,Flat,-0.007817
+BB_2014_10_15,2014-10-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.205644,Up,0.063148
+BB_2014_12_03,2014-12-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.138597,Down,-0.017635
+BB_2015_01_14,2015-01-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.092019,Up,0.020632
+BB_2015_03_04,2015-03-04,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.117504,Down,-0.025449
+BB_2015_04_15,2015-04-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,-0.050865,Flat,0.000571
+BB_2015_06_03,2015-06-03,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.036964,Flat,0.001943
+BB_2015_07_15,2015-07-15,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.148078,Flat,-0.001605
+BB_2015_09_02,2015-09-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.114944,Flat,-0.004484
+BB_2015_10_14,2015-10-14,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.180713,Up,0.014494
+BB_2015_12_02,2015-12-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.180854,Down,-0.016329
+BB_2016_01_13,2016-01-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.037121,Flat,0.001214
+BB_2016_03_02,2016-03-02,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.024775,Flat,0.005886
+BB_2016_04_13,2016-04-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.161128,Flat,0.009852
+BB_2016_06_01,2016-06-01,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.354333,Flat,0.00815
+BB_2016_07_13,2016-07-13,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.262039,Flat,0.002588
+BB_2016_09_07,2016-09-07,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.046547,Down,-0.02589
+BB_2016_10_19,2016-10-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.1226,Flat,0.00332
+BB_2016_11_30,2016-11-30,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.253149,Up,0.017397
+BB_2017_01_18,2017-01-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.18635,Up,0.011286
+BB_2017_03_01,2017-03-01,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.298292,Down,-0.011939
+BB_2017_04_19,2017-04-19,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Flat,0.090602,Up,0.019731
+BB_2017_05_31,2017-05-31,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.151862,Flat,0.007439
+BB_2017_07_12,2017-07-12,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.242274,Up,0.013359
+BB_2017_09_06,2017-09-06,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.218611,Up,0.010313
+BB_2017_10_18,2017-10-18,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.332755,Flat,0.004552
+BB_2017_11_29,2017-11-29,wf_2005_2017,A4_WithMacro_District_BoG_RAG,Up,0.317743,Flat,0.001176
+BB_2018_01_17,2018-01-17,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.26472,Up,0.016745
+BB_2018_03_07,2018-03-07,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.243378,Flat,0.008518
+BB_2018_04_18,2018-04-18,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.249314,Down,-0.018024
+BB_2018_05_30,2018-05-30,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.100944,Up,0.021312
+BB_2018_07_18,2018-07-18,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.288112,Up,0.01031
+BB_2018_09_12,2018-09-12,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.422646,Flat,0.007991
+BB_2018_10_24,2018-10-24,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.227492,Up,0.015783
+BB_2018_12_05,2018-12-05,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.195555,Flat,0.002256
+BB_2019_01_16,2019-01-16,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.254868,Up,0.021538
+BB_2019_03_06,2019-03-06,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.235347,Up,0.0164
+BB_2019_04_17,2019-04-17,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.330183,Flat,0.006894
+BB_2019_06_05,2019-06-05,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.384594,Up,0.021568
+BB_2019_07_17,2019-07-17,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.310836,Up,0.012619
+BB_2019_09_04,2019-09-04,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.297812,Up,0.015027
+BB_2019_10_16,2019-10-16,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,0.118644,Flat,0.004105
+BB_2019_11_27,2019-11-27,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.444897,Flat,-0.00235
+BB_2020_01_15,2020-01-15,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.27338,Flat,0.008311
+BB_2020_03_04,2020-03-04,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.101273,Down,-0.160601
+BB_2020_04_15,2020-04-15,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Down,-0.288487,Flat,0.0048
+BB_2020_05_27,2020-05-27,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,-0.146823,Up,0.021205
+BB_2020_07_15,2020-07-15,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,0.014165,Up,0.020889
+BB_2020_09_02,2020-09-02,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Flat,0.027649,Down,-0.056341
+BB_2020_10_21,2020-10-21,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.22301,Down,-0.046798
+BB_2020_12_02,2020-12-02,dev_2018_2020,A4_WithMacro_District_BoG_RAG,Up,0.101721,Flat,-0.003573
+BB_2021_01_13,2021-01-13,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.170254,Flat,0.004361
+BB_2021_03_03,2021-03-03,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.16283,Up,0.028881
+BB_2021_04_14,2021-04-14,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.257227,Flat,0.005196
+BB_2021_06_02,2021-06-02,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.296269,Up,0.012229
+BB_2021_07_14,2021-07-14,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.405195,Flat,-0.000161
+BB_2021_09_08,2021-09-08,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.186543,Flat,-0.0075
+BB_2021_10_20,2021-10-20,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.260173,Flat,0.008168
+BB_2021_12_01,2021-12-01,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.086317,Up,0.038648
+BB_2022_01_12,2022-01-12,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.257652,Down,-0.056397
+BB_2022_03_02,2022-03-02,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.08831,Down,-0.040752
+BB_2022_04_20,2022-04-20,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.281163,Down,-0.058523
+BB_2022_06_01,2022-06-01,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.102276,Flat,-0.000195
+BB_2022_07_13,2022-07-13,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.043146,Up,0.055004
+BB_2022_09_07,2022-09-07,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.007799,Flat,-0.006146
+BB_2022_10_19,2022-10-19,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.167733,Up,0.040866
+BB_2022_11_30,2022-11-30,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.007696,Down,-0.033344
+BB_2023_01_18,2023-01-18,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.187067,Up,0.035366
+BB_2023_03_08,2023-03-08,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.154706,Down,-0.032321
+BB_2023_04_19,2023-04-19,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.099931,Down,-0.010238
+BB_2023_05_31,2023-05-31,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.035462,Up,0.020402
+BB_2023_07_12,2023-07-12,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.118593,Up,0.013999
+BB_2023_09_06,2023-09-06,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.120007,Up,0.013451
+BB_2023_10_18,2023-10-18,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.209792,Down,-0.033647
+BB_2023_11_29,2023-11-29,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.014175,Flat,0.003139
+BB_2024_01_17,2024-01-17,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.038215,Up,0.028628
+BB_2024_03_06,2024-03-06,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.247035,Flat,0.007464
+BB_2024_04_17,2024-04-17,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.112839,Flat,-0.005578
+BB_2024_05_29,2024-05-29,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.200265,Up,0.019942
+BB_2024_07_17,2024-07-17,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.250633,Down,-0.030725
+BB_2024_09_04,2024-09-04,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.020157,Flat,0.007479
+BB_2024_10_23,2024-10-23,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.027395,Flat,-0.007621
+BB_2024_12_04,2024-12-04,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.188027,Flat,-0.001777
+BB_2025_01_15,2025-01-15,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.001693,Up,0.026322
+BB_2025_03_05,2025-03-05,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.121886,Down,-0.029523
+BB_2025_04_23,2025-04-23,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,-0.044481,Up,0.044064
+BB_2025_06_04,2025-06-04,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.017444,Flat,0.003982
+BB_2025_07_16,2025-07-16,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.013143,Up,0.016336
+BB_2025_09_03,2025-09-03,test_2021_2025,A4_WithMacro_District_BoG_RAG,Flat,0.071892,Up,0.015145
+BB_2025_10_15,2025-10-15,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.103694,Flat,0.001949
+BB_2025_11_26,2025-11-26,test_2021_2025,A4_WithMacro_District_BoG_RAG,Up,0.106207,Flat,0.006771
+BB_2026_01_14,2026-01-14,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,0.184252,Flat,-0.009243
+BB_2026_03_04,2026-03-04,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,0.178286,Down,-0.01601
+BB_2026_04_15,2026-04-15,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,0.232327,Up,0.012039
+BB_2026_06_03,2026-06-03,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,0.164862,Down,-0.031033
+BB_2026_07_15,2026-07-15,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,0.097566,Down,-0.017788
+BB_2026_09_02,2026-09-02,pristine_2026,A4_WithMacro_District_BoG_RAG,Up,0.075061,Flat,-0.004141
+BB_2026_10_14,2026-10-14,pristine_2026,A4_WithMacro_District_BoG_RAG,Flat,-0.067267,Flat,0.000157
+BB_2026_11_25,2026-11-25,pristine_2026,A4_WithMacro_District_BoG_RAG,Flat,-0.019096,Up,0.011366
 BB_2005_01_19,2005-01-19,wf_2005_2017,Secondary_v2_ExpectedReturn_Model,Flat,-0.002611,Flat,-0.005937
 BB_2005_03_09,2005-03-09,wf_2005_2017,Secondary_v2_ExpectedReturn_Model,Up,0.003106,Down,-0.015594
 BB_2005_04_20,2005-04-20,wf_2005_2017,Secondary_v2_ExpectedReturn_Model,Flat,-0.001989,Flat,0.004181

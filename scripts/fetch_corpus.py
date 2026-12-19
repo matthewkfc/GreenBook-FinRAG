@@ -72,12 +72,27 @@ def main() -> None:
     validate_v1_dataset()
 
     if not args.v1_only:
-        print("=== [2/3] Fetching & scoring v2.0 12-district Beige Books (2,772 docs), FOMC Board docs & 2026 holdout ===")
+        print("=== [2/4] Fetching & scoring v2.0 12-district Beige Books (2,772 docs), FOMC Board docs & 2026 holdout ===")
         from src.district_and_fomc_ingest import run_v2_ingestion_and_scoring
 
         run_v2_ingestion_and_scoring()
 
-    print("=== [3/3] Verifying SHA-256 hashes against reproducibility_manifest_cloud.json ===")
+        print("=== [3/4] Fetching Philadelphia Fed official Greenbook numerical forecasts (v3.0 Shadow Greenbook) ===")
+        import urllib.request
+
+        philly_url = (
+            "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/"
+            "greenbook-data/documentation/GBweb_Row_Format.xlsx"
+        )
+        philly_dst = os.path.join(ROOT_DIR, "data", "raw", "philadelphia_fed", "GBweb_Row_Format.xlsx")
+        os.makedirs(os.path.dirname(philly_dst), exist_ok=True)
+        if args.force or not os.path.exists(philly_dst):
+            req = urllib.request.Request(philly_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp, open(philly_dst, "wb") as out_fh:
+                out_fh.write(resp.read())
+        print(f"  [Philly Fed GB] {philly_dst} sha256={_sha256(philly_dst)[:16]}...")
+
+    print("=== [4/4] Verifying SHA-256 hashes against reproducibility_manifest_cloud.json ===")
     verify_against_manifest()
     print("[DONE] Corpus fetch & verification complete.")
 

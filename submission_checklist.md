@@ -1,41 +1,41 @@
-# Final Course Submission Checklist (`GreenBook-FinRAG`, `v1.0.1` + `v2.0`)
+# Final Course Submission Checklist (`GreenBook-FinRAG`, `v1.0.1` + `v2.0` + `v3.0`)
 
-Track every COMP 4221 final submission requirement, peer-review audit resolution (Items 3–8), cloud-migration artifact, and remaining blocking TODO before submitting.
+Track every COMP 4221 final submission requirement, peer-review audit resolution (Items 3–8), `v3.0` Shadow Greenbook paradigm shift, cloud-portability disclosure, and remaining blocking TODO before submitting.
 
 ---
 
 ## Remaining Blocking TODOs
 
-- [ ] **Upload final presentation video & replace `VIDEO_LINK_PLACEHOLDER`:** Narrated slide + presenter portrait video is rendered locally at `presentation/GreenBook_FinRAG_Presentation.mp4` (from `presentation/GreenBook_FinRAG_Presentation.pptx` + `Photo - CHENG Kam Fung(20872502).jpg`). Upload to YouTube / Google Drive / HKUST Panopto, replace `VIDEO_LINK_PLACEHOLDER` in [`report/final_report.tex`](report/final_report.tex) (Page 1 & Appendix Table 8) and [`README.md`](README.md), recompile `report/final_report.pdf`, and re-run `python scripts/audit_report_numbers.py`.
-- [ ] **Optional live GCP Vertex AI execution & measured billing:** `gcloud` CLI was unavailable locally, so actual billed GCP spend is `$0.00` (disclosed honestly in Section 4, Section 7, Appendix B, and `reproducibility_manifest_cloud.json`; estimated Spot cost `$0.48`/run).
+- [ ] **Upload final presentation video & replace `VIDEO_LINK_PLACEHOLDER`:** Narrated 15-slide + presenter portrait video is rendered locally at `presentation/GreenBook_FinRAG_Presentation.mp4` (`1920×1080`, `30 fps`, `H.264/AAC 48 kHz`, `15.36 min`, `50.46 MB`, built from `presentation/GreenBook_FinRAG_Presentation.pptx` + `Photo - CHENG Kam Fung(20872502).jpg`). Upload to YouTube (Unlisted) / Google Drive / HKUST Panopto, replace `VIDEO_LINK_PLACEHOLDER` in [`report/final_report.tex`](report/final_report.tex) (Page 1 & Appendix Table 10) and [`README.md`](README.md), recompile `report/final_report.pdf`, and re-run `python scripts/audit_report_numbers.py`.
+- [ ] **Optional live GCP Vertex AI execution & measured billing:** `gcloud` CLI was unprovisioned locally, so **live GCP was not executed (actual billed GCP spend = `$0.00`)**; all reported empirical results executed locally on Apple M1 Max while cloud portability (`cloud/`, `RUN_ENV=cloud` `cuda→cpu` + vLLM) is verified via unit tests and documented transparently (`$0.48` estimated Spot cost/run).
 
 ---
 
 ## Verified Submission & Peer-Review Audit Requirements (All Passing)
 
 ### 1. Public GitHub & External Reproducibility (Audit Item 8)
-- [x] **Public GitHub repository:** [`https://github.com/matthewkfc/GreenBook-FinRAG`](https://github.com/matthewkfc/GreenBook-FinRAG) verified **PUBLIC** and embedded on Page 1 & Appendix Table 8.
-- [x] **One-command external corpus fetcher + SHA-256 verifier:** [`scripts/fetch_corpus.py`](scripts/fetch_corpus.py) (`--v1-only`, `--verify-only`) reproduces git-ignored official Federal Reserve & market corpora with manifest hash checks.
-- [x] **Comprehensive full-table & full-text numeric auditor:** [`scripts/audit_report_numbers.py`](scripts/audit_report_numbers.py) verifies **265 exact table cells, prose claims, and PDF integrity guards** across `final_report.tex` and `final_report.pdf` (100% pass).
+- [x] **Public GitHub repository verified (`HTTP/2 200` unauthenticated):** [`https://github.com/matthewkfc/GreenBook-FinRAG`](https://github.com/matthewkfc/GreenBook-FinRAG) embedded on Page 1 & Appendix Table 10.
+- [x] **One-command external corpus fetcher + SHA-256 verifier:** [`scripts/fetch_corpus.py`](scripts/fetch_corpus.py) (`--v1-only`, `--verify-only`) reproduces all git-ignored official Federal Reserve, Minneapolis Fed 12-district, Philadelphia Fed (`GBweb_Row_Format.xlsx`), and market corpora with SHA-256 checks; step-by-step instructions prominent in [`README.md`](README.md).
+- [x] **Comprehensive full-table & full-text numeric auditor:** [`scripts/audit_report_numbers.py`](scripts/audit_report_numbers.py) verifies **336 / 336 exact table cells, prose claims, and PDF integrity guards** across `v1.0.1`, `v2.0`, and `v3.0` in both `final_report.tex` and `final_report.pdf` (100% pass).
 
-### 2. Official ACL Format & Strict Page Budget
+### 2. Official ACL Format & Strict Page Budget (9 Pages Total)
 - [x] **Official ACL LaTeX template:** `report/acl.sty`, `report/acl_natbib.bst`, `report/custom.bib` (`\usepackage[final]{acl}`).
-- [x] **Main body $\le 6$ pages:** Verified **exact 6 pages** (Pages 1–6: Title, Abstract, Sections 1–8).
-- [x] **Acknowledgements / Author Contributions + References:** **Exact Page 7** naming Matthew Cheng (Cheng Kam Fung), Cyril Cheng (Cheng Tsz Yiu), Huahui Wu — zero `"Charles"` team labels.
-- [x] **Appendix 1–2 pages:** **Exact 2 pages** (Pages 8–9): Appendix A (50y coverage audit, exact `0/663` vs `363/669` slot-accounting table, `v2.0` Figure 5, label-free audit log) and Appendix B (GCP cost/reproducibility manifest, controlled prompt, 0–2 rubric, exploratory fade & threshold sensitivity).
+- [x] **Page budget accounting (exact 9pp):** **Main body = exact 6 pages (Pages 1–6: Title, Abstract, Sections 1–8)** — excluding References, Acknowledgements/Author Contributions (**Page 7**), and Appendix (**exact 2 pages, Pages 8–9**; allowed 1–2 pages per course specification).
+- [x] **Rich visuals & tables:** **7 multi-panel publication figures** (`fig1`..`fig7`: 5 in main body + 2 in appendix) and **11 quantitative tables** (6 in main body + 5 in appendix).
+- [x] **Author roster consistent:** Matthew Cheng (Cheng Kam Fung), Cyril Cheng (Cheng Tsz Yiu), Huahui Wu — zero `"Charles"` team labels anywhere.
 
-### 3. Peer-Review Audit Resolutions (Items 3–7)
-- [x] **Item 3 (28y expansion, test reuse, 1B purity, Qwen2.5 deviation):** Trigger reason, stopping rule, post-null expansion & second-stage test-reuse disclosures, and side-by-side `4y vs 20y vs 28y` Table 2 all appear in the **main body**; Benchmark 1B explicitly confirmed **strictly frozen evaluation only**; `Qwen2.5-7B` proposal deviation explicitly justified (pinned digest `845dbda0...`, `0/200` invalid JSON, cloud vLLM parity) with legacy `Llama 3` preserved side-by-side.
-- [x] **Item 4 (Source-Swap honesty):** Primary Greenbook FinRAG vs No-RAG null (`Acc 0.250 vs 0.275`, `Sharpe -0.546 vs -0.520`, `Holm p_H=1.000`) headlines Title & Abstract; Source-Swap `BeigeBook-RAG` explicitly demoted to **secondary / borderline** (`p_BH=0.049`, **Holm non-significant `p_H=0.096`**, Sharpe `-0.002` < Always Up `+0.169`).
-- [x] **Item 5 (Leakage denominator accounting):** Exact per-query accounting for `0/663` gated vs `363/669` (`54.3%`) ungated explained in main body + Appendix Table 6 (`BB_1998_01_21`: 0, `BB_1998_03_18`: 1, `BB_1998_05_06`: 2, remaining 220×3 = 660 → `663` + `6` unfilled embargo slots = `669`).
-- [x] **Item 6 (Event-study autocorrelation):** Bartlett-kernel **Newey–West HAC (`lag=4`)** (verified to 8 decimals vs `statsmodels`) and **moving-block bootstrap (`block=4`, 10,000 resamples)** added to `src/event_study.py`, Figure 4, and main body; event study and `2.3×` hedging gap explicitly labeled **descriptive/exploratory** (noting `GB-vs-VIX` weakens to non-significant `p_HAC=0.095`).
-- [x] **Item 7 (Citation traceability ≠ semantic faithfulness):** Explicit separation of L1 traceability (`95.0–97.5%`), L2 date compliance (`0%` future), L3 automated heuristic (`0–2.5%` ungrounded `%`), No-RAG structural `0%` caveat, and legacy 4y **single-rater (no $\kappa$)** disclosure.
+### 3. Peer-Review Audit Resolutions (Items 3–7) & `ContSh` Audit Fix
+- [x] **Item 3 (28y expansion, test reuse, 1B purity, Qwen2.5 deviation):** Trigger reason, stopping rule, researcher-DoF / test-reuse disclosures, and side-by-side `4y/20y/28y` Table 2 in main body; Benchmark 1B confirmed **strictly frozen evaluation only**; `Qwen2.5-7B` deviation explicitly justified with legacy `Llama 3` preserved side by side.
+- [x] **Item 4 (Primary null vs. Source-Swap):** Primary 5y-embargoed Greenbook-RAG vs. No-RAG null (`Acc 0.250 vs 0.275, Sharpe -0.546 vs -0.520, Holm p_H=1.000`) headlines Title, Abstract, and Table 1; Source-Swap `BeigeBook-RAG` stays secondary/borderline (`p_BH=0.049`, Holm `p_H=0.096`, Sharpe `-0.002 < +0.169`).
+- [x] **Item 5 (Exact leakage denominator accounting):** `0/663` gated vs. `363/669` (`54.3%`) ungated reconciled via exact per-query early-1998 embargo-slot table (`663 + 6 unfilled = 669`, Appendix Table 8).
+- [x] **Item 6 (Autocorrelation-robust HAC event study):** Newey–West HAC (`lag=4`) + moving-block bootstrap (`block=4`, 10k resamples) in `src/event_study.py`, Figure 2, and main body; explicitly labeled descriptive/exploratory (`GB-vs-VIX` weakens to non-significant `p_HAC=0.095`).
+- [x] **Item 7 (Citation traceability ≠ semantic faithfulness):** Decoupled L1 traceability (`95.0–97.5%`), L2 date compliance (`0%` future), L3 automated heuristic (`0–2.5%`), structural `0%` No-RAG caveat, and legacy 4y single-rater (no $\kappa$) disclosure.
+- [x] **`ContSh` centering bug fixed:** Audited and zero-centered secondary continuous proxy score in `src/district_nlp_models.py`, removing earlier permanent `-0.25` short-bias artifact (`pristine_2026` `ContSh +1.341/+1.242` corrected to `+0.106 / -1.209`, matching ternary signs).
 
-### 4. Pre-Registered `v2.0` 12-District + Board-of-Governors + Pristine 2026 Extension
-- [x] **Pre-registered before scoring:** [`docs/PREREGISTERED_DISTRICT_PROTOCOL.md`](docs/PREREGISTERED_DISTRICT_PROTOCOL.md) committed prior to evaluating `2021–2025` or `2026`.
-- [x] **3,696 total official Fed docs ingested & FinBERT-scored:** `447` (`v1.0.1`) + `2,770/2,772` 12-district Beige Books + `471` FOMC Statements/Minutes (verified Minutes lags `[19d, 58d]`) + `8` **100% pristine `2026` Beige Books**.
-- [x] **Honest reporting across all splits:** Monotonic 16y pre-test WF gain (`-0.149 → +0.306`, `n=128`), honest 2021–2025 null (`-0.154`, `p_H=1.000`), and pristine 2026 down-market preservation (`Always Up -1.494` vs `A3 +0.049`, `Secondary LogReg +0.069`; wide `n=8` CIs spanning zero).
+### 4. Paradigm Shift `v3.0` Shadow Greenbook (Greenbook-as-Training / LUPI) & `v2.0`
+- [x] **Greenbook repurposed as training-time teacher (`src/shadow_greenbook.py`):** Strict 5-calendar-year batch embargo asserted on **`1,040 / 1,040` expanding folds (`0` violations)** across `183/183` official Philadelphia Fed numerical Greenbooks + `2,770` 12-district reports + `471` FOMC docs.
+- [x] **6/6 Holm-significant wins (`p_H < 0.02`, `p_BH <= 0.015`):** Beats both Stale 5y GB RAG and all 12 market signals on Staff Slowdown AUROC (`0.909`, `p_H=0.017`), Labor Deterioration AUROC/Acc/F1 (`0.784 / 0.817 / 0.766`, `p_H=0.009`), and continuous `ΔUNEMP` (`R²=+0.467, r=+0.711`, HAC DM `p_H=0.018`), while halving 20y `SPY` MDD (`-53.0% → -23.3%`, Calmar `0.205 → 0.350`) and honestly preserving 2021–2026 equity Sharpe nulls.
 
-### 5. Cloud Portability, Tests & Presentation
-- [x] **End-to-end cloud verification passing:** `RUN_ENV=cloud bash run_all.sh` passes all 22 unit tests, 5 figures, PDF compile, and 265/265 numeric report audit checks.
-- [x] **PowerPoint deck & portrait narrated video:** Built 12-slide widescreen HKUST-themed deck [`presentation/GreenBook_FinRAG_Presentation.pptx`](presentation/GreenBook_FinRAG_Presentation.pptx) (`1.2 MB`, embedded figures + speaker notes) and HD 1080p narrated presenter-portrait video `presentation/GreenBook_FinRAG_Presentation.mp4` (`1920×1080`, 30fps H.264, 48kHz stereo AAC, `12.3 min / 39.7 MB`, verified visually on extracted MP4 frames).
+### 5. Cloud-Portable Pipeline & Upgraded 15-Slide Presentation Deliverables
+- [x] **End-to-end verification passing:** `RUN_ENV=cloud bash run_all.sh` passes all 23 unit tests, 7 figures, PDF compile, and `336 / 336` numeric report audit assertions.
+- [x] **Upgraded 15-slide PowerPoint deck & 1080p portrait narrated video:** Built & visually verified [`presentation/GreenBook_FinRAG_Presentation.pptx`](presentation/GreenBook_FinRAG_Presentation.pptx) (15 slides embedding all 7 figures, 10+ tables, and `v3.0` Shadow Greenbook breakthroughs) and rendered [`presentation/GreenBook_FinRAG_Presentation.mp4`](presentation/GreenBook_FinRAG_Presentation.mp4) (`1920×1080`, `15.36 min`, `50.46 MB`, H.264/AAC, presenter portrait PiP; kept git-ignored due to size — ready for external upload).

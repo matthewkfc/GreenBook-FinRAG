@@ -317,7 +317,7 @@ def build_deck() -> Tuple[str, List[Dict[str, Any]]]:
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
-    total_slides = 12
+    total_slides = 15
     scripts: List[Dict[str, Any]] = []
 
     def add_script(num: int, title: str, text: str, show_pip: bool = True) -> None:
@@ -328,57 +328,51 @@ def build_deck() -> Tuple[str, List[Dict[str, Any]]]:
     # =========================================================================
     s1 = prs.slides.add_slide(blank)
     _set_slide_bg(s1, NAVY)
-    # Gold vertical accent & right subtle panel
     _add_rect(s1, 0, 0, 0.20, 7.5, fill_color=GOLD)
     _add_rect(s1, 9.25, 0, 4.083, 7.5, fill_color=NAVY_MID)
     _add_rect(s1, 9.25, 0, 0.05, 7.5, fill_color=GOLD)
 
-    # Course badge
-    _add_rect(s1, 0.65, 0.55, 4.35, 0.42, fill_color=NAVY_MID, line_color=GOLD, line_pt=1.0, rounded=True)
-    _add_textbox(s1, 0.78, 0.56, 4.10, 0.40, "HKUST  •  COMP 4221 FINAL PROJECT", font_size=12.0, bold=True, color=GOLD, anchor=MSO_ANCHOR.MIDDLE)
+    _add_rect(s1, 0.65, 0.50, 4.35, 0.42, fill_color=NAVY_MID, line_color=GOLD, line_pt=1.0, rounded=True)
+    _add_textbox(s1, 0.78, 0.51, 4.10, 0.40, "HKUST  •  COMP 4221 FINAL PROJECT", font_size=12.0, bold=True, color=GOLD, anchor=MSO_ANCHOR.MIDDLE)
 
-    # Main Title
     _add_textbox(
-        s1, 0.65, 1.25, 8.25, 2.35,
-        "No Evidence That Time-Gated Greenbook Retrieval Improves Five-Day SPY Trading Sharpe",
-        font_size=31.0, bold=True, color=WHITE, font_name=FONT_HEAD, line_spacing=1.12,
+        s1, 0.65, 1.15, 8.30, 2.38,
+        "No Evidence That Inference-Time Greenbook RAG Improves SPY Sharpe—Use Greenbooks as a Training-Time Teacher Instead",
+        font_size=27.5, bold=True, color=WHITE, font_name=FONT_HEAD, line_spacing=1.12,
     )
     _add_textbox(
-        s1, 0.65, 3.62, 8.15, 0.85,
-        "A 28-Year Multi-Window Audit, Contrastive Retrieval Benchmark, HAC Event Study, and Pre-Registered 12-District Policy Extension",
-        font_size=16.0, color=RGBColor(0xCB, 0xD5, 0xE1), line_spacing=1.22,
+        s1, 0.65, 3.60, 8.20, 0.85,
+        "A 29-Year Multi-Window Audit, Contrastive Retrieval Benchmark, HAC Event Study, 12-District Policy Extension, and Shadow Greenbook (LUPI) Breakthrough",
+        font_size=15.0, color=RGBColor(0xCB, 0xD5, 0xE1), line_spacing=1.22,
     )
 
-    # Accent divider
-    _add_rect(s1, 0.65, 4.65, 2.4, 0.06, fill_color=GOLD)
+    _add_rect(s1, 0.65, 4.62, 2.4, 0.06, fill_color=GOLD)
 
-    # Authors & Links
     _add_textbox(
-        s1, 0.65, 4.92, 8.15, 0.80,
+        s1, 0.65, 4.88, 8.20, 0.80,
         "Matthew Cheng (Cheng Kam Fung)   •   Cyril Cheng (Cheng Tsz Yiu)   •   Huahui Wu\nDepartment of Computer Science and Engineering, HKUST",
         font_size=14.0, bold=True, color=WHITE, line_spacing=1.35,
     )
-    _add_rect(s1, 0.65, 5.95, 8.10, 0.92, fill_color=RGBColor(0x0E, 0x28, 0x4A), line_color=RGBColor(0x33, 0x55, 0x7A), line_pt=0.9, rounded=True)
+    _add_rect(s1, 0.65, 5.90, 8.15, 0.96, fill_color=RGBColor(0x0E, 0x28, 0x4A), line_color=RGBColor(0x33, 0x55, 0x7A), line_pt=0.9, rounded=True)
     _add_textbox(
-        s1, 0.82, 6.03, 7.80, 0.78,
-        "Public Code & Data Fetcher:  https://github.com/matthewkfc/GreenBook-FinRAG\nCorpus Scale: 3,696 Official Federal Reserve Docs (1993–2026)  •  265/265 Report Audit Passed",
-        font_size=11.5, color=RGBColor(0xE2, 0xE8, 0xF0), line_spacing=1.38,
+        s1, 0.82, 5.98, 7.85, 0.82,
+        "Public Code & Data Fetcher:  https://github.com/matthewkfc/GreenBook-FinRAG\n3,696 Official Fed Docs + 183 Philly Fed Greenbooks (1993–2026)  •  336/336 Report Audit Passed",
+        font_size=11.2, color=RGBColor(0xE2, 0xE8, 0xF0), line_spacing=1.38,
     )
 
-    # Right Hero Portrait Card
     s1.shapes.add_picture(portrait_png, Inches(9.78), Inches(1.12), width=Inches(3.02), height=Inches(3.38))
     _add_textbox(s1, 9.52, 4.72, 3.55, 0.42, "Matthew Cheng", font_size=19.0, bold=True, color=WHITE, align=PP_ALIGN.CENTER, font_name=FONT_HEAD)
     _add_textbox(s1, 9.52, 5.14, 3.55, 0.36, "CHENG Kam Fung (20872502)", font_size=12.5, color=GOLD, align=PP_ALIGN.CENTER)
     _add_textbox(
         s1, 9.55, 5.68, 3.50, 1.15,
-        "Presenting on behalf of the\nGreenBook-FinRAG Team\n\nOfficial ACL Report • Public GitHub\nCloud-Portable GCP Vertex AI Pipeline",
+        "Presenting on behalf of the\nGreenBook-FinRAG Team\n\nOfficial 6pp ACL Report • 7 Figures\nPublic GitHub • Cloud-Portable",
         font_size=11.0, color=RGBColor(0xCB, 0xD5, 0xE1), align=PP_ALIGN.CENTER, line_spacing=1.28,
     )
 
     n1 = (
-        "Hello everyone! I am Matthew Cheng, presenting GreenBook-FinRAG on behalf of my teammates Cyril Cheng and Huahui Wu for HKUST COMP 4221. "
-        "Our project audits a compelling question in financial NLP: does retrieving strictly time-gated Federal Reserve Greenbook forecasts improve an LLM's five-day SPY forecast after Beige Book releases? "
-        "Across 28 to 29 years and 3,696 official Federal Reserve documents, we separate real NLP, retrieval, and attribution gains from honest null evidence on short-horizon trading Sharpe."
+        "Hello everyone! I am Matthew Cheng, presenting GreenBook-FinRAG on behalf of Cyril Cheng and Huahui Wu for HKUST COMP 4221. "
+        "We started by auditing whether retrieving five-year-embargoed Federal Reserve Greenbooks improves five-day SPY trading Sharpe after Beige Book releases—and discovered a deeper scientific insight. "
+        "Inference-time Greenbook RAG fails because five-year-old Greenbooks are stale macro regimes. When we instead repurpose historical Greenbooks as a training-time privileged teacher—our Shadow Greenbook architecture—we achieve six out of six Holm-significant NLP breakthroughs over both stale RAG and all twelve market signals, verified across 3,696 Federal Reserve documents and 336 automated report checks."
     )
     _set_notes(s1, n1)
     add_script(1, "Title", n1, show_pip=False)
@@ -389,49 +383,48 @@ def build_deck() -> Tuple[str, List[Dict[str, Any]]]:
     s2 = prs.slides.add_slide(blank)
     _add_header_and_footer(
         s2, 2, total_slides, "1. Motivation & Design",
-        "Federal Reserve Natural Experiment & Two Financial RAG Traps",
-        "Why strict temporal gating and honest null reporting are essential in financial NLP",
+        "Federal Reserve Natural Experiment & Three Financial RAG Traps",
+        "Why strict temporal gating, embargo staleness analysis, and honest null reporting matter",
     )
 
-    # Left card: Two Traps
     _add_rect(s2, 0.48, 1.62, 6.05, 2.55, fill_color=WHITE, line_color=BORDER, rounded=True)
     _add_rect(s2, 0.48, 1.62, 6.05, 0.42, fill_color=CRIMSON)
-    _add_textbox(s2, 0.62, 1.64, 5.75, 0.38, "Two Pervasive Traps in Financial RAG", font_size=14.0, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-    _add_bullets(s2, 0.60, 2.14, 5.80, 1.95, [
-        ("Look-Ahead Leakage:", "Indexing historical documents or market outcomes that were not yet public at trade entry inflates apparent accuracy."),
-        ("Conflating Attribution with Alpha:", "Mistaking grounded citations or fragile single-window gains for unpriced market predictability (Fama, 1970)."),
-    ], font_size=12.8, space_after=10)
+    _add_textbox(s2, 0.62, 1.64, 5.75, 0.38, "Three Pervasive Traps in Financial RAG", font_size=14.0, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+    _add_bullets(s2, 0.60, 2.12, 5.80, 1.98, [
+        ("Look-Ahead Leakage:", "Indexing future documents or return labels inflates accuracy (54.3% ungated leak rate)."),
+        ("Attribution ≠ Alpha:", "Mistaking grounded citations or fragile windows for unpriced signals (Fama, 1970)."),
+        ("Embargo Staleness:", "Retrieving 5-year-embargoed Greenbooks feeds 2014–2018 regimes into 2024 forecasts."),
+    ], font_size=12.0, space_after=6)
 
-    # Right card: Fed Information Structure
     _add_rect(s2, 6.80, 1.62, 6.05, 2.55, fill_color=WHITE, line_color=BORDER, rounded=True)
     _add_rect(s2, 6.80, 1.62, 6.05, 0.42, fill_color=SLATE)
-    _add_textbox(s2, 6.94, 1.64, 5.75, 0.38, "The Federal Reserve Information Setting", font_size=14.0, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-    _add_bullets(s2, 6.92, 2.14, 5.80, 1.95, [
-        ("Beige Book (Public, 8×/yr):", "Qualitative National Summary + 12 Regional District reports released 2 weeks before FOMC."),
-        ("Greenbook / Tealbook A (5-Yr Embargo):", "Confidential Board staff quantitative forecast—only released publicly after 5 calendar years."),
-        ("Board of Governors (v2.0):", "FOMC Policy Statements (day 0) & FOMC Minutes (verified release lag 19–58 days)."),
-    ], font_size=12.2, space_after=6)
+    _add_textbox(s2, 6.94, 1.64, 5.75, 0.38, "The Federal Reserve Information Asymmetry", font_size=14.0, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+    _add_bullets(s2, 6.92, 2.12, 5.80, 1.98, [
+        ("Beige Book (Public, 8×/yr):", "National Summary + 12 District reports published 2 weeks before FOMC (0-day lag)."),
+        ("Greenbook / Tealbook A (5-Yr Lag):", "Confidential quantitative staff forecasts (GDP, UNEMP, CPI)—public only 5 years later."),
+        ("Board of Governors (FOMC):", "Policy Statements (day 0) + Minutes (verified lag 19–58d) + 231 rate actions."),
+    ], font_size=12.0, space_after=6)
 
-    # Bottom evolution roadmap (keeping right 3.1" clear for PiP!)
-    _add_textbox(s2, 0.48, 4.35, 9.4, 0.32, "Our Disciplined Multi-Stage Audit & Pre-Registered Expansion Arc", font_size=14.0, bold=True, color=NAVY)
+    _add_textbox(s2, 0.48, 4.34, 9.45, 0.32, "Our Five-Stage Research Evolution: From Honest Null Audit to Shadow Greenbook (LUPI)", font_size=13.5, bold=True, color=NAVY)
     stages = [
-        ("Stage 1: 4y Pilot", "2022–2025 (104 docs)", "Llama 3 null (n=16,\nMDE 1.98). Triggered\nlabel-free audit.", MUTED),
-        ("Stage 2: 20y Recon", "2006–2025 (328 docs)", "Tested 20y window;\nrevealed pre-2000\nrate-cycle gap.", SLATE),
-        ("Stage 3: 28y v1.0.1", "1998–2025 (447 docs)", "Frozen primary audit;\n200 Qwen2.5-7B calls,\nDualTrack-FT, HAC.", NAVY),
-        ("Stage 4: 29y v2.0", "1998–2026 (3,696 docs)", "12 Districts + BoG +\n8 pristine 2026 BBs\n(pre-registered).", TEAL),
+        ("1. 4y Pilot", "2022–25 (104)", "Llama 3 null\n(n=16, MDE 1.98)\nTriggered audit.", MUTED),
+        ("2. 20y Recon", "2006–25 (328)", "Revealed pre-00\ngap & fragile\nsupervised gain.", SLATE),
+        ("3. 28y v1.0.1", "1998–25 (447)", "Primary audit;\n200 Qwen calls,\nDualTrack, HAC.", NAVY),
+        ("4. 29y v2.0", "1998–26 (3,696)", "12 Districts +\nBoG + pristine\n2026 holdout.", AMBER),
+        ("5. v3.0 LUPI", "183 Philly GBs", "GB as teacher!\n6/6 Holm wins\n(AUC 0.909).", TEAL),
     ]
     for i, (st_title, st_span, st_desc, st_col) in enumerate(stages):
-        x = 0.48 + i * 2.38
-        _add_rect(s2, x, 4.74, 2.22, 2.08, fill_color=WHITE, line_color=st_col, line_pt=1.3, rounded=True)
-        _add_rect(s2, x, 4.74, 2.22, 0.36, fill_color=st_col)
-        _add_textbox(s2, x + 0.08, 4.75, 2.06, 0.34, st_title, font_size=11.0, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        _add_textbox(s2, x + 0.08, 5.16, 2.06, 0.30, st_span, font_size=10.0, bold=True, color=st_col, align=PP_ALIGN.CENTER)
-        _add_textbox(s2, x + 0.10, 5.50, 2.02, 1.24, st_desc, font_size=10.2, color=INK, align=PP_ALIGN.CENTER, line_spacing=1.2)
+        x = 0.48 + i * 1.91
+        _add_rect(s2, x, 4.72, 1.81, 2.12, fill_color=WHITE, line_color=st_col, line_pt=1.3, rounded=True)
+        _add_rect(s2, x, 4.72, 1.81, 0.34, fill_color=st_col)
+        _add_textbox(s2, x + 0.04, 4.73, 1.73, 0.32, st_title, font_size=10.2, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        _add_textbox(s2, x + 0.04, 5.12, 1.73, 0.28, st_span, font_size=9.2, bold=True, color=st_col, align=PP_ALIGN.CENTER)
+        _add_textbox(s2, x + 0.06, 5.44, 1.69, 1.32, st_desc, font_size=9.5, color=INK, align=PP_ALIGN.CENTER, line_spacing=1.18)
 
     n2 = (
-        "Financial RAG faces two serious pitfalls: look-ahead leakage, where models accidentally read future documents or returns, and conflating grounded citations with real trading alpha. "
-        "Federal Reserve archives provide an exact natural testbed. The Beige Book is public two weeks before each FOMC meeting, whereas the Board staff Greenbook—renamed Tealbook A in 2010—is embargoed for five full calendar years. "
-        "After our initial 4-year Llama 3 pilot yielded an underpowered null on 16 test events, we resisted tuning on test labels. Instead, we ran a label-free audit expanding from 4 years to 20 years, froze our 28-year v1.0.1 corpus of 447 documents, and finally pre-registered a v2.0 extension adding 2,770 district reports, 471 FOMC statements and minutes, and 8 brand-new 2026 Beige Books."
+        "Financial RAG faces three major pitfalls: look-ahead leakage, conflating grounded citations with real trading alpha, and for embargoed macro archives, severe staleness. "
+        "The Federal Reserve releases the qualitative Beige Book—both a National Summary and 12 regional district reports—two weeks before every FOMC meeting, while Board staff draft the confidential quantitative Greenbook, embargoed for five full calendar years. "
+        "Following an underpowered 4-year pilot, we executed a five-stage research progression: label-free expansion to 20 and 28 years in v1.0.1, a pre-registered 12-district and Board-of-Governors extension in v2.0, and finally our v3.0 Shadow Greenbook paradigm shift using 183 official Philadelphia Fed Greenbooks strictly as a training-time privileged teacher."
     )
     _set_notes(s2, n2)
     add_script(2, "Motivation", n2, show_pip=True)
@@ -703,20 +696,203 @@ def build_deck() -> Tuple[str, List[Dict[str, Any]]]:
     add_script(8, "Rationale Audit", n8, show_pip=True)
 
     # =========================================================================
-    # SLIDE 9: PRE-REGISTERED v2.0 — 12 DISTRICTS, BOARD OF GOVERNORS & 2026
+    # SLIDE 9: PARADIGM SHIFT — WHY INFERENCE RAG FAILS -> SHADOW GREENBOOK (LUPI)
     # =========================================================================
     s9 = prs.slides.add_slide(blank)
     _add_header_and_footer(
-        s9, 9, total_slides, "8. Pre-Registered v2.0 Extension",
-        "12 Fed Districts + Board of Governors + Pristine 2026 Holdout",
-        "3,696 official Fed docs (2,770 district reports + 471 FOMC docs + 8 zero-reuse 2026 Beige Books); frozen strictly on 1998–2020",
+        s9, 9, total_slides, "8. Paradigm Shift (v3.0)",
+        "Why Inference-Time Greenbook RAG Fails → Use Greenbook for Training",
+        "Repurposing 5-year-embargoed Greenbooks as a training-time privileged teacher (Vapnik & Vashist, 2009 LUPI)",
     )
 
-    _add_picture_fit(s9, os.path.join(FIG_DIR, "fig5_district_weights_and_v2.png"), 0.48, 1.50, 12.35, 3.16, border=True)
-
-    # Left: Compact v2.0 Results Table
+    # Top Left: 5 Root Causes of Inference-Time Null
+    _add_textbox(s9, 0.48, 1.54, 6.20, 0.28, "Why Inference-Time Greenbook-RAG Yields a Null on SPY", font_size=12.5, bold=True, color=CRIMSON)
     _add_styled_table(
-        s9, 0.48, 4.82, 6.20, 2.14,
+        s9, 0.48, 1.86, 6.20, 2.52,
+        headers=["Root Cause", "Empirical Evidence in Our Audit"],
+        rows=[
+            ["1. Stale 5–10y Context", "2024 query retrieves ≤2018 Greenbooks (low-rate QE ≠ 2024 AI/high-rate)."],
+            ["2. Market Already Priced", "Beige Book mirrors pre-release VIX (r=−0.500, HAC p=3.7e−4); 5d drift null."],
+            ["3. Weak LLM Direction", "Qwen2.5 Acc 0.250 (below 3-class chance); 2022 bear calls largely wrong."],
+            ["4. Underpowered Test", "n=40 gives Sharpe MDE 1.25; CIs span zero (cannot detect subtle edge)."],
+            ["5. Bull-Market Beta", "Always Up (+0.169) beats forced ternary shorting (−1) in rising markets."],
+        ],
+        col_widths=[1.85, 4.35],
+        font_size=9.4,
+        highlight_rows={0: SOFT_RED},
+    )
+
+    # Top Right: New Shadow Greenbook LUPI Architecture
+    _add_rect(s9, 6.86, 1.54, 5.96, 2.84, fill_color=SOFT_TEAL, line_color=TEAL, line_pt=1.3, rounded=True)
+    _add_rect(s9, 6.86, 1.54, 5.96, 0.38, fill_color=TEAL)
+    _add_textbox(s9, 7.00, 1.56, 5.70, 0.34, "v3.0 Breakthrough: Shadow Greenbook (LUPI Teacher–Student)", font_size=12.2, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+    _add_bullets(s9, 6.98, 2.00, 5.72, 2.30, [
+        ("Training Time (Privileged Teacher):", "Train on strictly embargo-safe historical pairs (Beige Book_s, Philly Fed Greenbook_s) clearing Jan 1 of year_s+6 < query_date."),
+        ("Zero-Lag Inference (0-Day Lag!):", "At live release t, student reads ONLY today's 12-district Beige Books + prior public FOMC docs—ZERO Greenbook needed at test time!"),
+        ("8-Aspect Fed Macro Lexicons:", "Growth, contraction, inflation, disinflation, labor tightness, layoffs/slack, credit stress & housing across 2,770 district texts."),
+        ("1,040 / 1,040 Embargo Checks:", "Loud fold-by-fold embargo assertion passed with 0 violations across 183 official Philly Fed numerical Greenbooks."),
+    ], font_size=9.9, space_after=4)
+
+    # Bottom contrast banner (clear of bottom-right PiP!)
+    _add_kpi_card(s9, 0.48, 4.58, 3.00, 2.25, "5–10 yrs", "Old Paradigm: Inference RAG", "Reads 2014–2018 Greenbooks in\n2024 → Stale macro noise.\nSlowdown AUROC = 0.544 (chance).", accent=CRIMSON, bg=SOFT_RED)
+    _add_kpi_card(s9, 3.68, 4.58, 3.00, 2.25, "0-Day Lag", "New Paradigm: Shadow GB", "Greenbooks train student offline;\nlive inference reads today's 12 Fed\ncities → AUROC 0.909 (p_H=0.017)!", accent=TEAL, bg=SOFT_TEAL)
+    _add_kpi_card(s9, 6.88, 4.58, 3.00, 2.25, "6 / 6 Wins", "Holm-Significant (p_H < .02)", "Beats BOTH Stale 5y GB RAG AND\nall 12 market signals across GDP,\nUNEMP & Slowdown benchmarks!", accent=NAVY, bg=SOFT_BLUE)
+
+    n9 = (
+        "Why did inference-time Greenbook RAG produce a null result on SPY? Five empirical causes converge: five-year-embargoed Greenbooks reflect obsolete macro regimes, Beige Book tone is already priced into VIX, LLM directional accuracy is below chance, n equals 40 yields a wide minimum detectable effect of 1.25, and forced shorting fights equity beta. "
+        "This leads directly to our core scientific breakthrough in version 3.0: Greenbooks should not be retrieved as stale inference context—they should be used as a training-time privileged teacher under Learning Using Privileged Information. "
+        "We pair 183 official Philadelphia Fed numerical Greenbooks with 2,770 12-district Beige Book reports scored on eight Federal Reserve macro lexicons. At every expanding fold, we strictly enforce an ultra-conservative calendar-year embargo—passing 1,040 out of 1,040 fold assertions with zero violations—so at live test time the student operates with zero embargo lag."
+    )
+    _set_notes(s9, n9)
+    add_script(9, "Paradigm Shift LUPI", n9, show_pip=True)
+
+    # =========================================================================
+    # SLIDE 10: SHADOW GREENBOOK v3.0 BREAKTHROUGH RESULTS (6/6 HOLM WINS!)
+    # =========================================================================
+    s10 = prs.slides.add_slide(blank)
+    _add_header_and_footer(
+        s10, 10, total_slides, "9. Shadow Greenbook Wins",
+        "v3.0 Shadow Greenbook: 6/6 Holm-Significant Macro Recovery Wins",
+        "Strict 5-year embargo expanding OOS (2006–2020, N=112–120): crushes both Stale 5y GB RAG and all 12 Market Signals",
+    )
+
+    _add_picture_fit(s10, os.path.join(FIG_DIR, "fig6_shadow_greenbook_lupi.png"), 0.48, 1.48, 12.35, 3.16, border=True)
+
+    # Bottom Left: Complete v3.0 Results Table (clear of bottom-right PiP!)
+    _add_styled_table(
+        s10, 0.48, 4.78, 9.42, 2.22,
+        headers=["v3.0 Model (Strict 5y Embargo)", "Slow. AUC", "Labor AUC / Acc / F1", "ΔUNEMP RMSE / R² / r", "gRGDP r", "Holm p_H"],
+        rows=[
+            ["Stale 5y GB (RAG Proxy)", "0.544", "0.534 / .600 / .531", "0.465 / −1.572 / −.166", "−0.137", "— (stale)"],
+            ["Pure Market (12 Signals)", "0.778", "0.675 / .533 / .527", "0.305 / −0.105 / +.184", "+0.514", "control"],
+            ["National Summary Only", "0.829", "0.771 / .767 / .713", "0.223 / +0.411 / +.657", "+0.681", "—"],
+            ["ShadowGB Pure NLP (0 Mkt)", "0.897*", "0.784* / .817 / .766", "0.212 / +0.467* / +.711", "+0.629", ".018 / .009 / .018"],
+            ["ShadowGB Full / Blend", "0.909*", "0.780* / .800 / .744", "0.244 / +0.295* / +.600", "+0.701", ".017 / .008 / .009"],
+        ],
+        col_widths=[2.26, 1.04, 1.84, 2.02, 0.96, 1.30],
+        font_size=8.6,
+        highlight_rows={3: SOFT_TEAL, 4: SOFT_BLUE, 0: SOFT_RED},
+    )
+
+    n10 = (
+        "Here are the out-of-sample results of reframing Greenbooks as a training-time teacher, and every single one of our six primary tests survives strict Holm-Bonferroni family-wise error correction below 0.02. "
+        "On confidential Fed Staff Slowdowns—real GDP nowcasts below 1.5 percent—stale five-year Greenbook RAG scores an AUROC of just 0.544, barely above random guessing. Pure Market using twelve price, volatility, and yield-curve signals reaches 0.778. "
+        "Our Shadow Greenbook Pure NLP model—using zero market prices—jumps to 0.897, and Shadow Greenbook Full reaches 0.909 with 87.5 percent accuracy and Holm p equals 0.017. "
+        "On confidential Staff Labor Deterioration, Pure NLP jumps from 0.675 to 0.784 AUROC and 81.7 percent accuracy—28 percentage points above Pure Market with Holm p equals 0.009. "
+        "And on continuous quarterly unemployment change in Panel B, Pure NLP achieves positive out-of-sample R-squared of plus 0.467 and Pearson r of plus 0.711 versus negative 0.105 for Pure Market, with a Newey-West HAC Diebold-Mariano Holm p of 0.018."
+    )
+    _set_notes(s10, n10)
+    add_script(10, "Shadow Greenbook Results", n10, show_pip=True)
+
+    # =========================================================================
+    # SLIDE 11: ROC CURVES & 12-DISTRICT MACRO SIGNAL CONTRAST (FIG 7!)
+    # =========================================================================
+    s11 = prs.slides.add_slide(blank)
+    _add_header_and_footer(
+        s11, 11, total_slides, "10. ROC & 12-City Anatomy",
+        "Exact Out-of-Sample ROC Curves & 12-District Macro Signal Contrast",
+        "Disaggregating Beige Books across all 12 Federal Reserve Districts unlocks strong real-economy slowdown signatures",
+    )
+
+    _add_picture_fit(s11, os.path.join(FIG_DIR, "fig7_shadow_gb_roc_and_districts.png"), 0.48, 1.50, 12.35, 3.68, border=True)
+
+    # Bottom 3 insight cards (clear of bottom-right PiP!)
+    _add_rect(s11, 0.48, 5.32, 3.04, 1.62, fill_color=SOFT_BLUE, line_color=NAVY, rounded=True)
+    _add_textbox(s11, 0.60, 5.38, 2.80, 0.28, "Dominant ROC Frontier", font_size=11.0, bold=True, color=NAVY)
+    _add_textbox(s11, 0.60, 5.68, 2.80, 1.20, "ShadowGB Full (0.909) & Pure NLP (0.897) dominate across the entire low-FPR zone—capturing >85% of Fed Staff slowdowns at <20% false alarms.", font_size=9.2, color=INK, line_spacing=1.2)
+
+    _add_rect(s11, 3.68, 5.32, 3.04, 1.62, fill_color=SOFT_TEAL, line_color=TEAL, rounded=True)
+    _add_textbox(s11, 3.80, 5.38, 2.80, 0.28, "Top Leading Fed Cities", font_size=11.0, bold=True, color=TEAL)
+    _add_textbox(s11, 3.80, 5.68, 2.80, 1.20, "San Francisco (+26.3), Kansas City (+21.9), Chicago (+21.5), Atlanta (+17.4), and Philadelphia (+17.4) exhibit the sharpest growth-lexicon drops.", font_size=9.2, color=INK, line_spacing=1.2)
+
+    _add_rect(s11, 6.88, 5.32, 3.04, 1.62, fill_color=SOFT_GOLD, line_color=GOLD, rounded=True)
+    _add_textbox(s11, 7.00, 5.38, 2.80, 0.28, "12 Cities > 1 Summary", font_size=11.0, bold=True, color=RGBColor(0x8A, 0x64, 0x10))
+    _add_textbox(s11, 7.00, 5.68, 2.80, 1.20, "Decomposing 12 districts lifts Slowdown AUROC +6.8 pts over National Summary alone (0.829 → 0.897) & ΔUNEMP r from +0.657 to +0.711.", font_size=9.2, color=INK, line_spacing=1.2)
+
+    n11 = (
+        "Figure 7 illustrates why decomposing all 12 Federal Reserve Districts adds real predictive power beyond the single National Summary. "
+        "On the left, the exact out-of-sample ROC curves show Shadow Greenbook Full at 0.909 and Pure NLP at 0.897 dominating Pure Market and Stale 5-year Greenbook RAG across the entire low false-positive frontier, capturing over 85 percent of Fed Staff slowdowns with under 20 percent false alarms. "
+        "On the right, our 8-aspect lexicon contrast across all 12 districts reveals that San Francisco, Kansas City, Chicago, Atlanta, and Philadelphia register the steepest drops in net growth language alongside sharp layoff surges during slowdowns—raising Slowdown AUROC by nearly seven full points over the National Summary alone."
+    )
+    _set_notes(s11, n11)
+    add_script(11, "ROC & 12-District Signal", n11, show_pip=True)
+
+    # =========================================================================
+    # SLIDE 12: 20-YEAR SPY RISK OVERLAY & HONEST MARKET-EFFICIENCY BOUNDARY
+    # =========================================================================
+    s12 = prs.slides.add_slide(blank)
+    _add_header_and_footer(
+        s12, 12, total_slides, "11. Risk & Efficiency Boundary",
+        "20-Year SPY Drawdown Halving & Honest Market-Efficiency Boundary",
+        "Even with 0.909 AUROC confidential macro recovery, semi-strong equity & rate markets price public news fast",
+    )
+
+    # Top Left: 20-Year Inter-Meeting SPY Risk Overlay Table
+    _add_textbox(s12, 0.48, 1.54, 6.75, 0.28, "20-Year Inter-Meeting SPY Risk Overlay (2006–2025, N=160; 10 bps cost)", font_size=12.0, bold=True, color=NAVY)
+    _add_styled_table(
+        s12, 0.48, 1.86, 6.85, 2.38,
+        headers=["Single-Asset SPY Strategy", "20y Sharpe", "20y MDD", "20y Calmar", "21–25 Sh."],
+        rows=[
+            ["Always Up (Buy & Hold SPY)", "+0.745", "−53.0%", "+0.205", "+1.016"],
+            ["Pure-Market Stress Gate (Cash)", "+0.872", "−31.9%", "+0.333", "+1.013"],
+            ["ShadowGB Pure NLP (SPY/SHY)", "+0.718", "−26.5%", "+0.303", "+0.699"],
+            ["ShadowGB Full Gate (SPY/SHY)", "+0.736", "−23.3%*", "+0.350*", "+0.628"],
+        ],
+        col_widths=[2.75, 1.00, 1.05, 1.05, 1.00],
+        font_size=9.5,
+        highlight_rows={3: SOFT_TEAL, 0: SOFT_BLUE},
+    )
+
+    # Top Right: Next-FOMC Policy Action Market-Efficiency Benchmark
+    _add_textbox(s12, 7.52, 1.54, 5.30, 0.28, "Next-FOMC Policy Action (Hike/Hold/Cut, ~14d Post-BB)", font_size=12.0, bold=True, color=NAVY)
+    _add_styled_table(
+        s12, 7.52, 1.86, 5.30, 2.38,
+        headers=["Policy Model (231 Actions)", "06–25 Acc", "21–25 Acc", "21–25 F1"],
+        rows=[
+            ["Majority (Always Hold)", "0.681", "0.525", "0.230"],
+            ["Prior-FOMC Persistence", "0.787", "0.825", "0.813"],
+            ["Pure-Market Rates (No-NLP)", "0.825", "0.875", "0.872"],
+            ["Pure-Market + ShadowGB", "0.787", "0.775", "0.760"],
+        ],
+        col_widths=[2.50, 0.93, 0.93, 0.94],
+        font_size=9.5,
+        highlight_rows={2: SOFT_BLUE},
+    )
+
+    # Bottom Honest Economic Interpretation (clear of bottom-right PiP!)
+    _add_rect(s12, 0.48, 4.46, 9.42, 2.40, fill_color=WHITE, line_color=NAVY, line_pt=1.1, rounded=True)
+    _add_rect(s12, 0.48, 4.46, 9.42, 0.36, fill_color=NAVY)
+    _add_textbox(s12, 0.62, 4.48, 9.15, 0.32, "Why 0.909 AUROC Macro Recovery Still Does Not Yield Easy Equity Sharpe Alpha (Honest Diagnosis)", font_size=11.8, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+    _add_bullets(s12, 0.60, 4.90, 9.15, 1.90, [
+        ("Real Tail-Risk Protection (2006–2025):", "Over 20 years (N=160), our parameter-free ShadowGB Stress Overlay cuts SPY Maximum Drawdown by more than half (−53.0% → −23.3%) and raises Calmar Ratio +71% (+0.205 → +0.350) while preserving +0.736 Sharpe."),
+        ("The 2022–2023 'Phantom Recession' Lesson:", "In 2021–2025, live ShadowGB accurately detected the Fed Staff's famous 2022–2023 slowdown warning—de-risking SPY during the 2023–2024 AI bull rally (+0.628 vs +1.016)."),
+        ("Semi-Strong Market Efficiency Confirmed:", "Short-rate futures/yields already price Next-FOMC decisions at 87.5% accuracy; NLP shines at real-time macro nowcasting & drawdown governance, not short-horizon alpha."),
+    ], font_size=10.2, space_after=5)
+
+    n12 = (
+        "This slide presents one of the most illuminating economic lessons of the entire study. "
+        "Even though Shadow Greenbook recovers confidential Fed Staff slowdowns at 0.909 AUROC, translating macro nowcasting into excess equity Sharpe faces semi-strong market efficiency. "
+        "On the top left, across 20 years of inter-meeting SPY cycles, our parameter-free Shadow Greenbook Stress Overlay cuts maximum drawdown by more than half—from minus 53.0 percent down to minus 23.3 percent—and raises the Calmar ratio by 71 percent from 0.205 to 0.350. "
+        "Yet on held-out 2021 to 2025, it trails Buy-and-Hold Sharpe because our live trajectory accurately detected the Fed Staff's famous 2022 to 2023 phantom recession warning while equities staged an AI rally. "
+        "Similarly, on the top right, pre-release Treasury market rates already forecast upcoming FOMC policy actions at 87.5 percent accuracy—proving where financial NLP adds true scientific value: real-time macro nowcasting and tail-risk drawdown control."
+    )
+    _set_notes(s12, n12)
+    add_script(12, "Risk & Efficiency Boundary", n12, show_pip=True)
+
+    # =========================================================================
+    # SLIDE 13: PRE-REGISTERED v2.0 — 12 DISTRICTS, BOARD OF GOVERNORS & 2026
+    # =========================================================================
+    s13 = prs.slides.add_slide(blank)
+    _add_header_and_footer(
+        s13, 13, total_slides, "12. Pre-Registered v2.0",
+        "12 Fed Districts + Board of Governors + Pristine 2026 Holdout",
+        "3,696 official Fed docs (2,770 district reports + 471 FOMC docs + 8 zero-reuse 2026 Beige Books); frozen on 1998–2020",
+    )
+
+    _add_picture_fit(s13, os.path.join(FIG_DIR, "fig5_district_weights_and_v2.png"), 0.48, 1.50, 12.35, 3.16, border=True)
+
+    _add_styled_table(
+        s13, 0.48, 4.80, 6.20, 2.16,
         headers=["Frozen v2.0 System", "WF 05–20 (128)", "Test 21–25 (40)", "Pristine 26 (8)"],
         rows=[
             ["Always Up (Ref)", "+0.070", "+0.169", "−1.494"],
@@ -731,167 +907,122 @@ def build_deck() -> Tuple[str, List[Dict[str, Any]]]:
         highlight_rows={3: SOFT_TEAL, 4: SOFT_BLUE, 5: SOFT_GOLD},
     )
 
-    # Middle-right insights card (leaving bottom-right 3.1" clear for PiP!)
-    _add_rect(s9, 6.82, 4.82, 3.12, 2.14, fill_color=WHITE, line_color=NAVY, rounded=True)
-    _add_textbox(s9, 6.94, 4.88, 2.90, 0.28, "Key v2.0 Discoveries", font_size=11.5, bold=True, color=NAVY)
-    _add_bullets(s9, 6.92, 5.18, 2.92, 1.72, [
-        ("City Heterogeneity:", "Boston (+13.7), NY (+9.8), SF (+8.5 bps/SD) lead; Philly (−10.1) & Chicago (−7.3) lag."),
-        ("16y Pre-Test Gain:", "Monotonic −0.149 → +0.306 (p_H=0.025 vs Reversal)."),
-        ("Honest OOS Reality:", "Null on 2021–25 (−0.154); preserves capital in 2026 down-market (n=8; pooled p_H=1.000)."),
-    ], font_size=8.8, space_after=3)
+    _add_rect(s13, 6.82, 4.80, 3.12, 2.16, fill_color=WHITE, line_color=NAVY, rounded=True)
+    _add_textbox(s13, 6.94, 4.86, 2.90, 0.28, "Key v2.0 Findings & Audit Fix", font_size=11.0, bold=True, color=NAVY)
+    _add_bullets(s13, 6.92, 5.16, 2.92, 1.74, [
+        ("City Weights:", "Boston (+13.7), NY (+9.8), SF (+8.5) lead; Philly (−10.1) & Chicago (−7.3) lag."),
+        ("16y WF Gain:", "Monotonic −0.149 → +0.306 (p_H=0.025 vs Reversal)."),
+        ("Honest OOS & Fix:", "2021–26 pooled null (p_H=1.000); 2026 n=8 is regime sensitivity; ContSh short bias zero-centered."),
+    ], font_size=8.6, space_after=3)
 
-    n9 = (
-        "To push beyond National Summaries without p-hacking, we pre-registered a v2.0 multi-document extension adding 2,770 individual 12-district Beige Book reports from the Minneapolis Fed, 471 FOMC policy statements and minutes with verified 19-to-58-day release lags, and 8 completely unseen 2026 Beige Books. "
-        "Panel A confirms real regional heterogeneity across 1998 to 2020: financial and technology centers—Boston, New York, and San Francisco—carry the strongest positive multivariate weights, while Philadelphia and Chicago are negative. "
-        "Across our 16-year pre-test walk-forward from 2005 to 2020, adding districts, Board of Governors text, and time-gated RAG lifts Net Sharpe monotonically from minus 0.149 up to plus 0.306, significantly beating historical reversal. "
-        "Yet frozen out-of-sample testing remains refreshingly honest: the model does not carry its Sharpe edge into 2021 to 2025, and while Board-of-Governors, Logistic, and Qwen2.5 District-BoG-RAG preserve capital in the pristine 2026 down-market—where Always Up falls minus 1.494—combined 2021 to 2026 excess Sharpe remains statistically null."
+    n13 = (
+        "Returning to five-day directional forecasting in our pre-registered v2.0 extension, Panel A shows clear cross-city heterogeneity: Boston, New York, and San Francisco carry the largest positive pre-test Ridge weights while Philadelphia and Chicago are negative. "
+        "Across 16 years of expanding pre-test walk-forward from 2005 to 2020, layering districts, Board of Governors text, and time-gated RAG lifts Net Sharpe monotonically from minus 0.149 to plus 0.306. "
+        "Yet frozen out-of-sample testing stays strictly honest: excess Sharpe is null on 2021 to 2025, and while Board-of-Governors, Logistic, and Qwen2.5 models preserve capital directionally in the pristine 2026 down-market, n equals 8 is purely regime sensitivity and pooled 2021 to 2026 remains null. We also audited and fixed a subtle centering bias in our secondary continuous score so all metrics remain 100 percent consistent."
     )
-    _set_notes(s9, n9)
-    add_script(9, "12-District v2.0 Extension", n9, show_pip=True)
+    _set_notes(s13, n13)
+    add_script(13, "12-District v2.0 Extension", n13, show_pip=True)
 
     # =========================================================================
-    # SLIDE 10: CLOUD-PORTABLE ENGINEERING & 265-CELL REPRODUCIBILITY AUDIT
+    # SLIDE 14: CLOUD PORTABILITY, 336-CELL VERIFIER & TEAM CONTRIBUTIONS
     # =========================================================================
-    s10 = prs.slides.add_slide(blank)
+    s14 = prs.slides.add_slide(blank)
     _add_header_and_footer(
-        s10, 10, total_slides, "9. Cloud & Reproducibility",
-        "Cloud-Portable Architecture, Model Pinning & 265-Cell Report Audit",
-        "Solving every engineering, provenance, and numerical consistency requirement end-to-end",
+        s14, 14, total_slides, "13. Cloud, Audit & Roster",
+        "Cloud-Portable Blueprint ($0.00 GCP Spend), 336-Cell Audit & Team",
+        "Complete external reproducibility, honest local-execution disclosure, and reconciled author contributions",
     )
 
-    # Left Card: GCP Cloud Portability & Cost Transparency
-    _add_rect(s10, 0.48, 1.62, 5.95, 2.55, fill_color=WHITE, line_color=SLATE, rounded=True)
-    _add_rect(s10, 0.48, 1.62, 5.95, 0.40, fill_color=SLATE)
-    _add_textbox(s10, 0.62, 1.64, 5.70, 0.36, "Google Cloud Vertex AI Blueprint (RUN_ENV=cloud | local)", font_size=13.0, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-    _add_bullets(s10, 0.60, 2.12, 5.72, 1.98, [
-        ("Zero Apple Defaults in Cloud:", "src/runtime.py resolves cuda → cpu (never MPS) and routes LLMs to OpenAI-compatible vLLM endpoints (local Ollama restricted to RUN_ENV=local)."),
-        ("Containerized Assets:", "cloud/{Dockerfile, requirements-cloud.txt, gcs_paths.yaml, setup_gcp.sh, submit_training.sh, budget_guard.md} targeting Spot L4/T4."),
-        ("Honest Cost Disclosure:", "Actual GCP spend $0.00 (no local gcloud CLI); est. Spot run $0.48 (budget cap $20/mo). Empirical runs executed locally on M1 Max."),
-    ], font_size=11.0, space_after=5)
+    # Left Card: Cloud Portability & Honest Disclosure
+    _add_rect(s14, 0.48, 1.56, 6.02, 2.38, fill_color=WHITE, line_color=SLATE, rounded=True)
+    _add_rect(s14, 0.48, 1.56, 6.02, 0.38, fill_color=SLATE)
+    _add_textbox(s14, 0.62, 1.58, 5.75, 0.34, "Cloud Portability & Honest Compute Disclosure", font_size=12.5, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+    _add_bullets(s14, 0.60, 2.02, 5.78, 1.86, [
+        ("Vertex AI Blueprint (cloud/):", "Containerized Spot L4/T4 scripts, GCS paths, RUN_ENV=cloud cuda→cpu + vLLM (zero MPS/Ollama)."),
+        ("Honest Spend ($0.00 Actual):", "Live GCP was NOT executed (no local gcloud CLI; est. Spot $0.48/run). All empirical numbers ran locally on Apple M1 Max."),
+        ("Fresh-Clone Reproduction:", "Run python scripts/fetch_corpus.py (v1+v2+v3 Philly Fed + SHA-256), then RUN_ENV=cloud bash run_all.sh."),
+    ], font_size=10.0, space_after=4)
 
-    # Right Card: Pinned Digests & External Reproduction
-    _add_rect(s10, 6.68, 1.62, 6.15, 2.55, fill_color=WHITE, line_color=TEAL, rounded=True)
-    _add_rect(s10, 6.68, 1.62, 6.15, 0.40, fill_color=TEAL)
-    _add_textbox(s10, 6.82, 1.64, 5.90, 0.36, "Pinned Artifacts, Proposal Deviation & External Fetcher", font_size=13.0, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-    _add_bullets(s10, 6.80, 2.12, 5.92, 1.98, [
-        ("Qwen2.5-7B Proposal Deviation:", "Replaced unpinned llama3:latest with pinned Qwen2.5-7B (GGUF SHA-256 845dbda0..., temp 0, seed 42, 0/256 invalid JSON); legacy Llama 3 preserved."),
-        ("One-Command Fetcher:", "Raw Fed PDFs/HTML stay git-ignored; external reviewers run python scripts/fetch_corpus.py + SHA-256 verification."),
-        ("Public GitHub Repo:", "https://github.com/matthewkfc/GreenBook-FinRAG (verified public, clean CI-ready RUN_ENV=cloud bash run_all.sh)."),
-    ], font_size=11.0, space_after=5)
+    # Right Card: 3 Verification KPI Boxes
+    _add_kpi_card(s14, 6.72, 1.56, 1.94, 2.38, "336 / 336", "Report Audit", "Every v1/v2/v3\ncell, prose stat\n& PDF guard!", accent=TEAL, bg=SOFT_TEAL)
+    _add_kpi_card(s14, 8.80, 1.56, 1.94, 2.38, "23 / 23", "Unit Tests", "Cleaning, HAC,\nslots, cloud &\nv3 embargo!", accent=NAVY, bg=SOFT_BLUE)
+    _add_kpi_card(s14, 10.88, 1.56, 1.94, 2.38, "6+1+2 pp", "Exact ACL PDF", "6pp main, 7 Fig,\n11 Tables, 0\n'Charles' labels", accent=GOLD, bg=SOFT_GOLD)
 
-    # Bottom verification metrics (left 9.45" clear of PiP!)
-    _add_kpi_card(s10, 0.48, 4.45, 3.00, 2.30, "265 / 265", "Full-Report Audit Passed", "scripts/audit_report_numbers.py\nchecks EVERY table cell, prose\nnumber, page budget & guard", accent=TEAL, bg=SOFT_TEAL)
-    _add_kpi_card(s10, 3.68, 4.45, 3.00, 2.30, "22 / 22", "Unit & Integrity Tests", "Cleaning, validation, Sharpe,\nbootstrap, Holm/BH, HAC, slot\naccounting & cloud portability", accent=NAVY, bg=SOFT_BLUE)
-    _add_kpi_card(s10, 6.88, 4.45, 3.00, 2.30, "6 + 1 + 2 pp", "Exact Official ACL PDF", "6pp main body, 1pp Ack/Refs,\n2pp Appendix, 5 vector figures,\n0 'Charles' team labels", accent=GOLD, bg=SOFT_GOLD)
-
-    n10 = (
-        "On the engineering side, we migrated the entire codebase from hardcoded Apple MPS and Ollama defaults to a cloud-portable Google Cloud Vertex AI design. "
-        "Under RUN_ENV equals cloud, our runtime strictly resolves CUDA to CPU and routes LLM inference to OpenAI-compatible vLLM endpoints. We honestly report zero actual GCP spend because gcloud was unprovisioned locally, with an estimated Spot L4 cost of 48 cents per full run. "
-        "We also explicitly disclose upgrading from unpinned Llama 3 to pinned Qwen2.5-7B for SHA-256 reproducibility and 100 percent valid JSON, while keeping legacy Llama 3 side by side. "
-        "Finally, our public GitHub repository ships a one-command corpus fetcher, 22 passing unit tests, and a 265-assertion automated report verifier confirming every single cell and prose figure in our 9-page ACL PDF matches our JSON outputs."
-    )
-    _set_notes(s10, n10)
-    add_script(10, "Cloud & Reproducibility", n10, show_pip=True)
-
-    # =========================================================================
-    # SLIDE 11: LIMITATIONS, RESPONSIBLE USE & TEAM CONTRIBUTIONS
-    # =========================================================================
-    s11 = prs.slides.add_slide(blank)
-    _add_header_and_footer(
-        s11, 11, total_slides, "10. Limitations & Roster",
-        "Methodological Limitations, Responsible Use & Team Contributions",
-        "Transparent boundaries of our findings and reconciled COMP 4221 author contributions",
-    )
-
-    # Top: Limitations
-    _add_rect(s11, 0.48, 1.58, 12.35, 2.58, fill_color=WHITE, line_color=AMBER, line_pt=1.0, rounded=True)
-    _add_rect(s11, 0.48, 1.58, 12.35, 0.38, fill_color=AMBER)
-    _add_textbox(s11, 0.62, 1.60, 12.0, 0.34, "Key Limitations & Responsible-Use Boundaries", font_size=13.0, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-    _add_bullets(s11, 0.62, 2.04, 5.85, 2.04, [
-        ("Statistical Power & Test Reuse:", "At n=40 (MDE 1.25) and pristine 2026 (n=8), small Sharpe effects cannot be certified or ruled out; post-null 28y expansion & 2nd-stage v2.0 reuse are explicitly disclosed."),
-        ("Five-Year Embargo & LLM Memory:", "Eligible Greenbooks predate 2020; open LLM weights may retain pre-2024 macro memory (held constant across RAG vs. No-RAG)."),
-    ], font_size=11.0, space_after=6)
-    _add_bullets(s11, 6.68, 2.04, 5.95, 2.04, [
-        ("Annotation & Grounding Scope:", "L1–L3 checks measure traceability, date compliance, and heuristics—not full human entailment; legacy 4y 0–2 scores used one rater (no κ)."),
-        ("Execution Assumptions & Scope:", "10 bps round-trip omits short-borrow fees & intraday slippage; strictly for academic NLP evaluation, not live trading advice."),
-    ], font_size=11.0, space_after=6)
-
-    # Bottom: Team Contributions Table (left 9.45" clear of PiP!)
-    _add_textbox(s11, 0.48, 4.34, 9.45, 0.30, "Reconciled Team Contributions (Zero 'Charles' Labels Across All Deliverables)", font_size=12.8, bold=True, color=NAVY)
+    # Bottom: Reconciled Team Contributions Table (clear of bottom-right PiP!)
+    _add_textbox(s14, 0.48, 4.14, 9.45, 0.28, "Reconciled COMP 4221 Author Contributions & Limitations Disclosure", font_size=12.4, bold=True, color=NAVY)
     _add_styled_table(
-        s11, 0.48, 4.70, 9.45, 2.18,
-        headers=["Team Member", "Core Ownership & Contributions"],
+        s14, 0.48, 4.46, 9.45, 2.40,
+        headers=["Team Member", "Core Ownership & Verified Contributions"],
         rows=[
-            ["Matthew Cheng\n(Cheng Kam Fung)", "50-yr provenance audit, v1.0.1 + v2.0 (12-district & FOMC Board) ingestion/cleaning, fetch_corpus.py, GCP Vertex AI cloud infra, DualTrackBiEncoder, leakage slot accounting & 2024-01-17 proof."],
-            ["Huahui Wu", "Non-LLM, supervised & v2.0 district-weighting models, Newey–West HAC & block-bootstrap event study / Info-Gap, paired bootstraps with Holm/BH, 265-cell report auditor & 3-layer rationale checks."],
-            ["Cyril Cheng\n(Cheng Tsz Yiu)", "Controlled Qwen2.5-7B (200 v1 + 56 v2 calls) & legacy Llama 3 JSON prompting, Gradio interactive demo, and initial single-rater rationale annotations."],
+            ["Matthew Cheng\n(Cheng Kam Fung)", "50-yr provenance audit, v1–v3 Fed/12-District/FOMC/Philly-Fed ingestion (fetch_corpus.py), GCP cloud blueprints, DualTrackBiEncoder, v3.0 Shadow Greenbook LUPI, leakage slots & 2024-01-17 proof."],
+            ["Huahui Wu", "Non-LLM, supervised & v2.0 district models, Newey–West HAC & block-bootstrap event study, Diebold–Mariano tests, Holm/BH paired bootstraps, 336-assertion report auditor & 3-layer rationale checks."],
+            ["Cyril Cheng\n(Cheng Tsz Yiu)", "Controlled Qwen2.5-7B (200 v1 + 56 v2 calls; pinned GGUF deviation disclosed) & legacy Llama 3 JSON prompting, Gradio interactive demo, and initial single-rater rationale annotations."],
         ],
-        col_widths=[2.25, 7.20],
-        font_size=10.2,
+        col_widths=[2.18, 7.27],
+        font_size=9.5,
     )
 
-    n11 = (
-        "Before concluding, we highlight four honest limitations. First, even after expanding to 40 held-out events plus 8 pristine 2026 releases, statistical power remains modest with a Sharpe minimum detectable effect of 1.25, and we transparently disclose our post-null expansion and second-stage test reuse. "
-        "Second, five-year-embargoed Greenbooks predate 2020 and open LLM weights may retain pre-2024 macro memory, though held identical across RAG and No-RAG. "
-        "Third, our automated rationale audits measure traceability and heuristics rather than multi-rater human semantic entailment. "
-        "Fourth, our 10-basis-point cost omits short-borrow fees, and this work is strictly for academic NLP evaluation. "
-        "Finally, our team contributions are cleanly reconciled across Matthew Cheng, Huahui Wu, and Cyril Cheng across all code, docs, and report files."
+    n14 = (
+        "On engineering and reproducibility, we built a containerized Google Cloud Vertex AI blueprint enforcing CUDA-to-CPU resolution and vLLM parity under RUN_ENV equals cloud. "
+        "We transparently disclose that live GCP was not executed—actual billed cloud spend is zero dollars, with an estimated Spot run cost of 48 cents—and all empirical results were produced reproducibly on local Apple M1 Max hardware. "
+        "External reviewers cloning our verified public GitHub repository simply run python scripts slash fetch_corpus.py to retrieve and hash-verify the official Federal Reserve and Philadelphia Fed archives, followed by run_all.sh, which passes all 23 unit tests and our 336-assertion full-report numeric auditor across 7 figures and 11 tables. "
+        "All contributions are cleanly reconciled across Matthew Cheng, Huahui Wu, and Cyril Cheng."
     )
-    _set_notes(s11, n11)
-    add_script(11, "Limitations & Team", n11, show_pip=True)
+    _set_notes(s14, n14)
+    add_script(14, "Cloud, Audit & Team", n14, show_pip=True)
 
     # =========================================================================
-    # SLIDE 12: KEY TAKEAWAYS & THANK YOU (Hero Summary + Portrait)
+    # SLIDE 15: KEY TAKEAWAYS & THANK YOU (Hero Summary + Portrait)
     # =========================================================================
-    s12 = prs.slides.add_slide(blank)
-    _set_slide_bg(s12, NAVY)
-    _add_rect(s12, 0, 0, 0.20, 7.5, fill_color=GOLD)
+    s15 = prs.slides.add_slide(blank)
+    _set_slide_bg(s15, NAVY)
+    _add_rect(s15, 0, 0, 0.20, 7.5, fill_color=GOLD)
 
-    _add_textbox(s12, 0.65, 0.45, 12.1, 0.55, "Key Takeaways: Separating Supported NLP Gains from Trading Alpha", font_size=24.0, bold=True, color=WHITE, font_name=FONT_HEAD)
-    _add_rect(s12, 0.65, 1.05, 12.1, 0.05, fill_color=GOLD)
+    _add_textbox(s15, 0.65, 0.42, 12.1, 0.55, "Key Takeaways: Inference-Time RAG Fails, Training-Time Teacher Wins", font_size=23.5, bold=True, color=WHITE, font_name=FONT_HEAD)
+    _add_rect(s15, 0.65, 1.02, 12.1, 0.05, fill_color=GOLD)
 
     # Left Box: Supported Claims
-    _add_rect(s12, 0.65, 1.32, 5.95, 4.18, fill_color=RGBColor(0x0E, 0x2F, 0x44), line_color=TEAL, line_pt=1.5, rounded=True)
-    _add_textbox(s12, 0.85, 1.46, 5.55, 0.38, "✓  WHAT THE EVIDENCE SUPPORTS", font_size=14.5, bold=True, color=RGBColor(0x5E, 0xEA, 0xD4))
-    _add_bullets(s12, 0.82, 1.94, 5.60, 3.45, [
-        ("Zero-Leakage Gating:", "Eliminates 54.3% (363/669) look-ahead leakage → 0/663 gated (6 early-1998 embargo slots accounted)."),
-        ("Contrastive Retrieval:", "DualTrackBiEncoder triples FOMC MRR (0.256 / Hybrid 0.284) and hits frozen 1B P@3 0.542 (p=0.0026)."),
-        ("HAC Macro & Style Structure:", "Beige Book tracks VIX (HAC p=3.7e−4); Greenbooks use 2.3× less hedging; Boston/NY/SF lead city weights."),
-        ("Grounded Attribution:", "RAG lifts retrieved-ID traceability to 95.0–97.5% (0% future dates) and boosts 16y WF Sharpe to +0.306."),
-    ], font_size=11.5, lead_color=GOLD, body_color=WHITE, space_after=8)
+    _add_rect(s15, 0.65, 1.28, 6.00, 4.22, fill_color=RGBColor(0x0E, 0x2F, 0x44), line_color=TEAL, line_pt=1.5, rounded=True)
+    _add_textbox(s15, 0.85, 1.40, 5.60, 0.36, "✓  WHAT THE EVIDENCE SUPPORTS", font_size=14.0, bold=True, color=RGBColor(0x5E, 0xEA, 0xD4))
+    _add_bullets(s15, 0.82, 1.84, 5.65, 3.55, [
+        ("v3.0 Shadow Greenbook (6/6 Holm Wins):", "Using embargoed Greenbooks as a training-time teacher reaches Slowdown AUROC 0.909 (p_H=0.017), Labor Acc 0.817 (p_H=0.009) & ΔUNEMP R²=+0.467 (p_H=0.018)!"),
+        ("20-Year Tail-Risk Control:", "Parameter-free ShadowGB Overlay halves 20y SPY MDD (−53.0% → −23.3%) and lifts Calmar +71% (0.205 → 0.350)."),
+        ("Contrastive Retrieval Wins:", "DualTrackBiEncoder triples MRR (0.256/0.284) & hits frozen 1B P@3 0.542 (p=0.0026)."),
+        ("Zero-Leakage & HAC Rigor:", "Removes 54.3% leaks (0/663 gated), confirms priced-in VIX sync (HAC p=3.7e−4), lifts ID traceability to 97.5%."),
+    ], font_size=10.8, lead_color=GOLD, body_color=WHITE, space_after=6)
 
     # Right Box: Unsupported Claims
-    _add_rect(s12, 6.85, 1.32, 5.90, 4.18, fill_color=RGBColor(0x2D, 0x16, 0x26), line_color=CRIMSON, line_pt=1.5, rounded=True)
-    _add_textbox(s12, 7.05, 1.46, 5.50, 0.38, "✗  WHAT THE EVIDENCE DOES NOT SUPPORT", font_size=14.5, bold=True, color=RGBColor(0xFC, 0xA5, 0xA5))
-    _add_bullets(s12, 7.02, 1.94, 5.55, 3.45, [
-        ("5-Year Embargoed Greenbook Alpha:", "No statistically significant gain in 5d SPY accuracy (−0.025) or Sharpe (−0.026, Holm p_H=1.000)."),
-        ("Headline Source-Swap Significance:", "BeigeBook-RAG Macro-F1 (+0.162) is borderline (p_BH=0.049, Holm p_H=0.096) with Sharpe −0.002 < Always Up."),
-        ("Out-of-Sample Trading Alpha:", "Across 2021–2025 (n=40) and pooled 2021–2026 (n=48), no tested system achieves significant excess net Sharpe."),
-        ("Attribution ≠ Unpriced Signal:", "Traceable citations & historical WF gains do not establish unpriced short-horizon market predictability."),
-    ], font_size=11.5, lead_color=RGBColor(0xFD, 0xBA, 0x74), body_color=WHITE, space_after=8)
+    _add_rect(s15, 6.88, 1.28, 5.87, 4.22, fill_color=RGBColor(0x2D, 0x16, 0x26), line_color=CRIMSON, line_pt=1.5, rounded=True)
+    _add_textbox(s15, 7.08, 1.40, 5.47, 0.36, "✗  WHAT THE EVIDENCE DOES NOT SUPPORT", font_size=14.0, bold=True, color=RGBColor(0xFC, 0xA5, 0xA5))
+    _add_bullets(s15, 7.05, 1.84, 5.52, 3.55, [
+        ("Inference-Time Greenbook-RAG Alpha:", "No statistically significant gain in 5d SPY Acc (−0.025) or Sharpe (−0.026, Holm p_H=1.000); 5y-old Greenbooks are stale."),
+        ("Headline Source-Swap Significance:", "BeigeBook-RAG Macro-F1 (+0.162) is borderline (p_BH=0.049, Holm p_H=0.096) with Sharpe −0.002 < Always Up (+0.169)."),
+        ("Out-of-Sample 2021–2026 Equity Sharpe:", "No tested model achieves significant excess SPY Sharpe over Buy-and-Hold across 2021–2025 or pooled 2021–2026 (p_H=1.000)."),
+        ("Attribution ≠ Unpriced Signal:", "Traceable citations, retrieval gains, and macro nowcasting do not prove unpriced short-horizon equity alpha."),
+    ], font_size=10.8, lead_color=RGBColor(0xFD, 0xBA, 0x74), body_color=WHITE, space_after=6)
 
-    # Bottom Thank You & Contact Strip (with small framed portrait on right!)
-    _add_rect(s12, 0.65, 5.75, 9.75, 1.30, fill_color=NAVY_MID, line_color=GOLD, line_pt=1.0, rounded=True)
+    _add_rect(s15, 0.65, 5.75, 9.75, 1.30, fill_color=NAVY_MID, line_color=GOLD, line_pt=1.0, rounded=True)
     _add_textbox(
-        s12, 0.88, 5.86, 9.35, 1.08,
+        s15, 0.88, 5.86, 9.35, 1.08,
         "Thank You!  Questions & Discussion Welcome\nPublic Code, Audits & Report:  https://github.com/matthewkfc/GreenBook-FinRAG\nMatthew Cheng (Cheng Kam Fung)  •  Cyril Cheng (Cheng Tsz Yiu)  •  Huahui Wu  •  HKUST COMP 4221",
         font_size=12.5, bold=False, color=WHITE, line_spacing=1.35,
     )
-    s12.shapes.add_picture(portrait_png, Inches(10.85), Inches(5.60), width=Inches(1.42), height=Inches(1.59))
+    s15.shapes.add_picture(portrait_png, Inches(10.85), Inches(5.60), width=Inches(1.42), height=Inches(1.59))
 
-    n12 = (
-        "To summarize our 28-to-29-year investigation: strict temporal gating removes 54.3 percent look-ahead leakage, contrastive domain training significantly improves cross-document and frozen macro-regime retrieval, Newey-West HAC confirms public Beige Books mirror already-priced macro state with 2.3 times more hedging than Greenbooks, and RAG raises citation traceability to 97.5 percent. "
-        "At the same time, five-year-embargoed Greenbooks do not significantly improve five-day SPY accuracy or Sharpe, secondary Source-Swap Macro-F1 gains remain borderline under Holm correction, and no tested architecture—including our 12-district and Board-of-Governors extension—delivers statistically significant out-of-sample excess Sharpe across 2021 to 2026. "
-        "All code, data fetchers, manifests, and our 265-cell audited report are publicly available on GitHub. Thank you very much for listening!"
+    n15 = (
+        "To conclude: across 29 years of Federal Reserve archives, separating how embargoed Greenbooks are used resolves our core question. "
+        "Retrieving five-year-old Greenbooks at inference time does not significantly improve five-day SPY accuracy or Sharpe, and no tested model delivers significant excess equity Sharpe over 2021 to 2026. "
+        "However, repurposing embargoed Greenbooks as a training-time privileged teacher in Shadow Greenbook delivers six out of six Holm-significant macro breakthroughs—reaching 0.909 AUROC on Fed Staff slowdowns, 81.7 percent accuracy on labor deterioration, positive 0.467 R-squared on unemployment changes, and halving 20-year SPY maximum drawdown—alongside triple retrieval MRR, zero leakage, and 97.5 percent citation traceability. "
+        "All code, fetchers, and our 336-check audited report are public on GitHub. Thank you very much for watching!"
     )
-    _set_notes(s12, n12)
-    add_script(12, "Conclusions & Thank You", n12, show_pip=False)
+    _set_notes(s15, n15)
+    add_script(15, "Conclusions & Thank You", n15, show_pip=False)
 
     prs.save(PPTX_OUT)
     with open(SCRIPTS_OUT, "w", encoding="utf-8") as fh:
         json.dump(scripts, fh, indent=2)
-    print(f"[PPTX] Saved 12-slide presentation -> {PPTX_OUT}")
-    print(f"[SCRIPTS] Saved 12 narration scripts -> {SCRIPTS_OUT}")
+    print(f"[PPTX] Saved 15-slide presentation -> {PPTX_OUT}")
+    print(f"[SCRIPTS] Saved 15 narration scripts -> {SCRIPTS_OUT}")
     return PPTX_OUT, scripts
 
 

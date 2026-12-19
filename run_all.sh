@@ -67,7 +67,7 @@ echo "=== [5/8] Master Unified Statistical Evaluator (v1.0.1) ==="
 echo "=== [6/8] Cloud & Local Reproducibility Manifests ==="
 "$PYTHON" scripts/build_reproducibility_manifest.py
 
-echo "=== [7/8] Regenerate 5 ACL Figures & Verified LaTeX Numbers ==="
+echo "=== [7/8] Regenerate 7 ACL & Presentation Figures & Verified LaTeX Numbers ==="
 "$PLOT_PYTHON" scripts/generate_artifacts.py
 
 echo "=== [8/8] Unit, Cleaning, Leakage, HAC & Cloud-Portability Tests ==="
