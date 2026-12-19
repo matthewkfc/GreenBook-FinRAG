@@ -44,6 +44,8 @@ env/
 
 # Local personal portrait photo and rendered presentation videos stay local (keep PPTX tracked)
 Photo*.jpg
+presentation/portrait_framed.png
 presentation/*.mp4
 presentation/frames/
 presentation/audio/
+presentation/segments/

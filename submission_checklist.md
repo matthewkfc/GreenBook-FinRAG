@@ -38,4 +38,4 @@ Track every COMP 4221 final submission requirement, peer-review audit resolution
 
 ### 5. Cloud Portability, Tests & Presentation
 - [x] **End-to-end cloud verification passing:** `RUN_ENV=cloud bash run_all.sh` passes all 22 unit tests, 5 figures, PDF compile, and 265/265 numeric report audit checks.
-- [ ] **PowerPoint deck & portrait narrated video:** Generating `presentation/GreenBook_FinRAG_Presentation.pptx` and `presentation/GreenBook_FinRAG_Presentation.mp4` next.
+- [x] **PowerPoint deck & portrait narrated video:** Built 12-slide widescreen HKUST-themed deck [`presentation/GreenBook_FinRAG_Presentation.pptx`](presentation/GreenBook_FinRAG_Presentation.pptx) (`1.2 MB`, embedded figures + speaker notes) and HD 1080p narrated presenter-portrait video `presentation/GreenBook_FinRAG_Presentation.mp4` (`1920×1080`, 30fps H.264, 48kHz stereo AAC, `12.3 min / 39.7 MB`, verified visually on extracted MP4 frames).

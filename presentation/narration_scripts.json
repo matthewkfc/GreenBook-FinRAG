@@ -1,0 +1,74 @@
+[
+  {
+    "slide": 1,
+    "title": "Title",
+    "narration": "Hello everyone! I am Matthew Cheng, presenting GreenBook-FinRAG on behalf of my teammates Cyril Cheng and Huahui Wu for HKUST COMP 4221. Our project audits a compelling question in financial NLP: does retrieving strictly time-gated Federal Reserve Greenbook forecasts improve an LLM's five-day SPY forecast after Beige Book releases? Across 28 to 29 years and 3,696 official Federal Reserve documents, we separate real NLP, retrieval, and attribution gains from honest null evidence on short-horizon trading Sharpe.",
+    "show_pip": false
+  },
+  {
+    "slide": 2,
+    "title": "Motivation",
+    "narration": "Financial RAG faces two serious pitfalls: look-ahead leakage, where models accidentally read future documents or returns, and conflating grounded citations with real trading alpha. Federal Reserve archives provide an exact natural testbed. The Beige Book is public two weeks before each FOMC meeting, whereas the Board staff Greenbook\u2014renamed Tealbook A in 2010\u2014is embargoed for five full calendar years. After our initial 4-year Llama 3 pilot yielded an underpowered null on 16 test events, we resisted tuning on test labels. Instead, we ran a label-free audit expanding from 4 years to 20 years, froze our 28-year v1.0.1 corpus of 447 documents, and finally pre-registered a v2.0 extension adding 2,770 district reports, 471 FOMC statements and minutes, and 8 brand-new 2026 Beige Books.",
+    "show_pip": true
+  },
+  {
+    "slide": 3,
+    "title": "Data & Cleaning",
+    "narration": "Before touching any test labels, we audited 50 years of Federal Reserve archives from 1970 to 2025. Because SPY begins in 1993 and electronic Beige Books become complete in 1997, our objective zero-OCR stopping rule froze the 28-year window from 1998 to 2025, comprising 224 Greenbooks and 223 Beige Books split chronologically with 41-day and 34-day non-overlapping gaps. Crucially, label-free inspection caught three real upstream bugs: 40 dual-date 1998 to 2002 Beige Book filenames, unclosed HTML paragraph tags, and vertical right-margin tab letters leaking into 80 of 85 Tealbook A PDFs, which our v1.0.1 cleaner reduced to zero of 447. Our core target is a single asset, SPY, measured open-to-open over five trading days with a plus-or-minus 1 percent flat band and 10 basis points round-trip cost.",
+    "show_pip": true
+  },
+  {
+    "slide": 4,
+    "title": "Time Gate & Audit",
+    "narration": "A core strength of our pipeline is strict dual time-gating. Every retrieved document must have both its public release date and its five-day outcome end date strictly prior to the query date. Across all 223 Beige Books with top-3 retrieval, an ungated baseline leaks 363 of 669 slots, or 54.3 percent. Our gated system leaks zero of 663 slots. Notice why gated has 663 slots instead of 669: our slot-accounting table shows that for the first three Beige Books of 1998, only zero, one, and two post-1993 Greenbooks had cleared the five-year embargo, leaving exactly 6 unfilled slots. On the right, our deterministic January 17, 2024 audit proves zero leakage: DualTrack-FT retrieves December 2018's Tealbook, released December 19, 2023 with outcome closed December 28, while strictly blocking every still-embargoed 2019 and 2020 Tealbook.",
+    "show_pip": true
+  },
+  {
+    "slide": 5,
+    "title": "Event Study & HAC",
+    "narration": "Why is five-day equity forecasting so difficult after Beige Book releases? Our descriptive 28-year event study across 223 releases explains the mechanism. Because macro time series are autocorrelated, naive i.i.d. p-values are anti-conservative\u2014so we report Bartlett-kernel Newey-West HAC with lag 4 and moving-block bootstraps. Beige Book FinBERT tone strongly mirrors already-public pre-release VIX at r equals minus 0.500\u2014attenuating from naive 10 to the minus 15 to a still-strong HAC p of 3.7 times 10 to the minus 4\u2014and 90-day Treasury yield changes at r equals plus 0.584. Any incremental tone is absorbed by the overnight gap, leaving statistically null five-day post-open drift at r equals plus 0.066. Meanwhile, across 183 matched FOMC cycles, internal Greenbooks use 2.3 times less hedging language than public Beige Books, and Greenbook-VIX correlation actually weakens to non-significance under HAC at p equals 0.095.",
+    "show_pip": true
+  },
+  {
+    "slide": 6,
+    "title": "Contrastive Retrieval",
+    "narration": "Next, we tested whether domain-specific contrastive learning solves the style gap and 256-token truncation between Beige Books and Greenbooks. We fine-tuned DualTrackBiEncoder on 159 pre-2018 training pairs using symmetric InfoNCE plus a macro-regime supervised contrastive objective over observable pre-query monetary policy regimes. Critically, all training and checkpoint selection used Train and Dev Benchmark 1A exclusively\u2014Benchmark 1B on 2021 to 2025 is strictly frozen evaluation only, preventing any test contamination. The retrieval gains are large and statistically significant: on Benchmark 1A, DualTrack-FT and Hybrid RRF more than triple MRR from 0.081 to 0.256 and 0.284 with p below 0.009. On strictly frozen Benchmark 1B, DualTrack-FT raises Greenbook Precision-at-3 to 0.542, significantly beating both frozen MiniLM and BM25.",
+    "show_pip": true
+  },
+  {
+    "slide": 7,
+    "title": "Main Results",
+    "narration": "Turning to our primary forecasting results across 40 held-out Beige Books from 2021 to 2025: despite strong retrieval gains, five-year-embargoed Greenbooks show no statistically significant evidence of improving Qwen2.5-7B over No-RAG. GreenBook-RAG DualTrack-FT scores 0.250 accuracy and minus 0.546 net Sharpe versus 0.275 and minus 0.520 for No-RAG, with Holm-adjusted p equal to 1.000. At n equals 40 and minimum detectable effect 1.25, this is an honest null, not proof of zero effect. In our secondary Source-Swap ablation, zero-embargo BeigeBook-RAG lifts Macro-F1 by plus 0.162 with BH-FDR p equals 0.049 and triples Down recall to 67 percent\u2014yet we treat it cautiously as borderline because Holm p is 0.096 and net Sharpe minus 0.002 still trails Always Up at plus 0.169. Moreover, expanding from 20 to 28 years flipped an apparent 20-year supervised Greenbook edge from 0.500 down to 0.325, underscoring why multi-window reporting matters.",
+    "show_pip": true
+  },
+  {
+    "slide": 8,
+    "title": "Rationale Audit",
+    "narration": "Following TA feedback, we evaluate rationales separately from forecasting across three distinct layers: Layer 1 retrieved-ID traceability, Layer 2 date and leakage compliance, and Layer 3 automated grounding heuristics. Across all 200 Qwen2.5-7B outputs, JSON validity is 100 percent, future dates are zero percent, and retrieval lifts ID traceability to 87.5 through 97.5 percent\u2014noting clearly that No-RAG's zero percent is structural without context. Crucially, traceability does not equal semantic faithfulness. Our qualitative audit caught subtle prefix-swap and self-attribution slips\u2014such as Qwen2.5 writing BB instead of GB for a 2016 Greenbook\u2014alongside legacy Llama 3 fabricating a 2019 Greenbook date out of thin air. And we honestly disclose that legacy human 0-to-2 scores used a single rater without inter-rater kappa.",
+    "show_pip": true
+  },
+  {
+    "slide": 9,
+    "title": "12-District v2.0 Extension",
+    "narration": "To push beyond National Summaries without p-hacking, we pre-registered a v2.0 multi-document extension adding 2,770 individual 12-district Beige Book reports from the Minneapolis Fed, 471 FOMC policy statements and minutes with verified 19-to-58-day release lags, and 8 completely unseen 2026 Beige Books. Panel A confirms real regional heterogeneity across 1998 to 2020: financial and technology centers\u2014Boston, New York, and San Francisco\u2014carry the strongest positive multivariate weights, while Philadelphia and Chicago are negative. Across our 16-year pre-test walk-forward from 2005 to 2020, adding districts, Board of Governors text, and time-gated RAG lifts Net Sharpe monotonically from minus 0.149 up to plus 0.306, significantly beating historical reversal. Yet frozen out-of-sample testing remains refreshingly honest: the model does not carry its Sharpe edge into 2021 to 2025, and while Board-of-Governors, Logistic, and Qwen2.5 District-BoG-RAG preserve capital in the pristine 2026 down-market\u2014where Always Up falls minus 1.494\u2014combined 2021 to 2026 excess Sharpe remains statistically null.",
+    "show_pip": true
+  },
+  {
+    "slide": 10,
+    "title": "Cloud & Reproducibility",
+    "narration": "On the engineering side, we migrated the entire codebase from hardcoded Apple MPS and Ollama defaults to a cloud-portable Google Cloud Vertex AI design. Under RUN_ENV equals cloud, our runtime strictly resolves CUDA to CPU and routes LLM inference to OpenAI-compatible vLLM endpoints. We honestly report zero actual GCP spend because gcloud was unprovisioned locally, with an estimated Spot L4 cost of 48 cents per full run. We also explicitly disclose upgrading from unpinned Llama 3 to pinned Qwen2.5-7B for SHA-256 reproducibility and 100 percent valid JSON, while keeping legacy Llama 3 side by side. Finally, our public GitHub repository ships a one-command corpus fetcher, 22 passing unit tests, and a 265-assertion automated report verifier confirming every single cell and prose figure in our 9-page ACL PDF matches our JSON outputs.",
+    "show_pip": true
+  },
+  {
+    "slide": 11,
+    "title": "Limitations & Team",
+    "narration": "Before concluding, we highlight four honest limitations. First, even after expanding to 40 held-out events plus 8 pristine 2026 releases, statistical power remains modest with a Sharpe minimum detectable effect of 1.25, and we transparently disclose our post-null expansion and second-stage test reuse. Second, five-year-embargoed Greenbooks predate 2020 and open LLM weights may retain pre-2024 macro memory, though held identical across RAG and No-RAG. Third, our automated rationale audits measure traceability and heuristics rather than multi-rater human semantic entailment. Fourth, our 10-basis-point cost omits short-borrow fees, and this work is strictly for academic NLP evaluation. Finally, our team contributions are cleanly reconciled across Matthew Cheng, Huahui Wu, and Cyril Cheng across all code, docs, and report files.",
+    "show_pip": true
+  },
+  {
+    "slide": 12,
+    "title": "Conclusions & Thank You",
+    "narration": "To summarize our 28-to-29-year investigation: strict temporal gating removes 54.3 percent look-ahead leakage, contrastive domain training significantly improves cross-document and frozen macro-regime retrieval, Newey-West HAC confirms public Beige Books mirror already-priced macro state with 2.3 times more hedging than Greenbooks, and RAG raises citation traceability to 97.5 percent. At the same time, five-year-embargoed Greenbooks do not significantly improve five-day SPY accuracy or Sharpe, secondary Source-Swap Macro-F1 gains remain borderline under Holm correction, and no tested architecture\u2014including our 12-district and Board-of-Governors extension\u2014delivers statistically significant out-of-sample excess Sharpe across 2021 to 2026. All code, data fetchers, manifests, and our 265-cell audited report are publicly available on GitHub. Thank you very much for listening!",
+    "show_pip": false
+  }
+]
