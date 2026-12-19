@@ -346,8 +346,8 @@ def build_deck() -> Tuple[str, List[Dict[str, Any]]]:
 
     _add_textbox(
         s1, 0.65, 1.15, 8.30, 2.38,
-        "No Evidence That Inference-Time Greenbook RAG Improves SPY Sharpe—Use Greenbooks as a Training-Time Teacher Instead",
-        font_size=27.5, bold=True, color=WHITE, font_name=FONT_HEAD, line_spacing=1.12,
+        "Shadow Greenbook: Turning Embargoed Federal Reserve Forecasts from Stale RAG into a Privileged Teacher for Macro Nowcasting",
+        font_size=26.5, bold=True, color=WHITE, font_name=FONT_HEAD, line_spacing=1.14,
     )
     _add_textbox(
         s1, 0.65, 3.60, 8.20, 0.85,
@@ -364,9 +364,9 @@ def build_deck() -> Tuple[str, List[Dict[str, Any]]]:
     )
     _add_rect(s1, 0.65, 5.90, 8.15, 0.96, fill_color=RGBColor(0x0E, 0x28, 0x4A), line_color=RGBColor(0x33, 0x55, 0x7A), line_pt=0.9, rounded=True)
     _add_textbox(
-        s1, 0.82, 5.98, 7.85, 0.82,
-        "Public Code & Data Fetcher:  https://github.com/matthewkfc/GreenBook-FinRAG\n3,696 Official Fed Docs + 183 Philly Fed Greenbooks (1993–2026)  •  353/353 Report Audit Passed",
-        font_size=11.2, color=RGBColor(0xE2, 0xE8, 0xF0), line_spacing=1.38,
+        s1, 0.82, 5.95, 7.85, 0.88,
+        "Public Code:  https://github.com/matthewkfc/GreenBook-FinRAG\nVideo:  https://drive.google.com/drive/folders/1mZEBH5huXNV2Byf_ruH3XNjfdvUiezVS?usp=sharing\n3,696 Official Fed Docs + 183 Philly Fed Greenbooks (1993–2026)  •  354/354 Report Audit Passed",
+        font_size=10.0, color=RGBColor(0xE2, 0xE8, 0xF0), line_spacing=1.28,
     )
 
     s1.shapes.add_picture(portrait_png, Inches(9.78), Inches(1.12), width=Inches(3.02), height=Inches(3.38))

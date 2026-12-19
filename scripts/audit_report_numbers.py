@@ -414,7 +414,8 @@ def run_full_audit() -> Dict[str, Any]:
     check_guard("Zero 'proves no improvement'", "proves no improvement" not in pdf_full_norm.lower(), "must never claim proves no improvement")
     check_guard("Zero '100x' hype wording", "100x" not in pdf_full_norm.lower(), "must not include 100x wording")
     check_guard("Public GitHub URL embedded", "https://github.com/matthewkfc/GreenBook-FinRAG" in pdf_full_norm, "GitHub URL present")
-    check_guard("Video link or placeholder embedded", ("VIDEO_LINK_PLACEHOLDER" in pdf_full_norm or "youtu" in pdf_full_norm.lower()), "Video link/placeholder present")
+    check_guard("Real Google Drive video URL embedded", "https://drive.google.com/drive/folders/1mZEBH5huXNV2Byf_ruH3XNjfdvUiezVS" in pdf_full_norm, "Google Drive video URL present")
+    check_guard("Zero VIDEO_LINK_PLACEHOLDER remaining", "VIDEO_LINK_PLACEHOLDER" not in pdf_full_norm and "VIDEO_LINK_PLACEHOLDER" not in tex_norm, "No placeholder left")
     check_guard("Benchmark 1B frozen-eval purity disclosed", ("frozen" in pdf_full_norm.lower() and "1B" in pdf_full_norm), "1B frozen evaluation disclosed")
     check_guard("Qwen2.5 vs Llama 3 deviation disclosed", ("Qwen2.5" in pdf_full_norm and "Llama" in pdf_full_norm and "deviation" in pdf_full_norm.lower()), "Proposal deviation disclosed")
 

@@ -47,7 +47,7 @@ Triggered by the underpowered null result in the initial 4-year `Llama 3` study 
 
 ## 4. Remaining Blocking TODOs & Risks
 
-1. **Video presentation link (`VIDEO_LINK_PLACEHOLDER`):** Upload the locally rendered narrated presentation video (`presentation/GreenBook_FinRAG_Presentation.mp4`), replace `VIDEO_LINK_PLACEHOLDER` in `report/final_report.tex` (Page 1 & Appendix Table 8) and `README.md`, recompile `report/final_report.pdf`, and re-run `python scripts/audit_report_numbers.py`.
+1. **Video presentation link (RESOLVED):** Uploaded and embedded in `report/final_report.tex` (Page 1 & Appendix Table 10), `report/final_report.pdf`, and `README.md`: <https://drive.google.com/drive/folders/1mZEBH5huXNV2Byf_ruH3XNjfdvUiezVS?usp=sharing> (`Photo - CHENG Kam Fung(20872502).jpg` and raw `.mp4` remain strictly git-ignored).
 2. **GitHub repository visibility:** Verified **PUBLIC** (`https://github.com/matthewkfc/GreenBook-FinRAG`) with `scripts/fetch_corpus.py` and SHA-256 manifests committed.
 3. **Live GCP Vertex AI submission & measured cloud billing:** Run `GCP_PROJECT_ID=<id> bash cloud/setup_gcp.sh && bash cloud/submit_training.sh` in a provisioned GCP project if live cloud billing logs and container image digests are desired.
 4. **Optional dual-rater human faithfulness study:** Legacy 4y human scores (`1.84 vs 1.19`) reflect one rater; the 200 `Qwen2.5-7B` calls use automated 3-layer checks + qualitative inspection. Running two independent human annotators with Appendix B's strict 0–2 rubric would yield Cohen's $\kappa$.

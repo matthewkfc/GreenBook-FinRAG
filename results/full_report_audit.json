@@ -1,6 +1,6 @@
 {
-  "total_checks": 353,
-  "passed": 353,
+  "total_checks": 354,
+  "passed": 354,
   "failed": 0,
   "pdf_pages_total": 9,
   "main_body_pages": 6,
@@ -2809,8 +2809,16 @@
     },
     {
       "category": "IntegrityGuard",
-      "label": "Video link or placeholder embedded",
-      "expected": "Video link/placeholder present",
+      "label": "Real Google Drive video URL embedded",
+      "expected": "Google Drive video URL present",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Zero VIDEO_LINK_PLACEHOLDER remaining",
+      "expected": "No placeholder left",
       "in_tex": true,
       "in_pdf": true,
       "passed": true

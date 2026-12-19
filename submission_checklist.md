@@ -4,9 +4,9 @@ Track every COMP 4221 final submission requirement, peer-review audit resolution
 
 ---
 
-## Remaining Blocking TODOs
+## Submission Status & Optional Enhancements
 
-- [ ] **Upload final presentation video & replace `VIDEO_LINK_PLACEHOLDER`:** Narrated 15-slide TED-Talk + presenter portrait video is rendered locally at `presentation/GreenBook_FinRAG_Presentation.mp4` (`1920×1080`, `30 fps`, `H.264/AAC 48 kHz`, `18.29 min`, `58.71 MB`, voiced with Microsoft `en-US-AndrewMultilingualNeural` dynamic fast/slow TED-Talk cadence from `presentation/TED_TALK_SCRIPT.md` + `presentation/GreenBook_FinRAG_Presentation.pptx` + `Photo - CHENG Kam Fung(20872502).jpg`). Upload to YouTube (Unlisted) / Google Drive / HKUST Panopto, replace `VIDEO_LINK_PLACEHOLDER` in [`report/final_report.tex`](report/final_report.tex) (Page 1 & Appendix Table 10) and [`README.md`](README.md), recompile `report/final_report.pdf`, and re-run `python scripts/audit_report_numbers.py`.
+- [x] **Final presentation video uploaded & embedded (ZERO placeholders remaining):** Narrated 15-slide TED-Talk + presenter portrait video is uploaded and embedded verbatim on Page 1 & Appendix Table 10 of [`report/final_report.pdf`](report/final_report.pdf) and in [`README.md`](README.md): <https://drive.google.com/drive/folders/1mZEBH5huXNV2Byf_ruH3XNjfdvUiezVS?usp=sharing>. Personal portrait (`Photo - CHENG Kam Fung(20872502).jpg`) and `.mp4` remain strictly git-ignored (never committed or pushed).
 - [ ] **Optional live GCP Vertex AI execution & measured billing:** `gcloud` CLI was unprovisioned locally, so **live GCP was not executed (actual billed GCP spend = `$0.00`)**; all reported empirical results executed locally on Apple M1 Max while cloud portability (`cloud/`, `RUN_ENV=cloud` `cuda→cpu` + vLLM) is verified via unit tests and documented transparently (`$0.48` estimated Spot cost/run).
 
 ---
