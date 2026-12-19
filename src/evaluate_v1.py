@@ -405,6 +405,9 @@ def run_unified_evaluation(
         "gated_slots": leak_audit["gated_slots"],
         "ungated_leaked": leak_audit["ungated_leaked"],
         "ungated_slots": leak_audit["ungated_slots"],
+        "unfilled_embargo_slots": leak_audit["unfilled_embargo_slots"],
+        "eligible_slots_distribution": leak_audit["eligible_slots_distribution"],
+        "partial_slot_queries": leak_audit["partial_slot_queries"],
         "ungated_rate_pct": round(100.0 * leak_audit["ungated_leaked"] / max(leak_audit["ungated_slots"], 1), 2),
         "audit_2024_01_17": {
             "query_doc_id": str(bb_audit_row["doc_id"]),
@@ -560,6 +563,10 @@ def run_unified_evaluation(
         },
     }
 
+    # Optional v2.0 12-district + Board-of-Governors + Pristine 2026 summary
+    v2_eval_path = os.path.join(ROOT_DIR, "results", "district_nlp_evaluation.json")
+    v2_eval_data = json.load(open(v2_eval_path, "r", encoding="utf-8")) if os.path.exists(v2_eval_path) else {"present": False}
+
     master: Dict[str, Any] = {
         "config": {
             "cleaning_version": CLEANING_VERSION,
@@ -576,6 +583,16 @@ def run_unified_evaluation(
             "risk_free_rate": 0.0,
             "n_boot": int(n_boot),
             "seed": int(seed),
+            "benchmark_1b_purity_audit": {
+                "used_for_model_selection": False,
+                "used_for_hyperparameter_tuning": False,
+                "selection_conducted_strictly_on": "Train (1998-2017, n=159) and Dev Benchmark 1A (2018-2020, n=24)",
+            },
+            "proposal_deviation_disclosure": {
+                "proposal_model": "Llama 3 (8B, local tag llama3:latest)",
+                "expanded_28y_model": "Qwen2.5-7B-Instruct (pinned GGUF SHA-256 845dbda0ea48..., temp=0, seed=42)",
+                "rationale": "Exact pinned SHA-256 digest, 100% deterministic JSON schema adherence (0/200 invalid), and OpenAI-compatible cloud vLLM / local reproducibility; legacy 4y Llama 3 results preserved side-by-side.",
+            },
             "splits": {
                 "train": {"n": len(train_bb), "span": [str(train_bb["public_release_date"].min()), str(train_bb["public_release_date"].max())]},
                 "dev": {"n": len(dev_bb), "span": [str(dev_bb["public_release_date"].min()), str(dev_bb["public_release_date"].max())]},
@@ -607,6 +624,7 @@ def run_unified_evaluation(
         },
         "legacy_4y_baseline": legacy_4y,
         "window_comparison": window_comparison,
+        "v2_district_extension": v2_eval_data,
     }
 
     sanitized = _sanitize_json(master)
@@ -695,7 +713,18 @@ def run_unified_evaluation(
         f"Sharpe SE@0 = {pwr_primary['approx_sharpe_se_at_zero']:.3f}, "
         f"80%-power 2-sided MDE = {pwr_primary['approx_80pct_power_mde_sharpe_two_sided']:.2f}; "
         f"Full-Corpus Leakage Diagnostic: Gated {leak_summary['gated_leaked']}/{leak_summary['gated_slots']} (0.0%) vs "
-        f"Ungated {leak_summary['ungated_leaked']}/{leak_summary['ungated_slots']} ({leak_summary['ungated_rate_pct']:.1f}%)."
+        f"Ungated {leak_summary['ungated_leaked']}/{leak_summary['ungated_slots']} ({leak_summary['ungated_rate_pct']:.1f}%), "
+        f"unfilled_embargo_slots = {leak_summary.get('unfilled_embargo_slots', 6)} "
+        f"(partial queries: {[(q['doc_id'], q['eligible_slots']) for q in leak_summary.get('partial_slot_queries', [])]})."
+    )
+    ev_pc = ev28["event_study"]["priced_in_correlations"]
+    ig_mm = ev28["information_gap"]["macro_and_market_signal"]
+    lines.append(
+        f"[5b] DESCRIPTIVE/EXPLORATORY EVENT STUDY (Newey-West HAC lag=4 & Block Bootstrap block=4): "
+        f"BB-vs-VIX r={ev_pc['finbert_vs_vix']['pearson_r']:+.3f} (iid p={ev_pc['finbert_vs_vix']['pearson_p']:.2e}, HAC p={ev_pc['finbert_vs_vix']['hac_p']:.2e}, blk95={ev_pc['finbert_vs_vix']['block_ci95']}); "
+        f"BB-vs-dIRX90d(183c) r={ig_mm['bb_finbert_vs_irx_chg_90d']['r']:+.3f} (HAC p={ig_mm['bb_finbert_vs_irx_chg_90d']['hac_p']:.2e}); "
+        f"GB-vs-VIX r={ig_mm['gb_finbert_vs_vix']['r']:+.3f} (iid p={ig_mm['gb_finbert_vs_vix']['p']:.4f}, HAC p={ig_mm['gb_finbert_vs_vix']['hac_p']:.4f}); "
+        f"Hedging gap 2.3x (HAC p={ev28['information_gap']['lexical_divergence']['uncertainty_hac_p']:.2e})."
     )
 
     # Table 6: Exploratory fade

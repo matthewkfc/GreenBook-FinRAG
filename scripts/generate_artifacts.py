@@ -377,14 +377,14 @@ def make_fig4_event_study(metrics: dict) -> None:
     w = 0.36
     ax2.bar(x2 - w / 2, bb_vals, w, color="#D95F02", alpha=0.88, label=f"Beige Book (public, n={ev['n_events']})")
     ax2.bar(x2 + w / 2, gb_vals, w, color="#0B3C5D", alpha=0.88, label=f"Greenbook (internal, n={ig['n_paired_cycles']})")
-    # Annotate exact signed r & significance
+    # Annotate exact signed r & Newey-West HAC (lag=4) significance (Item 6: autocorrelation-robust)
     bb_signs = [mm["bb_finbert_vs_vix"]["r"], mm["bb_finbert_vs_irx_chg_90d"]["r"], pc["finbert_vs_overnight_gap"]["pearson_r"], pc["finbert_vs_post_release_5d_drift"]["pearson_r"]]
-    bb_ps = [mm["bb_finbert_vs_vix"]["p"], mm["bb_finbert_vs_irx_chg_90d"]["p"], pc["finbert_vs_overnight_gap"]["pearson_p"], pc["finbert_vs_post_release_5d_drift"]["pearson_p"]]
+    bb_ps = [mm["bb_finbert_vs_vix"].get("hac_p", mm["bb_finbert_vs_vix"]["p"]), mm["bb_finbert_vs_irx_chg_90d"].get("hac_p", mm["bb_finbert_vs_irx_chg_90d"]["p"]), pc["finbert_vs_overnight_gap"].get("hac_p", pc["finbert_vs_overnight_gap"]["pearson_p"]), pc["finbert_vs_post_release_5d_drift"].get("hac_p", pc["finbert_vs_post_release_5d_drift"]["pearson_p"])]
     for i, (r, p) in enumerate(zip(bb_signs, bb_ps)):
         star = "***" if p < 0.001 else ("**" if p < 0.01 else ("*" if p < 0.05 else "ns"))
         ax2.text(i - w / 2, abs(r) + 0.015, f"{r:+.2f}\n({star})", ha="center", va="bottom", fontsize=5.9, color="#B34700")
     gb_signs = [mm["gb_finbert_vs_vix"]["r"], mm["gb_finbert_vs_irx_chg_90d"]["r"], None, mm["gb_finbert_vs_fomc_5d_spy"]["r"]]
-    gb_ps = [mm["gb_finbert_vs_vix"]["p"], mm["gb_finbert_vs_irx_chg_90d"]["p"], None, mm["gb_finbert_vs_fomc_5d_spy"]["p"]]
+    gb_ps = [mm["gb_finbert_vs_vix"].get("hac_p", mm["gb_finbert_vs_vix"]["p"]), mm["gb_finbert_vs_irx_chg_90d"].get("hac_p", mm["gb_finbert_vs_irx_chg_90d"]["p"]), None, mm["gb_finbert_vs_fomc_5d_spy"].get("hac_p", mm["gb_finbert_vs_fomc_5d_spy"]["p"])]
     for i, (r, p) in enumerate(zip(gb_signs, gb_ps)):
         if r is None:
             ax2.text(i + w / 2, 0.02, "n/a", ha="center", va="bottom", fontsize=5.8, color="#6C757D")
@@ -395,14 +395,81 @@ def make_fig4_event_study(metrics: dict) -> None:
     ax2.set_xticks(x2)
     ax2.set_xticklabels(bar_labels, fontsize=6.8)
     ax2.set_ylim(0, 0.74)
-    ax2.set_ylabel("|Pearson r| (Signed Value Above)")
-    ax2.set_title(f"(b) Priced-In Macro Sync vs. 5d Drift ({ig['n_paired_cycles']} Cycles)")
+    ax2.set_ylabel("|Pearson r| (HAC lag=4 stars)")
+    ax2.set_title(f"(b) Descriptive Macro Sync vs. 5d Drift (HAC)")
     ax2.grid(axis="y", ls=":", alpha=0.45)
     ax2.legend(loc="upper right", fontsize=6.1, frameon=True)
 
     plt.tight_layout(w_pad=1.1)
     fig.savefig(os.path.join(FIG_DIR, "fig4_event_study_infogap.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(FIG_DIR, "fig4_event_study_infogap.png"), bbox_inches="tight", dpi=240)
+    plt.close(fig)
+
+
+def make_fig5_district_v2(metrics: dict) -> None:
+    """Figure 5: v2.0 12-District Learned Pre-Test Weights (1998-2020) & Multi-Period Ablation Sharpe."""
+    v2 = metrics.get("v2_district_extension", {})
+    if not v2 or "pretest_district_weights" not in v2:
+        return
+    dw = pd.DataFrame(v2["pretest_district_weights"]["districts"]).sort_values("ridge_weight_tone_bps", ascending=True)
+    ev = v2["evaluation_by_split"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.8, 2.75), gridspec_kw={"width_ratios": [1.02, 1.15]})
+
+    # Panel (a): 12-District Multivariate Ridge Weights (strictly pre-test 1998-2020, n=183)
+    y_pos = np.arange(len(dw))
+    vals = dw["ridge_weight_tone_bps"].values
+    cols = ["#0B3C5D" if "Core" in g else "#8DA0CB" for g in dw["group"].values]
+    ax1.barh(y_pos, vals, color=cols, alpha=0.90, height=0.68)
+    ax1.axvline(0.0, color="#212529", lw=0.85, ls="--")
+    for y, v in zip(y_pos, vals):
+        ha = "left" if v >= 0 else "right"
+        off = 0.45 if v >= 0 else -0.45
+        ax1.text(v + off, y, f"{v:+.1f}", va="center", ha=ha, fontsize=6.2, color="#212529")
+    ax1.set_yticks(y_pos)
+    ax1.set_yticklabels(dw["district_name"].values, fontsize=7.0)
+    ax1.set_xlim(-14.5, 18.0)
+    ax1.set_xlabel("Standardized Ridge Weight (bps per 1 SD Tone)")
+    ax1.set_title("(a) 12-District Pre-Test Weights (1998–2020)")
+    ax1.grid(axis="x", ls=":", alpha=0.45)
+    from matplotlib.patches import Patch
+    ax1.legend(
+        handles=[Patch(fc="#0B3C5D", label="Core Fin/Tech/Ind"), Patch(fc="#8DA0CB", label="Peripheral (7 dist.)")],
+        loc="lower right", fontsize=6.0, frameon=True, framealpha=0.92,
+    )
+
+    # Panel (b): v2.0 Ablation Progression across Pre-Test WF (2005-2020), Test (2021-2025), and Pristine 2026
+    sys_order = [
+        ("Always Up", "Always Up (Buy & Hold)"),
+        ("A1: NatSum", "A1_NatSum_Only (Frozen Arch)"),
+        ("A2: +12-Dist", "A2_12District_Weighted (Frozen Arch)"),
+        ("A3: +BoG", "A3_12District_BoG (Frozen Arch)"),
+        ("v2 Primary", "Primary_v2_District_BoG_RAG"),
+        ("v2 LogReg", "Secondary_v2_ExpectedReturn_Model"),
+    ]
+    x2 = np.arange(len(sys_order))
+    bw = 0.26
+    wf_sh = [ev["wf_2005_2020"][k]["sharpe_net"] for _, k in sys_order]
+    te_sh = [ev["test_2021_2025"][k]["sharpe_net"] for _, k in sys_order]
+    p26_sh = [ev["pristine_2026"][k]["sharpe_net"] for _, k in sys_order]
+
+    ax2.bar(x2 - bw, wf_sh, bw, color="#1B7837", alpha=0.88, label="Pre-Test WF 2005–20 (n=128)")
+    ax2.bar(x2, te_sh, bw, color="#2B8CBE", alpha=0.88, label="2nd-Stage Test 2021–25 (n=40)")
+    ax2.bar(x2 + bw, p26_sh, bw, color="#D95F02", alpha=0.85, label="Pristine 2026 Holdout (n=8)")
+    ax2.axhline(0.0, color="#212529", lw=0.85, ls="--")
+    for i, (w_v, t_v) in enumerate(zip(wf_sh, te_sh)):
+        ax2.text(i - bw, w_v + (0.06 if w_v >= 0 else -0.18), f"{w_v:+.2f}", ha="center", va="bottom" if w_v >= 0 else "top", fontsize=5.5, color="#1B7837", fontweight="bold")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels([lbl for lbl, _ in sys_order], fontsize=6.4, rotation=16, ha="right")
+    ax2.set_ylim(-2.18, 1.25)
+    ax2.set_ylabel("Annualized Net Sharpe (10 bps)")
+    ax2.set_title("(b) v2.0 Progression: Pre-Test vs. OOS")
+    ax2.grid(axis="y", ls=":", alpha=0.45)
+    ax2.legend(loc="upper left", fontsize=5.8, frameon=True, framealpha=0.95)
+
+    plt.tight_layout(w_pad=1.0)
+    fig.savefig(os.path.join(FIG_DIR, "fig5_district_weights_and_v2.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(FIG_DIR, "fig5_district_weights_and_v2.png"), bbox_inches="tight", dpi=240)
     plt.close(fig)
 
 
@@ -461,8 +528,9 @@ def main() -> None:
     make_fig2_heldout_ci(metrics)
     make_fig3_retrieval(metrics)
     make_fig4_event_study(metrics)
+    make_fig5_district_v2(metrics)
     export_verified_summary(metrics)
-    print(f"Generated 4 ACL figures in {FIG_DIR} and verified numbers in {TABLE_DIR}.")
+    print(f"Generated 5 ACL figures in {FIG_DIR} and verified numbers in {TABLE_DIR}.")
 
 
 if __name__ == "__main__":

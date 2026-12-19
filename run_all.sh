@@ -67,15 +67,17 @@ echo "=== [5/8] Master Unified Statistical Evaluator (v1.0.1) ==="
 echo "=== [6/8] Cloud & Local Reproducibility Manifests ==="
 "$PYTHON" scripts/build_reproducibility_manifest.py
 
-echo "=== [7/8] Regenerate 4 ACL Figures & Verified LaTeX Numbers ==="
+echo "=== [7/8] Regenerate 5 ACL Figures & Verified LaTeX Numbers ==="
 "$PLOT_PYTHON" scripts/generate_artifacts.py
 
-echo "=== [8/8] Unit, Cleaning, Leakage & Cloud-Portability Tests ==="
+echo "=== [8/8] Unit, Cleaning, Leakage, HAC & Cloud-Portability Tests ==="
 "$PYTHON" -m unittest discover -s tests -v
 
 if command -v tectonic >/dev/null 2>&1 && [[ -f report/final_report.tex ]]; then
-  echo "=== [Bonus] Compiling report/final_report.pdf with tectonic ==="
+  echo "=== [Bonus 1/2] Compiling report/final_report.pdf with tectonic ==="
   (cd report && tectonic final_report.tex)
+  echo "=== [Bonus 2/2] Full-Table & Full-Text Numeric Audit (scripts/audit_report_numbers.py) ==="
+  "$PYTHON" scripts/audit_report_numbers.py
 fi
 
 echo "=== ALL PIPELINE STEPS COMPLETED SUCCESSFULLY (RUN_ENV=${RUN_ENV}) ==="

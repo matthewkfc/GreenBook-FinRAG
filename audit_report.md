@@ -21,7 +21,21 @@ Triggered by the underpowered null result in the initial 4-year `Llama 3` study 
 
 ---
 
-## 2. Cloud Migration & Codebase Hygiene Summary
+## 2. Peer-Review Audit Resolutions (Items 3–8) & Pre-Registered `v2.0` Extension
+
+| Audit Item | Resolution Implemented | Verification |
+| :--- | :--- | :--- |
+| **Item 3: 28y expansion, test reuse, 1B purity, Qwen2.5 deviation** | Added explicit post-null expansion & researcher-degree-of-freedom disclosures, stopping rule, and side-by-side `4y/20y/28y` Table 2 in the **main body**; explicitly verified Benchmark 1B is **strictly frozen evaluation only** (zero model/hyperparam selection); explicitly documented `Qwen2.5-7B` vs proposal `Llama 3` deviation (pinned SHA-256 `845dbda0...`, `0/200` invalid JSON, cloud vLLM parity) with legacy `Llama 3` kept side-by-side. | `scripts/audit_report_numbers.py` + `results/evaluation_metrics.json` |
+| **Item 4: Source-Swap non-overclaiming** | Headlined primary Greenbook FinRAG vs No-RAG null (`Acc 0.250 vs 0.275`, `Sharpe -0.546 vs -0.520`, `Holm p_H=1.000`); explicitly demoted Source-Swap `BeigeBook-RAG` to **secondary / borderline** (`p_BH=0.049`, **Holm non-significant `p_H=0.096`**, Sharpe `-0.002` < Always Up `+0.169`). | Title, Abstract, Section 5.3, Table 1 |
+| **Item 5: Leakage denominator `0/663` vs `363/669`** | Upgraded `src/leakage_test.py` (`leakage_slot_counts()`) with `unfilled_embargo_slots=6`, `eligible_slots_distribution`, and `partial_slot_queries` (`BB_1998_01_21`: 0, `BB_1998_03_18`: 1, `BB_1998_05_06`: 2, remaining 220×3 = 660 → `663` + `6` = `669`); documented in main body + Appendix Table 6. | `tests/test_pipeline.py` (`test_v1_full_corpus_leakage_diagnostic`) |
+| **Item 6: Event-study autocorrelation** | Added Bartlett-kernel **Newey–West HAC (`lag=4`)** (verified to 8 decimals vs `statsmodels`) and **moving-block bootstrap (`block=4`, 10,000 resamples)** to `src/event_study.py`, Figure 4, and main body; explicitly labeled event study & `2.3×` hedging gap **descriptive/exploratory** (showing `GB-vs-VIX` weakens from naive `p=0.0026` to non-significant `p_HAC=0.095`). | `tests/test_pipeline.py` (`test_hac_and_block_bootstrap_event_study`) |
+| **Item 7: Citation traceability ≠ semantic faithfulness** | Preserved explicit 3-layer separation (L1 traceability `95.0–97.5%`, L2 date compliance `0%` future, L3 automated heuristic `0–2.5%`), structural `0%` No-RAG caveat, and legacy 4y single-rater (no $\kappa$) disclosure. | Table 4, Section 6, Section 7 |
+| **Item 8: Full-report numeric audit & GitHub fetcher** | Built `scripts/audit_report_numbers.py` auditing **265 exact table cells, prose numbers, and PDF integrity guards** across `final_report.tex` and `final_report.pdf`; created `scripts/fetch_corpus.py` + SHA-256 verification for external reproduction of git-ignored Fed archives. | `RUN_ENV=cloud bash run_all.sh` (265/265 pass) |
+| **Pre-Registered `v2.0` Extension (12 Districts + BoG + Pristine 2026)** | Pre-registered in `docs/PREREGISTERED_DISTRICT_PROTOCOL.md` before scoring; ingested & FinBERT-scored `2,770/2,772` 12-district Beige Books + `471` FOMC Statements/Minutes (fixing a 39-row `2021–2026` Minutes release-date parser bleed and asserting lag $\in[19\text{d},58\text{d}]$) + `8` **100% pristine `2026` Beige Books**; evaluated 436 pre-test configs strictly on `2005–2020` WF + `2018–2020` Dev, froze once, and scored honestly on `2021–2025` (second-stage) & pristine `2026`. | `results/district_nlp_evaluation.json` + Table 3 + Figure 5 |
+
+---
+
+## 3. Cloud Migration & Codebase Hygiene Summary
 
 - **Google Cloud Infrastructure (`cloud/`):** Created `Dockerfile`, `requirements-cloud.txt`, `gcs_paths.yaml`, `setup_gcp.sh`, `submit_training.sh`, and `budget_guard.md` targeting Vertex AI Custom Training (Spot NVIDIA L4/T4) with GCE Deep Learning VM fallback.
 - **Unified Runtime Resolver (`src/runtime.py`):** Removed all hardcoded `torch.device("mps")` calls from `src/event_study.py`, `src/retrieval_train.py`, `src/forecast_models.py`, `src/llm_experiments.py`, `src/rag_pipeline.py`, and `src/baselines.py`. Under `RUN_ENV=cloud`, device strictly resolves `cuda -> cpu` (never MPS) and LLM calls route to OpenAI-compatible vLLM/Vertex endpoints (never local Ollama).
@@ -30,9 +44,9 @@ Triggered by the underpowered null result in the initial 4-year `Llama 3` study 
 
 ---
 
-## 3. Remaining Blocking TODOs & Risks
+## 4. Remaining Blocking TODOs & Risks
 
-1. **Video presentation link (`VIDEO_LINK_PLACEHOLDER`):** Replace placeholder in `report/final_report.tex` (title block + Appendix Table 7) and `README.md` once slides and video recording are finalized, then recompile `report/final_report.pdf`.
-2. **GitHub repository visibility:** `https://github.com/matthewkfc/GreenBook-FinRAG` is currently private (`isPrivate: true`); make it public or grant TA/instructor access before submission.
+1. **Video presentation link (`VIDEO_LINK_PLACEHOLDER`):** Upload the locally rendered narrated presentation video (`presentation/GreenBook_FinRAG_Presentation.mp4`), replace `VIDEO_LINK_PLACEHOLDER` in `report/final_report.tex` (Page 1 & Appendix Table 8) and `README.md`, recompile `report/final_report.pdf`, and re-run `python scripts/audit_report_numbers.py`.
+2. **GitHub repository visibility:** Verified **PUBLIC** (`https://github.com/matthewkfc/GreenBook-FinRAG`) with `scripts/fetch_corpus.py` and SHA-256 manifests committed.
 3. **Live GCP Vertex AI submission & measured cloud billing:** Run `GCP_PROJECT_ID=<id> bash cloud/setup_gcp.sh && bash cloud/submit_training.sh` in a provisioned GCP project if live cloud billing logs and container image digests are desired.
-4. **Optional dual-rater human faithfulness study:** Legacy 4y human scores (`1.84 vs 1.19`) reflect one rater; the 200 `Qwen2.5-7B` calls use automated 3-layer checks + qualitative inspection. Running two independent human annotators with Appendix C's strict 0–2 rubric would yield Cohen's $\kappa$.
+4. **Optional dual-rater human faithfulness study:** Legacy 4y human scores (`1.84 vs 1.19`) reflect one rater; the 200 `Qwen2.5-7B` calls use automated 3-layer checks + qualitative inspection. Running two independent human annotators with Appendix B's strict 0–2 rubric would yield Cohen's $\kappa$.

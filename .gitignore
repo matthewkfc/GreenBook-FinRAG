@@ -37,5 +37,13 @@ env/
 # Scored prediction & evaluation CSVs committed for reproducibility; raw/market data in data/ stay ignored.
 !results/llm_predictions.csv
 !results/qwen25_predictions.csv
+!results/qwen25_district_predictions.csv
+!results/district_nlp_predictions.csv
 !results/non_llm_predictions.csv
 !results/window_20y/non_llm_predictions.csv
+
+# Local personal portrait photo and rendered presentation videos stay local (keep PPTX tracked)
+Photo*.jpg
+presentation/*.mp4
+presentation/frames/
+presentation/audio/

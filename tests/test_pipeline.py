@@ -205,7 +205,24 @@ class TestFrozenV1CorpusAndTableRegeneration(unittest.TestCase):
         self.assertEqual(audit["gated_leaked"], 0)
         self.assertEqual(audit["gated_slots"], 663)
         self.assertEqual(audit["ungated_slots"], 669)
+        self.assertEqual(audit["unfilled_embargo_slots"], 6)
+        self.assertEqual(audit["gated_slots"] + audit["unfilled_embargo_slots"], audit["ungated_slots"])
+        self.assertEqual(len(audit["partial_slot_queries"]), 3)
         self.assertGreater(audit["ungated_leaked"], 300)
+
+    def test_hac_and_block_bootstrap_event_study(self) -> None:
+        from src.event_study import _block_bootstrap_corr, _newey_west_ols_test
+
+        rng = np.random.default_rng(42)
+        x = np.cumsum(rng.normal(size=120))
+        y = -0.6 * x + rng.normal(scale=0.5, size=120)
+        hac = _newey_west_ols_test(x, y, max_lag=4)
+        self.assertLess(hac["hac_t"], -3.0)
+        self.assertLess(hac["hac_p"], 0.01)
+        self.assertEqual(hac["hac_lag"], 4)
+        blk = _block_bootstrap_corr(x, y, block_len=4, n_boot=500, seed=42)
+        self.assertLess(blk["block_ci95"][1], 0.0)
+        self.assertLess(blk["block_p_two_sided"], 0.05)
 
     def test_2024_01_17_audit_example_strictly_prior(self) -> None:
         row = self.bb[self.bb["public_release_date"] == "2024-01-17"].iloc[0]

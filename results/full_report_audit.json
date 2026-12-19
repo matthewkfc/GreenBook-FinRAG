@@ -1,0 +1,2131 @@
+{
+  "total_checks": 265,
+  "passed": 265,
+  "failed": 0,
+  "pdf_pages_total": 9,
+  "main_body_pages": 6,
+  "appendix_pages": 2,
+  "failures": [],
+  "checks": [
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Acc",
+      "expected": "0.275",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Acc CI lo",
+      "expected": "0.150",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Acc CI hi",
+      "expected": "0.425",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Macro-F1",
+      "expected": "0.263",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Macro-F1 CI lo",
+      "expected": "0.129",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Macro-F1 CI hi",
+      "expected": "0.397",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) BalAcc",
+      "expected": "0.266",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Net Sharpe",
+      "expected": "-0.520",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Sharpe CI lo",
+      "expected": "-1.286",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Sharpe CI hi",
+      "expected": "+0.397",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "No-RAG LLM (Qwen2.5-7B) Trades",
+      "expected": "21",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Acc",
+      "expected": "0.300",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Acc CI lo",
+      "expected": "0.175",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Acc CI hi",
+      "expected": "0.450",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Macro-F1",
+      "expected": "0.297",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Macro-F1 CI lo",
+      "expected": "0.152",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Macro-F1 CI hi",
+      "expected": "0.437",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) BalAcc",
+      "expected": "0.335",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Net Sharpe",
+      "expected": "-0.516",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Sharpe CI lo",
+      "expected": "-1.462",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Sharpe CI hi",
+      "expected": "+0.352",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (BM25) Trades",
+      "expected": "30",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Acc",
+      "expected": "0.250",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Acc CI lo",
+      "expected": "0.125",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Acc CI hi",
+      "expected": "0.400",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Macro-F1",
+      "expected": "0.226",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Macro-F1 CI lo",
+      "expected": "0.106",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Macro-F1 CI hi",
+      "expected": "0.351",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) BalAcc",
+      "expected": "0.258",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Net Sharpe",
+      "expected": "-0.546",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Sharpe CI lo",
+      "expected": "-1.362",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Sharpe CI hi",
+      "expected": "+0.365",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "GreenBook-RAG (DualTrack-FT) Trades",
+      "expected": "21",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Acc",
+      "expected": "0.425",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Acc CI lo",
+      "expected": "0.275",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Acc CI hi",
+      "expected": "0.575",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Macro-F1",
+      "expected": "0.425",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Macro-F1 CI lo",
+      "expected": "0.263",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Macro-F1 CI hi",
+      "expected": "0.575",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) BalAcc",
+      "expected": "0.458",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Net Sharpe",
+      "expected": "-0.002",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Sharpe CI lo",
+      "expected": "-0.859",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Sharpe CI hi",
+      "expected": "+0.972",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "BeigeBook-RAG (Source Swap) Trades",
+      "expected": "27",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Acc",
+      "expected": "0.375",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Acc CI lo",
+      "expected": "0.225",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Acc CI hi",
+      "expected": "0.525",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Macro-F1",
+      "expected": "0.365",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Macro-F1 CI lo",
+      "expected": "0.210",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Macro-F1 CI hi",
+      "expected": "0.515",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG BalAcc",
+      "expected": "0.398",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Net Sharpe",
+      "expected": "-0.073",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Sharpe CI lo",
+      "expected": "-0.955",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Sharpe CI hi",
+      "expected": "+0.880",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "DualTrack InfoGap-RAG Trades",
+      "expected": "23",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Acc",
+      "expected": "0.550",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Acc CI lo",
+      "expected": "0.400",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Acc CI hi",
+      "expected": "0.700",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Macro-F1",
+      "expected": "0.414",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Macro-F1 CI lo",
+      "expected": "0.302",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Macro-F1 CI hi",
+      "expected": "0.506",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) BalAcc",
+      "expected": "0.472",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Net Sharpe",
+      "expected": "+0.045",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Sharpe CI lo",
+      "expected": "-0.842",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Sharpe CI hi",
+      "expected": "+0.988",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Text-Only (No-RAG) Trades",
+      "expected": "21",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Acc",
+      "expected": "0.325",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Acc CI lo",
+      "expected": "0.175",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Acc CI hi",
+      "expected": "0.475",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Macro-F1",
+      "expected": "0.324",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Macro-F1 CI lo",
+      "expected": "0.185",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Macro-F1 CI hi",
+      "expected": "0.457",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG BalAcc",
+      "expected": "0.324",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Net Sharpe",
+      "expected": "-0.867",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Sharpe CI lo",
+      "expected": "-1.908",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Sharpe CI hi",
+      "expected": "+0.008",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + GreenBook-RAG Trades",
+      "expected": "29",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Acc",
+      "expected": "0.400",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Acc CI lo",
+      "expected": "0.250",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Acc CI hi",
+      "expected": "0.550",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Macro-F1",
+      "expected": "0.304",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Macro-F1 CI lo",
+      "expected": "0.196",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Macro-F1 CI hi",
+      "expected": "0.406",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG BalAcc",
+      "expected": "0.347",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Net Sharpe",
+      "expected": "+0.273",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Sharpe CI lo",
+      "expected": "-0.619",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Sharpe CI hi",
+      "expected": "+1.234",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised + BeigeBook-RAG Trades",
+      "expected": "25",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Acc",
+      "expected": "0.300",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Acc CI lo",
+      "expected": "0.150",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Acc CI hi",
+      "expected": "0.450",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Macro-F1",
+      "expected": "0.302",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Macro-F1 CI lo",
+      "expected": "0.157",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Macro-F1 CI hi",
+      "expected": "0.441",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG BalAcc",
+      "expected": "0.306",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Net Sharpe",
+      "expected": "-0.387",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Sharpe CI lo",
+      "expected": "-1.340",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Sharpe CI hi",
+      "expected": "+0.492",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "Supervised Dual-Track InfoGap-RAG Trades",
+      "expected": "31",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Acc",
+      "expected": "0.275",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Acc CI lo",
+      "expected": "0.150",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Acc CI hi",
+      "expected": "0.425",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Macro-F1",
+      "expected": "0.229",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Macro-F1 CI lo",
+      "expected": "0.121",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Macro-F1 CI hi",
+      "expected": "0.334",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) BalAcc",
+      "expected": "0.333",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Net Sharpe",
+      "expected": "-0.349",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Sharpe CI lo",
+      "expected": "-1.276",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Sharpe CI hi",
+      "expected": "+0.534",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Main",
+      "label": "FinBERT (zero-shot) Trades",
+      "expected": "40",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Majority (expanding) Acc",
+      "expected": "0.400",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Majority (expanding) Macro-F1",
+      "expected": "0.190",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Majority (expanding) BalAcc",
+      "expected": "0.333",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Always Up (buy & hold) Acc",
+      "expected": "0.375",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Always Up (buy & hold) Macro-F1",
+      "expected": "0.182",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Always Up (buy & hold) BalAcc",
+      "expected": "0.333",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Always Up (buy & hold) Net Sharpe",
+      "expected": "+0.169",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (o2o) Acc",
+      "expected": "0.300",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (o2o) Macro-F1",
+      "expected": "0.289",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (o2o) BalAcc",
+      "expected": "0.288",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (o2o) Net Sharpe",
+      "expected": "+0.335",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (c2c) Acc",
+      "expected": "0.225",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (c2c) Macro-F1",
+      "expected": "0.217",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (c2c) BalAcc",
+      "expected": "0.221",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical momentum (c2c) Net Sharpe",
+      "expected": "-0.669",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (o2o) Acc",
+      "expected": "0.225",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (o2o) Macro-F1",
+      "expected": "0.195",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (o2o) BalAcc",
+      "expected": "0.192",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (o2o) Net Sharpe",
+      "expected": "-0.480",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (c2c) Acc",
+      "expected": "0.350",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (c2c) Macro-F1",
+      "expected": "0.353",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (c2c) BalAcc",
+      "expected": "0.377",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Historical reversal (c2c) Net Sharpe",
+      "expected": "+0.528",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB Frozen, post-pub) Acc",
+      "expected": "0.400",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB Frozen, post-pub) Macro-F1",
+      "expected": "0.379",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB Frozen, post-pub) BalAcc",
+      "expected": "0.394",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB Frozen, post-pub) Net Sharpe",
+      "expected": "-0.254",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB DualTrack-FT, contemp) Acc",
+      "expected": "0.350",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB DualTrack-FT, contemp) Macro-F1",
+      "expected": "0.204",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB DualTrack-FT, contemp) BalAcc",
+      "expected": "0.293",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (GB DualTrack-FT, contemp) Net Sharpe",
+      "expected": "+0.295",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (BB-swap, BM25) Acc",
+      "expected": "0.450",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (BB-swap, BM25) Macro-F1",
+      "expected": "0.438",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (BB-swap, BM25) BalAcc",
+      "expected": "0.436",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_Baselines",
+      "label": "Retrieval vote (BB-swap, BM25) Net Sharpe",
+      "expected": "+0.164",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (BM25) - No-RAG LLM dF1",
+      "expected": "+0.034",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (BM25) - No-RAG LLM dF1 p",
+      "expected": "0.333",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (BM25) - No-RAG LLM dF1 p_BH",
+      "expected": "0.381",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (BM25) - No-RAG LLM dSharpe",
+      "expected": "+0.004",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (BM25) - No-RAG LLM dSharpe p",
+      "expected": "0.518",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (DualTrack-FT) - No-RAG LLM dF1",
+      "expected": "-0.037",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (DualTrack-FT) - No-RAG LLM dF1 p",
+      "expected": "0.735",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (DualTrack-FT) - No-RAG LLM dF1 p_BH",
+      "expected": "0.735",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (DualTrack-FT) - No-RAG LLM dSharpe",
+      "expected": "-0.026",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "GreenBook-RAG (DualTrack-FT) - No-RAG LLM dSharpe p",
+      "expected": "0.553",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "BeigeBook-RAG (Source Swap) - No-RAG LLM dF1",
+      "expected": "+0.162",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "BeigeBook-RAG (Source Swap) - No-RAG LLM dF1 p",
+      "expected": "0.012",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "BeigeBook-RAG (Source Swap) - No-RAG LLM dF1 p_BH",
+      "expected": "0.049",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "BeigeBook-RAG (Source Swap) - No-RAG LLM dSharpe",
+      "expected": "+0.518",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "BeigeBook-RAG (Source Swap) - No-RAG LLM dSharpe p",
+      "expected": "0.141",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "DualTrack InfoGap-RAG - No-RAG LLM dF1",
+      "expected": "+0.102",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "DualTrack InfoGap-RAG - No-RAG LLM dF1 p",
+      "expected": "0.053",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "DualTrack InfoGap-RAG - No-RAG LLM dF1 p_BH",
+      "expected": "0.106",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "DualTrack InfoGap-RAG - No-RAG LLM dSharpe",
+      "expected": "+0.447",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedLLM",
+      "label": "DualTrack InfoGap-RAG - No-RAG LLM dSharpe p",
+      "expected": "0.171",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedSup",
+      "label": "Supervised + GreenBook-RAG - Text-Only dF1",
+      "expected": "-0.090",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedSup",
+      "label": "Supervised + GreenBook-RAG - Text-Only dSharpe",
+      "expected": "-0.912",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedSup",
+      "label": "Supervised + BeigeBook-RAG - Text-Only dF1",
+      "expected": "-0.109",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedSup",
+      "label": "Supervised + BeigeBook-RAG - Text-Only dSharpe",
+      "expected": "+0.228",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedSup",
+      "label": "Supervised Dual-Track InfoGap-RAG - Text-Only dF1",
+      "expected": "-0.112",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Table1_PairedSup",
+      "label": "Supervised Dual-Track InfoGap-RAG - Text-Only dSharpe",
+      "expected": "-0.432",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "N=223 events",
+      "expected": "223",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "AR_0 bps",
+      "expected": "+8.2",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "CAR_+5 bps",
+      "expected": "+4.3",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "AbnVol tau=+1",
+      "expected": "1.063",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "AbnVol tau=+2",
+      "expected": "1.167",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "BB vs VIX r",
+      "expected": "-0.500",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "BB vs overnight gap r",
+      "expected": "+0.147",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy",
+      "label": "BB vs 5d drift r",
+      "expected": "+0.066",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy_HAC",
+      "label": "Newey-West HAC mentioned",
+      "expected": "Newey-West",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy_HAC",
+      "label": "BB vs VIX HAC p (~0.0004 / 3.7e-4)",
+      "expected": "0.0004",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "EventStudy_HAC",
+      "label": "GB vs VIX HAC p (0.095)",
+      "expected": "0.095",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "InfoGap",
+      "label": "183 paired cycles",
+      "expected": "183",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "InfoGap",
+      "label": "Uncertainty BB 0.64%",
+      "expected": "0.64%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "InfoGap",
+      "label": "Uncertainty GB 0.28%",
+      "expected": "0.28%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "InfoGap",
+      "label": "Uncertainty ratio 2.3x",
+      "expected": "2.3x",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "InfoGap",
+      "label": "BB vs dIRX90d r=+0.584",
+      "expected": "+0.584",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "InfoGap",
+      "label": "GB vs VIX r=-0.221",
+      "expected": "-0.221",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1A",
+      "label": "Frozen MiniLM MRR",
+      "expected": "0.081",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1A",
+      "label": "BM25 MRR",
+      "expected": "0.117",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1A",
+      "label": "DualTrack-FT MRR",
+      "expected": "0.256",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1A",
+      "label": "DualTrack-FT R@10",
+      "expected": "0.667",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1A",
+      "label": "Hybrid RRF MRR",
+      "expected": "0.284",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1A",
+      "label": "Hybrid RRF R@3",
+      "expected": "0.375",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1B",
+      "label": "GB DualTrack-FT P@3",
+      "expected": "0.542",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1B",
+      "label": "GB DualTrack-FT nDCG@3",
+      "expected": "0.544",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1B",
+      "label": "GB Frozen P@3",
+      "expected": "0.375",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1B",
+      "label": "GB BM25 P@3",
+      "expected": "0.383",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1B",
+      "label": "BB-Swap BM25 P@3",
+      "expected": "0.517",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Retrieval_1B",
+      "label": "BB-Swap BM25 nDCG@3",
+      "expected": "0.538",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Leakage",
+      "label": "Gated 0/663",
+      "expected": "0/663",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Leakage",
+      "label": "Ungated 363/669",
+      "expected": "363/669",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Leakage",
+      "label": "Ungated rate 54.3%",
+      "expected": "54.3%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Leakage",
+      "label": "Slot accounting explains 6 unfilled slots",
+      "expected": "BB_1998_01_21",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "No-RAG LLM (Qwen2.5-7B) L1 Ret",
+      "expected": "0.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "No-RAG LLM (Qwen2.5-7B) L1 Hal",
+      "expected": "0.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "No-RAG LLM (Qwen2.5-7B) L3 %",
+      "expected": "0.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "No-RAG LLM (Qwen2.5-7B) L3 Cos",
+      "expected": "0.000",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (BM25) L1 Ret",
+      "expected": "87.5%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (BM25) L1 Hal",
+      "expected": "7.5%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (BM25) L3 %",
+      "expected": "2.5%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (BM25) L3 Cos",
+      "expected": "0.485",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (DualTrack-FT) L1 Ret",
+      "expected": "95.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (DualTrack-FT) L1 Hal",
+      "expected": "5.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (DualTrack-FT) L3 %",
+      "expected": "0.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "GreenBook-RAG (DualTrack-FT) L3 Cos",
+      "expected": "0.483",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "BeigeBook-RAG (Source Swap) L1 Ret",
+      "expected": "97.5%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "BeigeBook-RAG (Source Swap) L1 Hal",
+      "expected": "0.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "BeigeBook-RAG (Source Swap) L3 %",
+      "expected": "0.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "BeigeBook-RAG (Source Swap) L3 Cos",
+      "expected": "0.429",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "DualTrack InfoGap-RAG L1 Ret",
+      "expected": "87.5%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "DualTrack InfoGap-RAG L1 Hal",
+      "expected": "10.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "DualTrack InfoGap-RAG L3 %",
+      "expected": "0.0%",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Rationales",
+      "label": "DualTrack InfoGap-RAG L3 Cos",
+      "expected": "0.480",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "ConfusionMatrix",
+      "label": "No-RAG LLM (Qwen2.5-7B) 3x3 CM",
+      "expected": "[[3,5,7],[1,2,6],[3,7,6]]",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "No-RAG LLM (Qwen2.5-7B) Up P/R/F1",
+      "expected": "0.43/0.20/0.27",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "No-RAG LLM (Qwen2.5-7B) Down P/R/F1",
+      "expected": "0.14/0.22/0.17",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "No-RAG LLM (Qwen2.5-7B) Flat P/R/F1",
+      "expected": "0.32/0.38/0.34",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "ConfusionMatrix",
+      "label": "GreenBook-RAG (DualTrack-FT) 3x3 CM",
+      "expected": "[[1,7,7],[0,3,6],[3,7,6]]",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "GreenBook-RAG (DualTrack-FT) Up P/R/F1",
+      "expected": "0.25/0.07/0.11",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "GreenBook-RAG (DualTrack-FT) Down P/R/F1",
+      "expected": "0.18/0.33/0.23",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "GreenBook-RAG (DualTrack-FT) Flat P/R/F1",
+      "expected": "0.32/0.38/0.34",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "ConfusionMatrix",
+      "label": "BeigeBook-RAG (Source Swap) 3x3 CM",
+      "expected": "[[5,5,5],[1,6,2],[3,7,6]]",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "BeigeBook-RAG (Source Swap) Up P/R/F1",
+      "expected": "0.56/0.33/0.42",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "BeigeBook-RAG (Source Swap) Down P/R/F1",
+      "expected": "0.33/0.67/0.44",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "BeigeBook-RAG (Source Swap) Flat P/R/F1",
+      "expected": "0.46/0.38/0.41",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "ConfusionMatrix",
+      "label": "DualTrack InfoGap-RAG 3x3 CM",
+      "expected": "[[3,6,6],[0,5,4],[3,6,7]]",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "DualTrack InfoGap-RAG Up P/R/F1",
+      "expected": "0.50/0.20/0.29",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "DualTrack InfoGap-RAG Down P/R/F1",
+      "expected": "0.29/0.56/0.38",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "DualTrack InfoGap-RAG Flat P/R/F1",
+      "expected": "0.41/0.44/0.42",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "ConfusionMatrix",
+      "label": "Supervised Text-Only (No-RAG) 3x3 CM",
+      "expected": "[[10,0,5],[7,0,2],[4,0,12]]",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "Supervised Text-Only (No-RAG) Up P/R/F1",
+      "expected": "0.48/0.67/0.56",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "Supervised Text-Only (No-RAG) Down P/R/F1",
+      "expected": "0.00/0.00/0.00",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "PerClass",
+      "label": "Supervised Text-Only (No-RAG) Flat P/R/F1",
+      "expected": "0.63/0.75/0.69",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "WF A1 NatSum Sharpe",
+      "expected": "-0.149",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "WF A2 12-District Sharpe",
+      "expected": "-0.018",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "WF A3 +BoG Sharpe",
+      "expected": "+0.069",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "WF Primary v2 Sharpe",
+      "expected": "+0.306",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Test 2021-2025 Primary v2 Sharpe",
+      "expected": "-0.154",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Pristine 2026 Always Up Sharpe",
+      "expected": "-1.494",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Pristine 2026 A3 BoG Sharpe",
+      "expected": "+0.049",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Pristine 2026 Secondary ER Sharpe",
+      "expected": "+0.069",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "v2_District",
+      "label": "Pristine 2026 Qwen2.5 District-BoG-RAG Sharpe",
+      "expected": "+0.038",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Exploratory",
+      "label": "No-RAG LLM (Qwen2.5-7B) [Expl. fade] Sharpe",
+      "expected": "+0.369",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Exploratory",
+      "label": "GreenBook-RAG (DualTrack-FT) [Expl. fade] Sharpe",
+      "expected": "+0.383",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "Exploratory",
+      "label": "BeigeBook-RAG (Source Swap) [Expl. fade] Sharpe",
+      "expected": "-0.161",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Main body <= 6 pages",
+      "expected": "main_pages=6 (Ack starts p.7)",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Appendix 1-2 pages",
+      "expected": "app_pages=2 (starts p.8, total=9)",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Zero 'Charles' team labels",
+      "expected": "bad_hits=[]",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Zero 'proves no improvement'",
+      "expected": "must never claim proves no improvement",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Zero '100x' hype wording",
+      "expected": "must not include 100x wording",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Public GitHub URL embedded",
+      "expected": "GitHub URL present",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Video link or placeholder embedded",
+      "expected": "Video link/placeholder present",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Benchmark 1B frozen-eval purity disclosed",
+      "expected": "1B frozen evaluation disclosed",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    },
+    {
+      "category": "IntegrityGuard",
+      "label": "Qwen2.5 vs Llama 3 deviation disclosed",
+      "expected": "Proposal deviation disclosed",
+      "in_tex": true,
+      "in_pdf": true,
+      "passed": true
+    }
+  ]
+}

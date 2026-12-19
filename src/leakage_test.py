@@ -56,6 +56,8 @@ def leakage_slot_counts(df: pd.DataFrame, rag_engine: TimeGatedGreenBookRAG, k: 
     summary_rows = []
     total_gated_slots = total_gated_leaked = 0
     total_ungated_slots = total_ungated_leaked = 0
+    eligible_slots_dist: dict = {}
+    partial_slot_queries = []
 
     for _, bb in beige_books.iterrows():
         q_date = str(bb["public_release_date"])
@@ -69,7 +71,11 @@ def leakage_slot_counts(df: pd.DataFrame, rag_engine: TimeGatedGreenBookRAG, k: 
         )
         gated_leaked_count = int(gated_res["is_leaked"].sum())
         ungated_leaked_count = int(ungated_res["is_leaked"].sum())
-        total_gated_slots += len(gated_res)
+        n_g = len(gated_res)
+        eligible_slots_dist[str(n_g)] = eligible_slots_dist.get(str(n_g), 0) + 1
+        if n_g < k:
+            partial_slot_queries.append({"doc_id": str(bb["doc_id"]), "query_date": q_date, "eligible_slots": n_g, "shortfall": k - n_g})
+        total_gated_slots += n_g
         total_gated_leaked += gated_leaked_count
         total_ungated_slots += len(ungated_res)
         total_ungated_leaked += ungated_leaked_count
@@ -79,7 +85,7 @@ def leakage_slot_counts(df: pd.DataFrame, rag_engine: TimeGatedGreenBookRAG, k: 
                 "Beige Book ID": bb["doc_id"],
                 "Query Date": q_date,
                 "Time-Gated Top-k": ", ".join(gated_res["doc_id"].tolist()),
-                "Time-Gated Leaks": f"{gated_leaked_count}/{len(gated_res)}",
+                "Time-Gated Leaks": f"{gated_leaked_count}/{n_g}",
                 "Un-Gated Ablation Leaks": f"{ungated_leaked_count}/{len(ungated_res)}",
                 "Blocked Future Docs (Ablation)": ", ".join(leaked_ids) if leaked_ids else "None",
             }
@@ -93,6 +99,9 @@ def leakage_slot_counts(df: pd.DataFrame, rag_engine: TimeGatedGreenBookRAG, k: 
         "gated_slots": total_gated_slots,
         "ungated_leaked": total_ungated_leaked,
         "ungated_slots": total_ungated_slots,
+        "unfilled_embargo_slots": total_ungated_slots - total_gated_slots,
+        "eligible_slots_distribution": eligible_slots_dist,
+        "partial_slot_queries": partial_slot_queries,
     }
 
 

@@ -168,8 +168,93 @@ def analyze_splits(bb: pd.DataFrame) -> Dict[str, Any]:
     }
 
 
+def _newey_west_ols_test(x: np.ndarray, y: np.ndarray, max_lag: int = 4) -> Dict[str, float]:
+    """
+    Newey-West (1987) HAC heteroskedasticity- and autocorrelation-consistent OLS test
+    of y = a + b * x (standardized to match Pearson r scale) using Bartlett kernel weights.
+    Directly addresses time-series autocorrelation in macro variables (VIX, 90d dIRX).
+    """
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    n = len(x)
+    xs = (x - x.mean()) / max(x.std(ddof=1), 1e-12)
+    ys = (y - y.mean()) / max(y.std(ddof=1), 1e-12)
+    X = np.column_stack([np.ones(n), xs])
+    beta = np.linalg.lstsq(X, ys, rcond=None)[0]
+    resid = ys - X @ beta
+    Xe = X * resid[:, None]
+    # Bartlett-kernel HAC meat matrix S
+    S = Xe.T @ Xe
+    for lag in range(1, min(max_lag, n - 1) + 1):
+        w = 1.0 - lag / (max_lag + 1.0)
+        gamma = Xe[lag:].T @ Xe[:-lag]
+        S = S + w * (gamma + gamma.T)
+    XtX_inv = np.linalg.inv(X.T @ X)
+    # Small-sample degree-of-freedom adjustment n / (n - 2) matching statsmodels cov_type='HAC'
+    cov = (n / max(n - 2, 1)) * (XtX_inv @ S @ XtX_inv)
+    se_b = float(np.sqrt(max(cov[1, 1], 1e-15)))
+    t_hac = float(beta[1] / se_b)
+    p_hac = float(2.0 * stats.t.sf(abs(t_hac), df=max(n - 2, 1)))
+    return {"beta_std": float(beta[1]), "hac_se": se_b, "hac_t": t_hac, "hac_p": p_hac, "hac_lag": int(max_lag)}
+
+
+def _newey_west_mean_test(d: np.ndarray, max_lag: int = 4) -> Dict[str, float]:
+    """Newey-West HAC test for H0: E[d] = 0 on an autocorrelated paired-difference series."""
+    d = np.asarray(d, dtype=float)
+    n = len(d)
+    mu = float(d.mean())
+    e = d - mu
+    s = float(np.dot(e, e))
+    for lag in range(1, min(max_lag, n - 1) + 1):
+        w = 1.0 - lag / (max_lag + 1.0)
+        s += 2.0 * w * float(np.dot(e[lag:], e[:-lag]))
+    var_mu = max(s / (n * max(n - 1, 1)), 1e-15)
+    se_hac = float(np.sqrt(var_mu))
+    t_hac = float(mu / se_hac)
+    p_hac = float(2.0 * stats.t.sf(abs(t_hac), df=max(n - 1, 1)))
+    return {"mean": mu, "hac_se": se_hac, "hac_t": t_hac, "hac_p": p_hac, "hac_lag": int(max_lag)}
+
+
+def _block_bootstrap_corr(x: np.ndarray, y: np.ndarray, block_len: int = 4, n_boot: int = 10_000, seed: int = 42) -> Dict[str, Any]:
+    """Moving-block bootstrap (block_len=4 Beige Books ~= 6 months) preserving serial correlation."""
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    n = len(x)
+    n_blocks = int(np.ceil(n / block_len))
+    rng = np.random.default_rng(seed)
+    starts = rng.integers(0, n - block_len + 1, size=(n_boot, n_blocks))
+    offsets = np.arange(block_len)
+    idx = (starts[:, :, None] + offsets[None, None, :]).reshape(n_boot, -1)[:, :n]
+    xb = x[idx]
+    yb = y[idx]
+    xm = xb - xb.mean(axis=1, keepdims=True)
+    ym = yb - yb.mean(axis=1, keepdims=True)
+    denom = np.sqrt((xm ** 2).sum(axis=1) * (ym ** 2).sum(axis=1))
+    rs = np.where(denom > 1e-12, (xm * ym).sum(axis=1) / denom, 0.0)
+    lo, hi = np.percentile(rs, [2.5, 97.5])
+    # Two-sided block-bootstrap p-value (share crossing 0 * 2, capped at 1.0)
+    obs_r = float(stats.pearsonr(x, y)[0])
+    p_two = float(min(1.0, 2.0 * min((rs <= 0).mean(), (rs >= 0).mean())))
+    return {"block_len": int(block_len), "block_ci95": [float(lo), float(hi)], "block_p_two_sided": p_two, "obs_r": obs_r}
+
+
+def _block_bootstrap_mean(d: np.ndarray, block_len: int = 4, n_boot: int = 10_000, seed: int = 42) -> Dict[str, Any]:
+    """Moving-block bootstrap 95% CI and two-sided p-value for paired mean difference."""
+    d = np.asarray(d, dtype=float)
+    n = len(d)
+    n_blocks = int(np.ceil(n / block_len))
+    rng = np.random.default_rng(seed)
+    starts = rng.integers(0, n - block_len + 1, size=(n_boot, n_blocks))
+    offsets = np.arange(block_len)
+    idx = (starts[:, :, None] + offsets[None, None, :]).reshape(n_boot, -1)[:, :n]
+    means = d[idx].mean(axis=1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    p_two = float(min(1.0, 2.0 * min((means <= 0).mean(), (means >= 0).mean())))
+    return {"block_len": int(block_len), "block_ci95": [float(lo), float(hi)], "block_p_two_sided": p_two}
+
+
 def analyze_event_study(panel: pd.DataFrame, bb_scored: pd.DataFrame) -> Dict[str, Any]:
-    """Computes daily CAR, abnormal volume, abnormal volatility (tau=-5..+5) and priced-in tests."""
+    """Computes daily CAR, abnormal volume, abnormal volatility (tau=-5..+5) and HAC/block-bootstrap priced-in tests."""
     by_tau: Dict[str, Dict[str, Any]] = {}
     for tau, grp in panel.groupby("tau"):
         ar = grp["abnormal_ret"].to_numpy(dtype=float)
@@ -206,13 +291,29 @@ def analyze_event_study(panel: pd.DataFrame, bb_scored: pd.DataFrame) -> Dict[st
     def _corr(x, y):
         r, p = stats.pearsonr(x, y)
         rho, sp_p = stats.spearmanr(x, y)
-        return {"pearson_r": float(r), "pearson_p": float(p), "spearman_rho": float(rho), "spearman_p": float(sp_p)}
+        hac = _newey_west_ols_test(x, y, max_lag=4)
+        blk = _block_bootstrap_corr(x, y, block_len=4, n_boot=10_000, seed=42)
+        return {
+            "pearson_r": float(r),
+            "pearson_p_iid": float(p),
+            "pearson_p": float(p),
+            "hac_t": hac["hac_t"],
+            "hac_p": hac["hac_p"],
+            "hac_lag": hac["hac_lag"],
+            "block_ci95": blk["block_ci95"],
+            "block_p_two_sided": blk["block_p_two_sided"],
+            "spearman_rho": float(rho),
+            "spearman_p": float(sp_p),
+        }
 
     # Also test: abs(finbert_net) / uncertainty_rate vs abnormal volatility and volume
     unc = bb_scored["uncertainty_rate"].to_numpy(dtype=float)
     vix = bb_scored["vix_level"].to_numpy(dtype=float)
+    irx90 = bb_scored["irx_chg_90d"].to_numpy(dtype=float)
 
     return {
+        "descriptive_exploratory": True,
+        "autocorrelation_note": "Macro time-series correlations report Newey-West HAC (lag=4) and moving-block bootstrap (block_len=4, 10,000 resamples) alongside naive i.i.d. p-values; results are descriptive/associational, not causal.",
         "n_events": int(len(bb_scored)),
         "by_tau": by_tau,
         "priced_in_correlations": {
@@ -222,6 +323,7 @@ def analyze_event_study(panel: pd.DataFrame, bb_scored: pd.DataFrame) -> Dict[st
             "finbert_vs_post_release_5d_drift": _corr(s, r_fwd5),
             "uncertainty_vs_vix": _corr(unc, vix),
             "finbert_vs_vix": _corr(s, vix),
+            "finbert_vs_irx_chg_90d": _corr(s, irx90),
             "uncertainty_vs_abn_intraday_vol_T": _corr(unc, vol_t),
         },
     }
@@ -279,36 +381,53 @@ def analyze_information_gap(df: pd.DataFrame, scores: pd.DataFrame) -> Dict[str,
         )
     gap_df = pd.DataFrame(rows)
 
-    # Paired statistical tests across all 120 FOMC cycles
+    # Paired statistical tests + Newey-West HAC & block bootstrap across all matched FOMC cycles
+    tone_diff = gap_df["tone_gap_gb_minus_bb"].to_numpy(dtype=float)
+    unc_diff = gap_df["unc_gap_gb_minus_bb"].to_numpy(dtype=float)
     t_tone, p_tone = stats.ttest_rel(gap_df["gb_finbert"], gap_df["bb_finbert"])
-    w_tone, pw_tone = stats.wilcoxon(gap_df["gb_finbert"] - gap_df["bb_finbert"])
+    w_tone, pw_tone = stats.wilcoxon(tone_diff)
+    hac_tone = _newey_west_mean_test(tone_diff, max_lag=4)
+    blk_tone = _block_bootstrap_mean(tone_diff, block_len=4, n_boot=10_000, seed=42)
     t_unc, p_unc = stats.ttest_rel(gap_df["gb_unc"], gap_df["bb_unc"])
+    hac_unc = _newey_west_mean_test(unc_diff, max_lag=4)
+    blk_unc = _block_bootstrap_mean(unc_diff, block_len=4, n_boot=10_000, seed=42)
     t_dove, p_dove = stats.ttest_rel(gap_df["gb_dove"], gap_df["bb_dove"])
     t_hawk, p_hawk = stats.ttest_rel(gap_df["gb_hawk"], gap_df["bb_hawk"])
     r_bb_gb_tone, p_bb_gb_tone = stats.pearsonr(gap_df["bb_finbert"], gap_df["gb_finbert"])
 
     # Does the internal Greenbook track macroeconomic stress (VIX / policy rate shifts) more strongly than Beige Book?
-    r_bb_vix, p_bb_vix = stats.pearsonr(gap_df["bb_finbert"], gap_df["vix_level"])
-    r_gb_vix, p_gb_vix = stats.pearsonr(gap_df["gb_finbert"], gap_df["vix_level"])
-    r_bb_irx, p_bb_irx = stats.pearsonr(gap_df["bb_finbert"], gap_df["irx_chg_90d"])
-    r_gb_irx, p_gb_irx = stats.pearsonr(gap_df["gb_finbert"], gap_df["irx_chg_90d"])
-    r_gap_gb5d, p_gap_gb5d = stats.pearsonr(gap_df["tone_gap_gb_minus_bb"], gap_df["gb_contemp_5d_ret"])
-    r_gb_contemp, p_gb_contemp = stats.pearsonr(gap_df["gb_finbert"], gap_df["gb_contemp_5d_ret"])
+    def _pair_corr(x, y):
+        r, p = stats.pearsonr(x, y)
+        hac = _newey_west_ols_test(x, y, max_lag=4)
+        blk = _block_bootstrap_corr(x, y, block_len=4, n_boot=10_000, seed=42)
+        return {"r": float(r), "p": float(p), "hac_t": hac["hac_t"], "hac_p": hac["hac_p"], "block_ci95": blk["block_ci95"], "block_p": blk["block_p_two_sided"]}
+
+    bb_vix_c = _pair_corr(gap_df["bb_finbert"], gap_df["vix_level"])
+    gb_vix_c = _pair_corr(gap_df["gb_finbert"], gap_df["vix_level"])
+    bb_irx_c = _pair_corr(gap_df["bb_finbert"], gap_df["irx_chg_90d"])
+    gb_irx_c = _pair_corr(gap_df["gb_finbert"], gap_df["irx_chg_90d"])
+    gap_5d_c = _pair_corr(gap_df["tone_gap_gb_minus_bb"], gap_df["gb_contemp_5d_ret"])
+    gb_5d_c = _pair_corr(gap_df["gb_finbert"], gap_df["gb_contemp_5d_ret"])
 
     # Save pair table for downstream visualization
     os.makedirs(os.path.dirname(INFO_GAP_PAIRS_CSV), exist_ok=True)
     gap_df.to_csv(INFO_GAP_PAIRS_CSV, index=False)
 
     return {
+        "descriptive_exploratory": True,
         "n_paired_cycles": int(len(gap_df)),
         "span": [str(gap_df["bb_date"].min()), str(gap_df["bb_date"].max())],
         "finbert_tone": {
             "bb_mean": float(gap_df["bb_finbert"].mean()),
             "gb_mean": float(gap_df["gb_finbert"].mean()),
-            "diff_gb_minus_bb_mean": float(gap_df["tone_gap_gb_minus_bb"].mean()),
-            "diff_std": float(gap_df["tone_gap_gb_minus_bb"].std(ddof=1)),
+            "diff_gb_minus_bb_mean": float(tone_diff.mean()),
+            "diff_std": float(tone_diff.std(ddof=1)),
             "paired_t": float(t_tone),
             "paired_p": float(p_tone),
+            "hac_t": hac_tone["hac_t"],
+            "hac_p": hac_tone["hac_p"],
+            "block_ci95": blk_tone["block_ci95"],
+            "block_p": blk_tone["block_p_two_sided"],
             "wilcoxon_p": float(pw_tone),
             "pearson_r_bb_vs_gb": float(r_bb_gb_tone),
             "pearson_p_bb_vs_gb": float(p_bb_gb_tone),
@@ -316,8 +435,13 @@ def analyze_information_gap(df: pd.DataFrame, scores: pd.DataFrame) -> Dict[str,
         "lexical_divergence": {
             "uncertainty_bb_mean": float(gap_df["bb_unc"].mean()),
             "uncertainty_gb_mean": float(gap_df["gb_unc"].mean()),
+            "uncertainty_ratio_bb_over_gb": float(gap_df["bb_unc"].mean() / max(gap_df["gb_unc"].mean(), 1e-12)),
             "uncertainty_paired_t": float(t_unc),
             "uncertainty_paired_p": float(p_unc),
+            "uncertainty_hac_t": hac_unc["hac_t"],
+            "uncertainty_hac_p": hac_unc["hac_p"],
+            "uncertainty_block_ci95": blk_unc["block_ci95"],
+            "uncertainty_block_p": blk_unc["block_p_two_sided"],
             "dove_bb_mean": float(gap_df["bb_dove"].mean()),
             "dove_gb_mean": float(gap_df["gb_dove"].mean()),
             "dove_paired_t": float(t_dove),
@@ -333,12 +457,12 @@ def analyze_information_gap(df: pd.DataFrame, scores: pd.DataFrame) -> Dict[str,
             "delta_cos": float(cos_same_cycle.mean() - off_diag.mean()),
         },
         "macro_and_market_signal": {
-            "bb_finbert_vs_vix": {"r": float(r_bb_vix), "p": float(p_bb_vix)},
-            "gb_finbert_vs_vix": {"r": float(r_gb_vix), "p": float(p_gb_vix)},
-            "bb_finbert_vs_irx_chg_90d": {"r": float(r_bb_irx), "p": float(p_bb_irx)},
-            "gb_finbert_vs_irx_chg_90d": {"r": float(r_gb_irx), "p": float(p_gb_irx)},
-            "tone_gap_vs_fomc_5d_spy": {"r": float(r_gap_gb5d), "p": float(p_gap_gb5d)},
-            "gb_finbert_vs_fomc_5d_spy": {"r": float(r_gb_contemp), "p": float(p_gb_contemp)},
+            "bb_finbert_vs_vix": bb_vix_c,
+            "gb_finbert_vs_vix": gb_vix_c,
+            "bb_finbert_vs_irx_chg_90d": bb_irx_c,
+            "gb_finbert_vs_irx_chg_90d": gb_irx_c,
+            "tone_gap_vs_fomc_5d_spy": gap_5d_c,
+            "gb_finbert_vs_fomc_5d_spy": gb_5d_c,
         },
         "by_policy_regime": {
             reg: {
